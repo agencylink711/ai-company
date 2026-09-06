@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { AgentAvatar } from "@/components/agents/agent-avatar";
 import { AgentEditSheet } from "@/components/agents/agent-edit-sheet";
+import { ChatDrawer } from "@/components/agents/chat-drawer";
 import { setAgentStatus } from "@/app/(dashboard)/agents/actions";
 import type { AgentConfig } from "@/db/schema";
 
@@ -40,6 +41,7 @@ const STATUS_STYLE: Record<string, string> = {
 
 export function AgentCard({ agent }: { agent: AgentConfig }) {
   const [editOpen, setEditOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
   function changeStatus(status: "active" | "paused" | "archived") {
@@ -141,16 +143,13 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
         >
           <Bot className="size-4" /> Run
         </Button>
-        <Button
-          size="sm"
-          className="flex-1"
-          onClick={() => toast("Chat arrives in Phase 5 — tool-free chat first.")}
-        >
+        <Button size="sm" className="flex-1" onClick={() => setChatOpen(true)}>
           <MessageSquareText className="size-4" /> Chat
         </Button>
       </CardFooter>
 
       <AgentEditSheet agent={agent} open={editOpen} onOpenChange={setEditOpen} />
+      <ChatDrawer agent={agent} open={chatOpen} onOpenChange={setChatOpen} />
     </Card>
   );
 }

@@ -1,0 +1,98 @@
+import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { google } from "@ai-sdk/google";
+import { and, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { agentConfigs, agentRuns, creditLedger, type RunStep } from "@/db/schema";
+import { requireUserRow } from "@/lib/user-service";
+
+export async function POST(
+  req: Request,
+  { params }: { params: Promise<{ agentId: string }> },
+) {
+  const { agentId } = await params;
+  const user = await requireUserRow().catch(() => null);
+  if (!user) return new Response("Unauthorized", { status: 401 });
+  const { messages } = (await req.json()) as { messages: UIMessage[] };
+
+  const rows = await db
+    .select()
+    .from(agentConfigs)
+    .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, user.id)))
+    .limit(1);
+  const agent = rows[0];
+  if (!agent) return new Response("Agent not found", { status: 404 });
+
+  const system = [
+    `You are ${agent.name}, an AI employee at a one-person company.`,
+    agent.description ? `Description: ${agent.description}` : null,
+    agent.objective ? `Your objective: ${agent.objective}` : null,
+    agent.instructions ? `Operating instructions:\n${agent.instructions}` : null,
+    agent.skills.length > 0 ? `Skills: ${agent.skills.join(", ")}` : null,
+    agent.outputFormat ? `Preferred output format: ${agent.outputFormat}` : null,
+    "You are chatting directly with the company owner. Be concise, professional, and proactive.",
+    "You have no external tools connected yet — never claim to have read email, browsed the web, or used any tool. If asked to do something requiring a tool, explain you will be able to once your integrations are connected.",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  const startedAt = new Date();
+
+  const result = streamText({
+    model: google("gemini-2.5-flash"),
+    system,
+    messages: await convertToModelMessages(messages),
+    onEnd: (event) => {
+      const completedAt = new Date();
+      const steps: RunStep[] = [
+        {
+          name: "chat",
+          type: "chat",
+          status: "completed",
+          startedAt: startedAt.toISOString(),
+          completedAt: completedAt.toISOString(),
+        },
+      ];
+      const markdown =
+        typeof event.text === "string" && event.text.length > 0 ? event.text : undefined;
+      const modelId =
+        typeof event.model === "object" && "modelId" in event.model
+          ? String(event.model.modelId)
+          : "gemini-2.5-flash";
+
+      void db
+        .insert(agentRuns)
+        .values({
+          agentId: agent.agentId,
+          userId: user.id,
+          scheduleFor: startedAt,
+          timeZone: "UTC",
+          status: "completed",
+          steps,
+          output: markdown ? { markdown } : undefined,
+          startedAt,
+          completedAt,
+        })
+        .returning()
+        .then((run) =>
+          db.insert(creditLedger).values({
+            userId: user.id,
+            delta: 0,
+            reason: "agent_run",
+            metadata: {
+              runId: run[0]?.id,
+              agentId: agent.agentId,
+              model: modelId,
+              inputTokens: event.usage?.inputTokens,
+              outputTokens: event.usage?.outputTokens,
+              source: "chat",
+            },
+          }),
+        )
+        .catch(() => {
+          // Logging is best-effort; the chat itself must not fail on DB errors.
+        });
+    },
+  });
+
+  return result.toUIMessageStreamResponse();
+}
