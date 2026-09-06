@@ -8,7 +8,15 @@ The dev-environment skills/tooling used to build ACR are cataloged and installed
 
 ## 1. Product Definition
 
-**ACR** is a hosted SaaS platform where one-person companies hire a team of AI employees. Each user gets a complete digital organization — a board of directors, managers, and department staff (marketing, research, sales, content, compliance, finance, support) — all powered by AI agents that can:
+**ACR** is a hosted SaaS platform where one-person companies hire a team of AI employees.
+
+### 1.0 Product Positioning (B2B, dogfood-first)
+
+- **ACR itself is a B2B product**: we sell it to businesses — solo companies first, larger company types later.
+- **The first customer is our own lottery analytics & simulation company** — a B2C-facing business. We dogfood the platform on it before offering templates to other solo/bigger companies.
+- This makes the `lottery-analytics` template a **first-class, permanent use case** (the founding customer), not merely a demo.
+
+Each user gets a complete digital organization — a board of directors, managers, and department staff (marketing, research, sales, content, compliance, finance, support) — all powered by AI agents that can:
 
 - Be created from natural language or hired from a pre-built org template
 - Be connected to real-world tools (Gmail, Slack, GitHub, Google Docs, Reddit, etc.)
@@ -67,17 +75,22 @@ A non-technical user must go from signup to a working AI team in **3 steps**:
 | Database | Neon (Serverless PostgreSQL) | Hosted-first |
 | ORM | Drizzle ORM + drizzle-kit | `npx drizzle-kit push` for schema changes |
 | Auth | Clerk | `clerkMiddleware` + route protection |
-| **AI / LLM** | **Vercel AI SDK (`ai`)** | Single abstraction. Provider plugins: `@ai-sdk/google` (Gemini), `@ai-sdk/openai` (OpenAI). Structured output via `generateObject` / `streamObject` with Zod schemas. Do **NOT** use deprecated `@google/generative-ai`. |
+| **AI / LLM** | **Vercel AI SDK (`ai`)** | Single abstraction. Provider plugins: `@ai-sdk/google` (Gemini, free tier at launch), `@openrouter/ai-sdk-provider` (OpenRouter, added later per §3.1). Structured output via `generateObject` / `streamObject` with Zod schemas. Do **NOT** use deprecated `@google/generative-ai`. |
 | Tool Integration | Composio (`composio-core`) | OAuth + MCP tool routing; per-user connections |
 | Browser Automation | Browserbase | Custom tool with Zod schema for live web research |
 | Background Jobs | Inngest | Cron scheduling, timezone-aware runs, step functions |
 | Payments | Stripe | Subscriptions + usage credits (metered via `creditLedger`) |
 | Utilities | `zod`, `axios`, `date-fns-tz`, `react-markdown`, `remark-gfm`, `dicebear` | |
 
-### 3.1 LLM Strategy (single abstraction)
-- **Agent config generation**: Google Gemini via `@ai-sdk/google` + `generateObject` (Zod schema for the agent config).
-- **Execution & chat**: OpenAI (default) via `@ai-sdk/openai` with Composio/Browserbase tools; provider is a one-line swap thanks to the AI SDK.
-- **Streaming**: `streamText` for chat; `streamObject` where progressive config generation is useful.
+> Language note: the stack is **TypeScript end-to-end — no Python services**. The AI SDK calls LLM providers directly, so no separate backend language is needed.
+
+### 3.1 LLM Strategy (single abstraction, free-tier-first)
+- **Provider access**: everything goes through the Vercel AI SDK, so the provider/model is a one-line swap.
+- **Start (dev + early production): Google Gemini free tier** via a Google AI Studio API key and `@ai-sdk/google` — $0, rate-limited; used for both agent config generation and execution/chat.
+- **Later: OpenRouter** via `@openrouter/ai-sdk-provider` for cheaper/advanced models as usage grows; added behind the same abstraction with per-model pricing visible in the UI.
+- **Agent config generation**: `generateObject` with a Zod schema for the agent config.
+- **Execution & chat**: `streamText` for chat; `streamObject` where progressive config generation is useful. Composio/Browserbase tools attach at Phases 7–8.
+- **Cost tracking**: every LLM call records model + token counts into `creditLedger.metadata` so free-tier usage and later per-model spend are measurable from day one.
 
 ## 4. Database Schema (Drizzle)
 
@@ -203,15 +216,18 @@ Multi-tenant from day one. All FKs are real references; indexes on lookup column
 - Fully-local/self-hosted option (Docker Compose for Postgres/Inngest) is **deferred to post-v1** — document, don't build.
 - Secrets in Vercel env vars; `ENCRYPTION_KEY` used to encrypt Composio account IDs at rest.
 
-## 7. Implementation Phases
+## 7. Implementation Phases (vertical-slice-first)
 
-- **Phase 1 — Setup**: Next.js + TypeScript + Tailwind + Shadcn; Clerk auth; Neon + Drizzle; all migrations from §4; env validation with Zod.
+**MVP goal: a usable vertical slice early** — the owner (first B2C customer) tests the core loop and gives feedback before the integration-heavy phases are built.
+
+- **Phase 1 — Setup**: Next.js + TypeScript + Tailwind + Shadcn; Clerk auth; Neon + Drizzle; all migrations from §4; env validation with Zod; Gemini free-tier key wired via `@ai-sdk/google`.
 - **Phase 2 — Dashboard shell**: Sidebar layout, protected routes, `UserDetailContext`, credits meter components.
 - **Phase 3 — Onboarding & Org Builder**: Template gallery, AI interview flow, org chart generation + rendering, one-click hire, seeded `orgTemplates` (lottery-analytics first).
 - **Phase 4 — Agent creation & management**: Create Agent page (prompt + chips + clarification), agent anatomy display, My Agents grid (DiceBear), edit sheet, pause/archive.
-- **Phase 5 — Composio integration**: Integrations page, connect/disconnect, `toolConnections` CRUD, per-agent tool picker reading user connections.
-- **Phase 6 — Chat**: Real-time chat drawer, AI SDK `streamText`, tool invocation, Markdown rendering, run logging.
-- **Phase 7 — Browserbase**: Custom tool with Zod schema; enable live web research agents.
-- **Phase 8 — Inngest scheduling**: Timezone handling, cron sweep, background execution, run telemetry timeline UI, chained schedules.
+- **Phase 5 — Chat (tool-free)**: Real-time chat drawer, AI SDK `streamText` on Gemini free tier, Markdown rendering, run logging. No external tools yet — pure LLM conversation.
+- **Phase 6 — Scheduling MVP**: Inngest cron sweep, one scheduled run per agent, tool-free generation runs, run telemetry timeline UI. Timezone handling included; chaining and approvals deferred.
+- **★ MVP Feedback Checkpoint**: owner tests signup → pick template → interview → hire team → chat → scheduled run fires with visible telemetry. Feedback steers Phases 7–10.
+- **Phase 7 — Composio integration**: Integrations page, connect/disconnect, `toolConnections` CRUD, per-agent tool picker reading user connections; tools become available in chat and scheduled runs.
+- **Phase 8 — Browserbase**: Custom tool with Zod schema; enable live web research agents.
 - **Phase 9 — Tasks & Approvals**: Deliverables list, approval inbox, approve/reject resume flow.
-- **Phase 10 — Stripe billing**: Plans, checkout, webhooks, credit ledger, usage limits, free-tier enforcement.
+- **Phase 10 — Stripe billing**: Plans, checkout, webhooks, credit ledger, usage limits, free-tier enforcement; OpenRouter provider added here (or when usage demands) per §3.1.
