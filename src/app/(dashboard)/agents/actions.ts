@@ -4,9 +4,11 @@ import { generateObject } from "ai";
 import { google } from "@ai-sdk/google";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { agentConfigs, creditLedger, orgs, users } from "@/db/schema";
+import { agentConfigs, agentRuns, creditLedger, orgs, users } from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
+import { inngest } from "@/lib/inngest";
+import { ensureNextRun } from "@/lib/run-executor";
 import {
   agentClarificationsSchema,
   agentConfigDraftSchema,
@@ -81,6 +83,15 @@ async function getOrCreateDefaultOrg(userId: string, ownerName: string | null) {
   return inserted[0];
 }
 
+/** Ask Inngest to create the next scheduled run; falls back to a direct insert in dev without Inngest. */
+async function triggerNextRun(agentId: string) {
+  try {
+    await inngest.send({ name: "agent/schedule.updated", data: { agentId } });
+  } catch {
+    await ensureNextRun(agentId).catch(() => undefined);
+  }
+}
+
 export async function createAgent(draft: AgentConfigDraft): Promise<{ agentId: string }> {
   const userRow = await requireUserRow();
   if (userRow.agentCredits < 1) {
@@ -110,6 +121,8 @@ export async function createAgent(draft: AgentConfigDraft): Promise<{ agentId: s
     department: draft.department,
   });
 
+  if (draft.schedule) await triggerNextRun(agentId);
+
   await db
     .update(users)
     .set({ agentCredits: sql`${users.agentCredits} - 1` })
@@ -138,10 +151,21 @@ export async function updateAgent(
   },
 ): Promise<void> {
   const userRow = await requireUserRow();
-  await db
+  const updated = await db
     .update(agentConfigs)
     .set({ ...patch, updatedAt: new Date() })
-    .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)));
+    .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)))
+    .returning({ schedule: agentConfigs.schedule, status: agentConfigs.status });
+
+  if (patch.schedule !== undefined) {
+    // Schedule changed — drop stale pending runs so the next one is recomputed.
+    await db
+      .delete(agentRuns)
+      .where(and(eq(agentRuns.agentId, agentId), eq(agentRuns.status, "scheduled")));
+    if (patch.schedule && updated[0]?.status === "active") {
+      await triggerNextRun(agentId);
+    }
+  }
 }
 
 export async function setAgentStatus(agentId: string, status: "active" | "paused" | "archived"): Promise<void> {

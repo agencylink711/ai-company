@@ -29,6 +29,19 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Local scheduled runs (Inngest)
+
+Agent schedules execute via Inngest. For local development, run the app and the
+Inngest Dev Server side by side:
+
+```bash
+npm run dev
+npx inngest-cli@latest dev -u http://localhost:3000/api/inngest
+```
+
+The cron sweep runs every 5 minutes: due `scheduled` runs are queued and executed
+tool-free (Gemini), with telemetry written to the Runs page.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
