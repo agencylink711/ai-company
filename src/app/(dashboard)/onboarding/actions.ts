@@ -1,6 +1,5 @@
 "use server";
 
-import { auth, currentUser } from "@clerk/nextjs/server";
 import { generateObject } from "ai";
 import { google } from "@ai-sdk/google";
 import { eq, sql } from "drizzle-orm";
@@ -8,37 +7,13 @@ import { db } from "@/db";
 import { agentConfigs, creditLedger, orgs, users } from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
 import { getOrgTemplate } from "@/lib/templates-service";
+import { requireUserRow } from "@/lib/user-service";
 import {
   interviewQuestionsSchema,
   tailoredOrgSchema,
   type InterviewQuestions,
   type TailoredOrg,
 } from "@/lib/org-schema";
-
-async function requireUserRow() {
-  const clerkId = (await auth()).userId;
-  if (!clerkId) throw new Error("Not signed in");
-  const clerkUser = await currentUser();
-  const email = clerkUser?.primaryEmailAddress?.emailAddress;
-  if (!email) throw new Error("Clerk account has no email");
-
-  const name =
-    [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") || null;
-
-  const existing = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-  if (existing.length > 0) return existing[0];
-
-  const inserted = await db
-    .insert(users)
-    .values({ clerkId, email, name })
-    .onConflictDoNothing()
-    .returning();
-  if (inserted.length > 0) return inserted[0];
-
-  const raced = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-  if (raced.length === 0) throw new Error("Failed to provision user row");
-  return raced[0];
-}
 
 export async function startInterview(templateSlug: string): Promise<InterviewQuestions> {
   const template = await getOrgTemplate(templateSlug);

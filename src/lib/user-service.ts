@@ -3,7 +3,7 @@ import "server-only";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { users } from "@/db/schema";
+import { users, type User } from "@/db/schema";
 
 export type DashboardUser = {
   id: string;
@@ -24,6 +24,32 @@ const FALLBACK_USER: DashboardUser = {
   agentCredits: 3,
   usageCredits: 200,
 };
+
+/** Like getOrCreateDashboardUser but throws when signed out / no email — for server actions that must persist. */
+export async function requireUserRow(): Promise<User> {
+  const clerkId = (await auth()).userId;
+  if (!clerkId) throw new Error("Not signed in");
+  const clerkUser = await currentUser();
+  const email = clerkUser?.primaryEmailAddress?.emailAddress;
+  if (!email) throw new Error("Clerk account has no email");
+
+  const name =
+    [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") || null;
+
+  const existing = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
+  if (existing.length > 0) return existing[0];
+
+  const inserted = await db
+    .insert(users)
+    .values({ clerkId, email, name })
+    .onConflictDoNothing()
+    .returning();
+  if (inserted.length > 0) return inserted[0];
+
+  const raced = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
+  if (raced.length === 0) throw new Error("Failed to provision user row");
+  return raced[0];
+}
 
 export async function getOrCreateDashboardUser(): Promise<DashboardUser> {
   const clerkId = (await auth()).userId;

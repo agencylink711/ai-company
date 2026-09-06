@@ -30,7 +30,7 @@ const NAV = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { user } = useUserDetail();
+  const { user, agentCount } = useUserDetail();
   const agentLimit = AGENT_LIMIT[user.plan] ?? 5;
 
   return (
@@ -68,9 +68,11 @@ export function Sidebar() {
         <div>
           <div className="mb-1 flex justify-between text-xs text-muted-foreground">
             <span>Agents</span>
-            <span>0/{agentLimit}</span>
+            <span>
+              {agentCount}/{agentLimit}
+            </span>
           </div>
-          <Progress value={0} />
+          <Progress value={Math.min(100, (agentCount / agentLimit) * 100)} />
         </div>
         <div>
           <div className="mb-1 flex justify-between text-xs text-muted-foreground">
