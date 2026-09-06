@@ -1,5 +1,28 @@
+import { currentUser } from "@clerk/nextjs/server";
 import type { ReactNode } from "react";
+import { UserDetailProvider } from "@/context/user-detail-context";
+import { Sidebar } from "@/components/dashboard/sidebar";
+import { getOrCreateDashboardUser } from "@/lib/user-service";
+import { UserButton } from "@clerk/nextjs";
 
-export default function DashboardLayout({ children }: { children: ReactNode }) {
-  return <div className="flex min-h-screen">{children}</div>;
+export default async function DashboardLayout({ children }: { children: ReactNode }) {
+  const user = await getOrCreateDashboardUser();
+  const clerkUser = await currentUser();
+
+  return (
+    <UserDetailProvider user={user}>
+      <div className="flex min-h-screen">
+        <Sidebar />
+        <div className="flex flex-1 flex-col">
+          <header className="flex items-center justify-end gap-4 border-b px-6 py-3">
+            <span className="text-sm text-muted-foreground">
+              {clerkUser ? [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || clerkUser.username : ""}
+            </span>
+            <UserButton />
+          </header>
+          <main className="flex-1">{children}</main>
+        </div>
+      </div>
+    </UserDetailProvider>
+  );
 }
