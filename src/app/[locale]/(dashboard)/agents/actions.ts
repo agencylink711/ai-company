@@ -199,6 +199,7 @@ export async function updateAgent(
     objective?: string;
     instructions?: string;
     skills?: string[];
+    tools?: string[];
     schedule?: AgentSchedule | null;
     outputFormat?: string;
   },

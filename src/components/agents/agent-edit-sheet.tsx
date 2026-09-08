@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { X } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,7 +27,39 @@ import {
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { updateAgent } from "@/app/[locale]/(dashboard)/agents/actions";
+import { getConnectorStates } from "@/app/[locale]/(dashboard)/integrations/actions";
+import { CONNECTOR_CATALOG } from "@/lib/connectors";
+import { SKILL_CATALOG } from "@/lib/skills-catalog";
 import type { AgentConfig, AgentSchedule } from "@/db/schema";
+
+const TOOL_LABELS = new Map(CONNECTOR_CATALOG.map((c) => [c.slug, c.name]));
+
+function Chip({
+  label,
+  onRemove,
+  muted = false,
+}: {
+  label: string;
+  onRemove: () => void;
+  muted?: boolean;
+}) {
+  return (
+    <Badge
+      variant="secondary"
+      className={"gap-1 pr-1 " + (muted ? "opacity-60" : "")}
+    >
+      {label}
+      <button
+        type="button"
+        onClick={onRemove}
+        className="rounded-full p-0.5 hover:bg-muted-foreground/20"
+        aria-label={`Remove ${label}`}
+      >
+        <X className="size-3" />
+      </button>
+    </Badge>
+  );
+}
 
 function EditForm({
   agent,
@@ -40,12 +75,31 @@ function EditForm({
   const [description, setDescription] = useState(agent.description ?? "");
   const [objective, setObjective] = useState(agent.objective ?? "");
   const [instructions, setInstructions] = useState(agent.instructions ?? "");
-  const [skills, setSkills] = useState(agent.skills.join(", "));
+  const [skills, setSkills] = useState<string[]>(agent.skills);
+  const [customSkill, setCustomSkill] = useState("");
+  const [tools, setTools] = useState<string[]>(agent.tools);
+  const [connected, setConnected] = useState<string[]>([]);
   const [outputFormat, setOutputFormat] = useState(agent.outputFormat ?? "");
   const [scheduleType, setScheduleType] = useState<AgentSchedule["type"] | "none">(
     agent.schedule?.type ?? "none",
   );
   const [scheduleTime, setScheduleTime] = useState(agent.schedule?.time ?? "09:00");
+
+  useEffect(() => {
+    let cancelled = false;
+    getConnectorStates()
+      .then((rows) => {
+        if (!cancelled) {
+          setConnected(
+            rows.filter((r) => r.status === "connected").map((r) => r.slug),
+          );
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function save() {
     startTransition(async () => {
@@ -67,10 +121,8 @@ function EditForm({
           description,
           objective,
           instructions,
-          skills: skills
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean),
+          skills,
+          tools,
           schedule,
           outputFormat,
         });
@@ -121,8 +173,109 @@ function EditForm({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="edit-skills">{t("skillsTagsLabel")}</Label>
-            <Input id="edit-skills" value={skills} onChange={(e) => setSkills(e.target.value)} />
+            <Label>{t("toolsLabel")}</Label>
+            <div className="flex flex-wrap gap-1.5">
+              {tools.length === 0 && (
+                <p className="text-muted-foreground text-xs">{t("noTools")}</p>
+              )}
+              {tools.map((slug) => {
+                const connectedTool = connected.includes(slug);
+                return (
+                  <Chip
+                    key={slug}
+                    label={TOOL_LABELS.get(slug) ?? slug}
+                    muted={!connectedTool}
+                    onRemove={() => setTools(tools.filter((s) => s !== slug))}
+                  />
+                );
+              })}
+            </div>
+            {connected.filter((c) => !tools.includes(c)).length > 0 ? (
+              <Select
+                value=""
+                onValueChange={(slug) => setTools([...tools, slug])}
+              >
+                <SelectTrigger className="w-full" size="sm">
+                  <SelectValue placeholder={t("addToolPlaceholder")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {connected
+                    .filter((c) => !tools.includes(c))
+                    .map((slug) => (
+                      <SelectItem key={slug} value={slug}>
+                        {TOOL_LABELS.get(slug) ?? slug}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <p className="text-muted-foreground text-xs">
+                {t("connectMoreTools")}{" "}
+                <Link href="/integrations" className="underline">
+                  {t("integrationsLink")}
+                </Link>
+              </p>
+            )}
+            {tools.some((tool) => !connected.includes(tool)) && (
+              <p className="text-xs text-amber-600">{t("toolNotConnectedHint")}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <Label>{t("skillsTagsLabel")}</Label>
+            <div className="flex flex-wrap gap-1.5">
+              {skills.length === 0 && (
+                <p className="text-muted-foreground text-xs">{t("noSkills")}</p>
+              )}
+              {skills.map((skill) => (
+                <Chip
+                  key={skill}
+                  label={skill}
+                  onRemove={() => setSkills(skills.filter((s) => s !== skill))}
+                />
+              ))}
+            </div>
+            <Select value="" onValueChange={(skill) => setSkills([...skills, skill])}>
+              <SelectTrigger className="w-full" size="sm">
+                <SelectValue placeholder={t("addSkillPlaceholder")} />
+              </SelectTrigger>
+              <SelectContent>
+                {SKILL_CATALOG.filter((s) => !skills.includes(s.name)).map((s) => (
+                  <SelectItem key={s.name} value={s.name}>
+                    {s.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <div className="flex gap-2">
+              <Input
+                value={customSkill}
+                placeholder={t("customSkillPlaceholder")}
+                className="h-8"
+                onChange={(e) => setCustomSkill(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && customSkill.trim()) {
+                    e.preventDefault();
+                    const v = customSkill.trim();
+                    if (!skills.includes(v)) setSkills([...skills, v]);
+                    setCustomSkill("");
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!customSkill.trim() || skills.includes(customSkill.trim())}
+                onClick={() => {
+                  const v = customSkill.trim();
+                  setSkills([...skills, v]);
+                  setCustomSkill("");
+                }}
+              >
+                {t("addSkill")}
+              </Button>
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">

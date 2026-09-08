@@ -138,7 +138,7 @@
     "costSuffix": "(vous avez {credits})",
     "hiring": "Recrutement…",
     "hireAgent": "Recruter l'agent",
-    "noTools": "Aucun outil suggéré.",
+    "noTools": "Aucun outil pour le moment — cet agent se fie à ses propres connaissances.",
     "scheduleInfo": "{type} — {frequency}",
     "scheduleAt": "à {time}",
     "noSchedule": "Aucune planification.",
@@ -171,7 +171,16 @@
     "assignDepartment": "Département",
     "assignDepartmentPlaceholder": "Choisir un département",
     "assignDepartmentHint": "La place de cet agent dans l'organisation. Créez d'autres départements sur la page Agents.",
-    "inheritsParentDepartment": "Ce sous-agent hérite du département de son agent parent."
+    "inheritsParentDepartment": "Ce sous-agent hérite du département de son agent parent.",
+    "toolsLabel": "Outils (intégrations)",
+    "addToolPlaceholder": "Ajouter un outil connecté…",
+    "connectMoreTools": "Rien à ajouter —",
+    "integrationsLink": "connectez d'autres intégrations",
+    "toolNotConnectedHint": "⚠ Certains outils listés ne sont plus connectés — reconnectez-les sur la page Intégrations ou retirez-les.",
+    "noSkills": "Aucune compétence pour le moment.",
+    "addSkillPlaceholder": "Ajouter une compétence du catalogue…",
+    "customSkillPlaceholder": "Ou saisir une compétence personnalisée…",
+    "addSkill": "Ajouter"
   },
   "runs": {
     "title": "Exécutions",

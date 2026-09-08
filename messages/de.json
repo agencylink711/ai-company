@@ -138,7 +138,7 @@
     "costSuffix": "(Sie haben {credits})",
     "hiring": "Einstellung läuft…",
     "hireAgent": "Agent einstellen",
-    "noTools": "Keine Tools vorgeschlagen.",
+    "noTools": "Noch keine Tools – dieser Agent arbeitet mit eigenem Wissen.",
     "scheduleInfo": "{type} — {frequency}",
     "scheduleAt": "um {time}",
     "noSchedule": "Kein Zeitplan.",
@@ -171,7 +171,16 @@
     "assignDepartment": "Abteilung",
     "assignDepartmentPlaceholder": "Abteilung wählen",
     "assignDepartmentHint": "Der Platz dieses Agenten in der Organisation. Erstellen Sie weitere Abteilungen auf der Agenten-Seite.",
-    "inheritsParentDepartment": "Dieser Subagent erbt die Abteilung seines übergeordneten Agenten."
+    "inheritsParentDepartment": "Dieser Subagent erbt die Abteilung seines übergeordneten Agenten.",
+    "toolsLabel": "Tools (Integrationen)",
+    "addToolPlaceholder": "Verbundenes Tool hinzufügen…",
+    "connectMoreTools": "Nichts mehr hinzuzufügen –",
+    "integrationsLink": "weitere Integrationen verbinden",
+    "toolNotConnectedHint": "⚠ Einige gelistete Tools sind nicht mehr verbunden – auf der Integrations-Seite neu verbinden oder entfernen.",
+    "noSkills": "Noch keine Skills.",
+    "addSkillPlaceholder": "Skill aus dem Katalog hinzufügen…",
+    "customSkillPlaceholder": "Oder eigenen Skill eingeben…",
+    "addSkill": "Hinzufügen"
   },
   "runs": {
     "title": "Ausführungen",

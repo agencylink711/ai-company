@@ -138,7 +138,7 @@
     "costSuffix": "(you have {credits})",
     "hiring": "Hiring…",
     "hireAgent": "Hire Agent",
-    "noTools": "No tools suggested.",
+    "noTools": "No tools yet — this agent works from its own knowledge.",
     "scheduleInfo": "{type} — {frequency}",
     "scheduleAt": "at {time}",
     "noSchedule": "No schedule.",
@@ -171,7 +171,16 @@
     "assignDepartment": "Department",
     "assignDepartmentPlaceholder": "Choose a department",
     "assignDepartmentHint": "Where this agent sits in the organisation. Create more departments on the Agents page.",
-    "inheritsParentDepartment": "This subagent inherits the department of its parent."
+    "inheritsParentDepartment": "This subagent inherits the department of its parent.",
+    "toolsLabel": "Tools (integrations)",
+    "addToolPlaceholder": "Add a connected tool…",
+    "connectMoreTools": "Nothing left to add —",
+    "integrationsLink": "connect more integrations",
+    "toolNotConnectedHint": "⚠ Some listed tools are no longer connected — reconnect them on the Integrations page or remove them.",
+    "noSkills": "No skills yet.",
+    "addSkillPlaceholder": "Add a skill from the catalog…",
+    "customSkillPlaceholder": "Or type a custom skill…",
+    "addSkill": "Add"
   },
   "runs": {
     "title": "Runs",

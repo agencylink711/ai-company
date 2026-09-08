@@ -138,7 +138,7 @@
     "costSuffix": "(tienes {credits})",
     "hiring": "Contratando…",
     "hireAgent": "Contratar agente",
-    "noTools": "No se sugirieron herramientas.",
+    "noTools": "Aún sin herramientas: este agente trabaja con sus propios conocimientos.",
     "scheduleInfo": "{type} — {frequency}",
     "scheduleAt": "a las {time}",
     "noSchedule": "Sin programación.",
@@ -171,7 +171,16 @@
     "assignDepartment": "Departamento",
     "assignDepartmentPlaceholder": "Elige un departamento",
     "assignDepartmentHint": "Lugar de este agente en la organización. Crea más departamentos en la página Agentes.",
-    "inheritsParentDepartment": "Este subagente hereda el departamento de su agente padre."
+    "inheritsParentDepartment": "Este subagente hereda el departamento de su agente padre.",
+    "toolsLabel": "Herramientas (integraciones)",
+    "addToolPlaceholder": "Añadir una herramienta conectada…",
+    "connectMoreTools": "Nada más por añadir:",
+    "integrationsLink": "conecta más integraciones",
+    "toolNotConnectedHint": "⚠ Algunas herramientas listadas ya no están conectadas: reconéctalas en la página Integraciones o quítalas.",
+    "noSkills": "Aún sin habilidades.",
+    "addSkillPlaceholder": "Añadir una habilidad del catálogo…",
+    "customSkillPlaceholder": "O escribe una habilidad personalizada…",
+    "addSkill": "Añadir"
   },
   "runs": {
     "title": "Ejecuciones",
