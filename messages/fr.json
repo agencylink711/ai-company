@@ -158,7 +158,20 @@
     "send": "Envoyer",
     "messagePlaceholder": "Message à {name}…",
     "addSubagent": "Ajouter un sous-agent",
-    "teamTreeHint": "{count} membre(s) de l'équipe au premier niveau ; {extra} ont des sous-agents."
+    "teamTreeHint": "{count} membre(s) de l'équipe au premier niveau ; {extra} ont des sous-agents.",
+    "unassigned": "Non affecté",
+    "pinOptions": "Options d'épinglage",
+    "pinToPosition": "Épingler à la position",
+    "pinPosition": "Épingler en {position}",
+    "pinnedTo": "Épinglé à la position {position}.",
+    "unpin": "Désépingler",
+    "newDepartmentPlaceholder": "Nom du nouveau département",
+    "createDepartment": "Créer le département",
+    "creating": "Création…",
+    "assignDepartment": "Département",
+    "assignDepartmentPlaceholder": "Choisir un département",
+    "assignDepartmentHint": "La place de cet agent dans l'organisation. Créez d'autres départements sur la page Agents.",
+    "inheritsParentDepartment": "Ce sous-agent hérite du département de son agent parent."
   },
   "runs": {
     "title": "Exécutions",
@@ -263,7 +276,9 @@
     "approvalNotFound": "Approbation introuvable.",
     "composioNotConfigured": "Composio n'est pas configuré — définissez COMPOSIO_API_KEY pour connecter des intégrations.",
     "orgNameRequired": "Veuillez saisir un nom d'entreprise.",
-    "parentAgentNotFound": "Agent parent introuvable dans cette organisation."
+    "parentAgentNotFound": "Agent parent introuvable dans cette organisation.",
+    "departmentNameRequired": "Veuillez saisir un nom de département.",
+    "orgNotFound": "Organisation introuvable."
   },
   "companies": {
     "title": "Entreprises",

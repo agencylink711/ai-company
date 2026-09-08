@@ -66,6 +66,7 @@ export default async function OrganisationPage({
   const agents = await listAgentsForOrg(org.id);
   const visible = agents.filter((a) => a.status !== "archived");
   const tree = buildAgentTree(visible);
+  tree.sort((a, b) => (a.pinnedRank ?? 999) - (b.pinnedRank ?? 999));
 
   const chart = org.chart ?? { departments: [], reportingLines: [] };
 

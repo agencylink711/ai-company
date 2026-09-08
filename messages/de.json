@@ -158,7 +158,20 @@
     "send": "Senden",
     "messagePlaceholder": "Nachricht an {name}…",
     "addSubagent": "Subagenten hinzufügen",
-    "teamTreeHint": "{count} Teammitglied(er) auf der obersten Ebene; {extra} haben Subagenten."
+    "teamTreeHint": "{count} Teammitglied(er) auf der obersten Ebene; {extra} haben Subagenten.",
+    "unassigned": "Nicht zugeordnet",
+    "pinOptions": "Anhefte-Optionen",
+    "pinToPosition": "Auf Position anheften",
+    "pinPosition": "Auf {position} anheften",
+    "pinnedTo": "Auf Position {position} angeheftet.",
+    "unpin": "Lösen",
+    "newDepartmentPlaceholder": "Name der neuen Abteilung",
+    "createDepartment": "Abteilung erstellen",
+    "creating": "Wird erstellt…",
+    "assignDepartment": "Abteilung",
+    "assignDepartmentPlaceholder": "Abteilung wählen",
+    "assignDepartmentHint": "Der Platz dieses Agenten in der Organisation. Erstellen Sie weitere Abteilungen auf der Agenten-Seite.",
+    "inheritsParentDepartment": "Dieser Subagent erbt die Abteilung seines übergeordneten Agenten."
   },
   "runs": {
     "title": "Ausführungen",
@@ -263,7 +276,9 @@
     "approvalNotFound": "Genehmigung nicht gefunden.",
     "composioNotConfigured": "Composio ist nicht konfiguriert – setze COMPOSIO_API_KEY, um Integrationen zu verbinden.",
     "orgNameRequired": "Bitte einen Firmennamen eingeben.",
-    "parentAgentNotFound": "Übergeordneter Agent in dieser Organisation nicht gefunden."
+    "parentAgentNotFound": "Übergeordneter Agent in dieser Organisation nicht gefunden.",
+    "departmentNameRequired": "Bitte einen Abteilungsnamen eingeben.",
+    "orgNotFound": "Organisation nicht gefunden."
   },
   "companies": {
     "title": "Unternehmen",

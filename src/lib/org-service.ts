@@ -1,8 +1,15 @@
 import "server-only";
 
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { agentConfigs, orgs, type AgentConfig, type Org } from "@/db/schema";
+import {
+  agentConfigs,
+  departments,
+  orgs,
+  type AgentConfig,
+  type Department,
+  type Org,
+} from "@/db/schema";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
 
 export type OrgSummary = Org & { agentCount: number };
@@ -72,4 +79,54 @@ export function slugifyOrgName(name: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
   return base || "org";
+}
+
+/** Departments of an org: pinned first (by rank), then creation order. */
+export async function listDepartments(orgId: string): Promise<Department[]> {
+  return db
+    .select()
+    .from(departments)
+    .where(eq(departments.orgId, orgId))
+    .orderBy(
+      sql`${departments.pinnedRank} asc nulls last`,
+      asc(departments.position),
+      asc(departments.createdAt),
+    );
+}
+
+export async function createDepartment(
+  orgId: string,
+  name: string,
+): Promise<Department> {
+  const [{ count }] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(departments)
+    .where(eq(departments.orgId, orgId));
+  const [row] = await db
+    .insert(departments)
+    .values({ orgId, name, position: count })
+    .returning();
+  return row;
+}
+
+/**
+ * Flatten a hierarchy depth-first (bosses on top, workers beneath their
+ * leads) so flat card grids still read top-down.
+ */
+export function flattenTree(nodes: AgentNode[]): AgentConfig[] {
+  const out: AgentConfig[] = [];
+  for (const node of nodes) {
+    out.push(node);
+    out.push(...flattenTree(node.children));
+  }
+  return out;
+}
+
+/** Pinned agents (rank asc) first, then hierarchy order. */
+export function orderWithPins(agents: AgentConfig[]): AgentConfig[] {
+  const pinned = agents
+    .filter((a) => a.pinnedRank !== null)
+    .sort((a, b) => (a.pinnedRank ?? 0) - (b.pinnedRank ?? 0));
+  const rest = buildAgentTree(agents.filter((a) => a.pinnedRank === null));
+  return [...pinned, ...flattenTree(rest)];
 }

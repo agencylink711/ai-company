@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,13 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { AgentAnatomy } from "@/components/agents/agent-anatomy";
 import { useUserDetail } from "@/context/user-detail-context";
@@ -20,6 +27,7 @@ import type { AgentClarifications, AgentConfigDraft } from "@/lib/agent-schema";
 import {
   createAgent,
   generateAgentConfig,
+  getDepartmentNames,
   suggestAgentClarifications,
 } from "@/app/[locale]/(dashboard)/agents/actions";
 
@@ -35,9 +43,11 @@ type Step = "describe" | "clarify" | "review" | "creating";
 export function CreateAgentWizard({
   orgSlug,
   parentAgentId,
+  initialDepartment,
 }: {
   orgSlug?: string;
   parentAgentId?: string;
+  initialDepartment?: string;
 }) {
   const t = useTranslations("agents");
   const router = useRouter();
@@ -47,8 +57,25 @@ export function CreateAgentWizard({
   const [questions, setQuestions] = useState<AgentClarifications | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState<AgentConfigDraft | null>(null);
+  const [department, setDepartment] = useState<string | null>(
+    initialDepartment ?? null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [departments, setDepartments] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!orgSlug) return;
+    let cancelled = false;
+    getDepartmentNames(orgSlug)
+      .then((names) => {
+        if (!cancelled) setDepartments(names);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [orgSlug]);
 
   function clarify() {
     if (prompt.trim().length < 10) {
@@ -89,7 +116,10 @@ export function CreateAgentWizard({
     setStep("creating");
     startTransition(async () => {
       try {
-        await createAgent(draft, { orgSlug, parentAgentId });
+        await createAgent(
+          { ...draft, department: department ?? draft.department },
+          { orgSlug, parentAgentId },
+        );
         toast.success(t("hired", { name: draft.name }));
         refresh();
         router.push(orgSlug ? `/org/${orgSlug}/agents` : "/agents");
@@ -176,6 +206,32 @@ export function CreateAgentWizard({
         <div className="space-y-4">
           <h2 className="font-medium">{t("reviewTitle")}</h2>
           <AgentAnatomy draft={draft} />
+          {orgSlug && !parentAgentId && (
+            <div className="space-y-1.5">
+              <Label htmlFor="department-select">{t("assignDepartment")}</Label>
+              <Select
+                value={department ?? draft.department ?? ""}
+                onValueChange={(v) => setDepartment(v || null)}
+              >
+                <SelectTrigger id="department-select" size="sm" className="max-w-xs">
+                  <SelectValue placeholder={t("assignDepartmentPlaceholder")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {departments.map((d) => (
+                    <SelectItem key={d} value={d}>
+                      {d}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-muted-foreground text-xs">{t("assignDepartmentHint")}</p>
+            </div>
+          )}
+          {parentAgentId && (
+            <p className="text-muted-foreground text-sm">
+              {t("inheritsParentDepartment")}
+            </p>
+          )}
           <div className="flex items-center justify-between">
             <p className="text-muted-foreground text-sm">
               {t("costPrefix")}{" "}

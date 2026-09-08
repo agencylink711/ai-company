@@ -4,13 +4,24 @@ import { generateObject } from "ai";
 import { google } from "@ai-sdk/google";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { agentConfigs, agentRuns, creditLedger, orgs, users } from "@/db/schema";
+import {
+  agentConfigs,
+  agentRuns,
+  creditLedger,
+  departments,
+  orgs,
+  users,
+} from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
 import { actionT } from "@/lib/action-i18n";
 import { inngest } from "@/lib/inngest";
 import { ensureNextRun } from "@/lib/run-executor";
-import { slugifyOrgName } from "@/lib/org-service";
+import {
+  createDepartment,
+  listDepartments,
+  slugifyOrgName,
+} from "@/lib/org-service";
 import {
   agentClarificationsSchema,
   agentConfigDraftSchema,
@@ -216,4 +227,67 @@ export async function setAgentStatus(agentId: string, status: "active" | "paused
     .update(agentConfigs)
     .set({ status, updatedAt: new Date() })
     .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)));
+}
+
+export async function addDepartment(
+  orgSlug: string,
+  name: string,
+): Promise<void> {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    const t = await actionT("errors");
+    throw new Error(t("departmentNameRequired"));
+  }
+  const userRow = await requireUserRow();
+  const [org] = await db
+    .select()
+    .from(orgs)
+    .where(and(eq(orgs.slug, orgSlug), eq(orgs.userId, userRow.id)))
+    .limit(1);
+  if (!org) {
+    const t = await actionT("errors");
+    throw new Error(t("orgNotFound"));
+  }
+  await createDepartment(org.id, trimmed.slice(0, 100));
+}
+
+export async function setAgentPin(
+  agentId: string,
+  rank: number | null,
+): Promise<void> {
+  const userRow = await requireUserRow();
+  await db
+    .update(agentConfigs)
+    .set({ pinnedRank: rank, updatedAt: new Date() })
+    .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)));
+}
+
+export async function setDepartmentPin(
+  orgSlug: string,
+  name: string,
+  rank: number | null,
+): Promise<void> {
+  const userRow = await requireUserRow();
+  const [org] = await db
+    .select()
+    .from(orgs)
+    .where(and(eq(orgs.slug, orgSlug), eq(orgs.userId, userRow.id)))
+    .limit(1);
+  if (!org) return;
+  await db
+    .update(departments)
+    .set({ pinnedRank: rank })
+    .where(and(eq(departments.orgId, org.id), eq(departments.name, name)));
+}
+
+export async function getDepartmentNames(orgSlug: string): Promise<string[]> {
+  const userRow = await requireUserRow();
+  const [org] = await db
+    .select()
+    .from(orgs)
+    .where(and(eq(orgs.slug, orgSlug), eq(orgs.userId, userRow.id)))
+    .limit(1);
+  if (!org) return [];
+  const rows = await listDepartments(org.id);
+  return rows.map((d) => d.name);
 }

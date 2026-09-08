@@ -3,7 +3,14 @@ import { Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { AgentCard } from "@/components/agents/agent-card";
-import { buildAgentTree, listAgentsForOrg, requireOrgBySlug } from "@/lib/org-service";
+import { DepartmentSectionHeader } from "@/components/agents/department-section-header";
+import { CreateDepartmentForm } from "@/components/agents/create-department-form";
+import {
+  listAgentsForOrg,
+  listDepartments,
+  orderWithPins,
+  requireOrgBySlug,
+} from "@/lib/org-service";
 
 export default async function OrgAgentsPage({
   params,
@@ -16,19 +23,17 @@ export default async function OrgAgentsPage({
   const agents = await listAgentsForOrg(org.id);
   const visible = agents.filter((a) => a.status !== "archived");
   const archivedCount = agents.length - visible.length;
+  const departments = await listDepartments(org.id);
 
   const byDepartment = new Map<string, typeof visible>();
   for (const a of visible) {
-    const key = a.department || "—";
+    const key = a.department || "";
     const list = byDepartment.get(key) ?? [];
     list.push(a);
     byDepartment.set(key, list);
   }
-  const departments = [...byDepartment.keys()].sort();
-  const tree = buildAgentTree(visible);
-  const withSubordinates = new Set(
-    visible.filter((a) => a.parentAgentId).map((a) => a.parentAgentId as string),
-  );
+  const listed = new Set(departments.map((d) => d.name));
+  const extras = [...byDepartment.keys()].filter((k) => !listed.has(k));
 
   return (
     <main className="flex-1 p-8">
@@ -48,7 +53,7 @@ export default async function OrgAgentsPage({
         </Button>
       </div>
 
-      {visible.length === 0 ? (
+      {visible.length === 0 && departments.length === 0 ? (
         <div className="rounded-lg border border-dashed p-12 text-center">
           <h2 className="font-medium">{t("noAgentsYet")}</h2>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
@@ -65,31 +70,62 @@ export default async function OrgAgentsPage({
         </div>
       ) : (
         <div className="space-y-8">
-          {departments.map((dept) => (
-            <section key={dept}>
-              <h2 className="text-muted-foreground mb-3 text-xs font-medium uppercase tracking-wide">
-                {dept}
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {byDepartment.get(dept)!.map((agent) => (
-                  <AgentCard
-                    key={agent.id}
-                    agent={agent}
-                    orgSlug={slug}
-                    canHaveSubagents
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
+          {departments.map((dept) => {
+            const members = byDepartment.get(dept.name) ?? [];
+            if (members.length === 0) return null;
+            return (
+              <section key={dept.id}>
+                <DepartmentSectionHeader
+                  orgSlug={slug}
+                  name={dept.name}
+                  pinnedRank={dept.pinnedRank}
+                  agentCount={members.length}
+                />
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {orderWithPins(members).map((agent) => (
+                    <AgentCard
+                      key={agent.id}
+                      agent={agent}
+                      orgSlug={slug}
+                      canHaveSubagents
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+          {extras.map((dept) => {
+            const members = byDepartment.get(dept) ?? [];
+            return (
+              <section key={dept || "unassigned"}>
+                <DepartmentSectionHeader
+                  orgSlug={slug}
+                  name={dept}
+                  pinnedRank={null}
+                  agentCount={members.length}
+                  unassigned={!dept}
+                />
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {orderWithPins(members).map((agent) => (
+                    <AgentCard
+                      key={agent.id}
+                      agent={agent}
+                      orgSlug={slug}
+                      canHaveSubagents
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+
+          <CreateDepartmentForm orgSlug={slug} />
+
           {archivedCount > 0 && (
             <p className="text-muted-foreground text-xs">
               {t("archivedCount", { count: archivedCount })}
             </p>
           )}
-          <p className="text-muted-foreground text-xs">
-            {t("teamTreeHint", { count: tree.length, extra: withSubordinates.size })}
-          </p>
         </div>
       )}
     </main>

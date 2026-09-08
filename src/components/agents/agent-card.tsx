@@ -12,6 +12,8 @@ import {
   MoreVertical,
   Network,
   Pause,
+  Pin,
+  PinOff,
   Play,
   Wrench,
 } from "lucide-react";
@@ -28,12 +30,15 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AgentAvatar } from "@/components/agents/agent-avatar";
 import { AgentEditSheet } from "@/components/agents/agent-edit-sheet";
 import { ChatDrawer } from "@/components/agents/chat-drawer";
-import { setAgentStatus } from "@/app/[locale]/(dashboard)/agents/actions";
+import { setAgentPin, setAgentStatus } from "@/app/[locale]/(dashboard)/agents/actions";
 import type { AgentConfig } from "@/db/schema";
 
 const STATUS_STYLE: Record<string, string> = {
@@ -41,6 +46,8 @@ const STATUS_STYLE: Record<string, string> = {
   paused: "bg-amber-500/10 text-amber-600",
   archived: "bg-muted text-muted-foreground",
 };
+
+const MAX_PIN = 5;
 
 export function AgentCard({
   agent,
@@ -67,12 +74,28 @@ export function AgentCard({
     });
   }
 
+  function pin(rank: number | null) {
+    startTransition(async () => {
+      try {
+        await setAgentPin(agent.agentId, rank);
+        if (rank !== null) toast.success(t("pinnedTo", { position: rank }));
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : t("failedToUpdate"));
+      }
+    });
+  }
+
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex-row items-start gap-3 space-y-0">
         <AgentAvatar agentId={agent.agentId} name={agent.name} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
+            {agent.pinnedRank !== null && (
+              <span className="inline-flex items-center gap-0.5 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                <Pin className="size-3" /> {agent.pinnedRank}
+              </span>
+            )}
             <h3 className="truncate font-medium">{agent.name}</h3>
             <Badge variant="outline" className={STATUS_STYLE[agent.status]}>
               {agent.status}
@@ -102,6 +125,28 @@ export function AgentCard({
                   <Network className="size-4" /> {t("addSubagent")}
                 </Link>
               </DropdownMenuItem>
+            )}
+            {agent.status !== "archived" && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>
+                    <Pin className="mr-2 size-4" /> {t("pinToPosition")}
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent>
+                    {Array.from({ length: MAX_PIN }, (_, i) => i + 1).map((rank) => (
+                      <DropdownMenuItem key={rank} onSelect={() => pin(rank)}>
+                        {t("pinPosition", { position: rank })}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+                {agent.pinnedRank !== null && (
+                  <DropdownMenuItem onSelect={() => pin(null)}>
+                    <PinOff className="size-4" /> {t("unpin")}
+                  </DropdownMenuItem>
+                )}
+              </>
             )}
             {agent.status === "paused" ? (
               <DropdownMenuItem onSelect={() => changeStatus("active")}>

@@ -122,6 +122,7 @@ export const agentConfigs = pgTable(
     outputFormat: text(),
     role: varchar({ length: 255 }),
     department: varchar({ length: 255 }),
+    pinnedRank: integer(),
     parentAgentId: varchar({ length: 255 }).references(
       (): AnyPgColumn => agentConfigs.agentId,
       { onDelete: "cascade" },
@@ -242,6 +243,23 @@ export const creditLedger = pgTable(
   },
   (t) => [index("credit_ledger_user_created_at_idx").on(t.userId, t.createdAt)],
 );
+
+export const departments = pgTable(
+  "departments",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    orgId: uuid()
+      .notNull()
+      .references(() => orgs.id, { onDelete: "cascade" }),
+    name: varchar({ length: 100 }).notNull(),
+    pinnedRank: integer(),
+    position: integer().notNull().default(0),
+    createdAt: timestamp().notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("departments_org_name_uq").on(t.orgId, t.name)],
+);
+
+export type Department = typeof departments.$inferSelect;
 
 export type User = typeof users.$inferSelect;
 export type Org = typeof orgs.$inferSelect;

@@ -158,7 +158,20 @@
     "send": "Send",
     "messagePlaceholder": "Message {name}…",
     "addSubagent": "Add subagent",
-    "teamTreeHint": "{count} top-level team member(s); {extra} have subagents."
+    "teamTreeHint": "{count} top-level team member(s); {extra} have subagents.",
+    "unassigned": "Unassigned",
+    "pinOptions": "Pin options",
+    "pinToPosition": "Pin to position",
+    "pinPosition": "Pin to {position}",
+    "pinnedTo": "Pinned to position {position}.",
+    "unpin": "Unpin",
+    "newDepartmentPlaceholder": "New department name",
+    "createDepartment": "Create department",
+    "creating": "Creating…",
+    "assignDepartment": "Department",
+    "assignDepartmentPlaceholder": "Choose a department",
+    "assignDepartmentHint": "Where this agent sits in the organisation. Create more departments on the Agents page.",
+    "inheritsParentDepartment": "This subagent inherits the department of its parent."
   },
   "runs": {
     "title": "Runs",
@@ -263,7 +276,9 @@
     "approvalNotFound": "Approval not found.",
     "composioNotConfigured": "Composio is not configured — set COMPOSIO_API_KEY to connect integrations.",
     "orgNameRequired": "Please enter a company name.",
-    "parentAgentNotFound": "Parent agent not found in this organisation."
+    "parentAgentNotFound": "Parent agent not found in this organisation.",
+    "departmentNameRequired": "Please enter a department name.",
+    "orgNotFound": "Organisation not found."
   },
   "companies": {
     "title": "Companies",
