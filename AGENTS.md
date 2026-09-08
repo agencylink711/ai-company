@@ -27,6 +27,7 @@ Required env in `.env.local`: `DATABASE_URL` (Neon), `NEXT_PUBLIC_CLERK_PUBLISHA
 
 ## Conventions & gotchas
 
+- **After editing `src/db/schema.ts` or running `drizzle-kit push`, RESTART `next dev` (and `rm -rf .next` if it persists).** Turbopack HMR corrupts the drizzle module graph on schema changes → runtime `TypeError: Cannot read properties of undefined (reading 'replace')` from `escapeName` inside `SQL.buildQueryFromSourceParams` (digest `2242405448`). Queries verified via `npx tsx` against the real DB work fine — it's the dev bundle, not your code.
 - Next.js App Router + Drizzle + Clerk + Vercel AI SDK (`google("gemini-3.6-flash")` — 2.5 is dead for new accounts). Server actions pattern: `actions.ts` next to page, `"use server"` at top.
 - Drizzle columns are camelCase **quoted** in raw SQL (e.g. `"isSuperuser"`); the `toolConnections` unique index is partial (`WHERE status='active'`) — use `targetWhere` in upserts.
 - `src/db/index.ts` imports `server-only` — scripts outside Next (seed, drizzle-kit) must build their own client. `src/db/seed.ts` already does.
