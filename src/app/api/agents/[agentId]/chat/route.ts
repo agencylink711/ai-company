@@ -1,9 +1,12 @@
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { convertToModelMessages, streamText, stepCountIs, type ToolSet, type UIMessage } from "ai";
 import { google } from "@ai-sdk/google";
 import { and, eq } from "drizzle-orm";
+import { cookies } from "next/headers";
 import { db } from "@/db";
 import { agentConfigs, agentRuns, creditLedger, type RunStep } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
+import { buildChatTools } from "@/lib/agent-tools";
+import { localeNames, type Locale } from "@/i18n/routing";
 
 export async function POST(
   req: Request,
@@ -22,6 +25,14 @@ export async function POST(
   const agent = rows[0];
   if (!agent) return new Response("Agent not found", { status: 404 });
 
+  // Tool listing is best-effort; chat proceeds without tools on failure.
+  const tools = await buildChatTools(agent).catch(() => ({}) as ToolSet);
+  const hasTools = Object.keys(tools).length > 0;
+
+  const localeCookie = (await cookies()).get("NEXT_LOCALE")?.value as Locale | undefined;
+  const locale = localeCookie && localeCookie in localeNames ? localeCookie : "en";
+  const languageName = localeNames[locale];
+
   const system = [
     `You are ${agent.name}, an AI employee at a one-person company.`,
     agent.description ? `Description: ${agent.description}` : null,
@@ -29,8 +40,11 @@ export async function POST(
     agent.instructions ? `Operating instructions:\n${agent.instructions}` : null,
     agent.skills.length > 0 ? `Skills: ${agent.skills.join(", ")}` : null,
     agent.outputFormat ? `Preferred output format: ${agent.outputFormat}` : null,
+    `Always respond in ${languageName}.`,
     "You are chatting directly with the company owner. Be concise, professional, and proactive.",
-    "You have no external tools connected yet — never claim to have read email, browsed the web, or used any tool. If asked to do something requiring a tool, explain you will be able to once your integrations are connected.",
+    hasTools
+      ? "You have connected tools available. Read-only tools (list, search, fetch) execute immediately. Tools that send, publish, or modify anything require the owner's approval — the owner will be asked to approve before the tool runs. Never claim to have used a tool you did not actually call."
+      : "You have no external tools connected yet — never claim to have read email, browsed the web, or used any tool. If asked to do something requiring a tool, explain you will be able to once your integrations are connected.",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -38,9 +52,10 @@ export async function POST(
   const startedAt = new Date();
 
   const result = streamText({
-    model: google("gemini-2.5-flash"),
+    model: google("gemini-3.6-flash"),
     system,
     messages: await convertToModelMessages(messages),
+    ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
     onEnd: (event) => {
       const completedAt = new Date();
       const steps: RunStep[] = [
@@ -57,7 +72,7 @@ export async function POST(
       const modelId =
         typeof event.model === "object" && "modelId" in event.model
           ? String(event.model.modelId)
-          : "gemini-2.5-flash";
+          : "gemini-3.6-flash";
 
       void db
         .insert(agentRuns)

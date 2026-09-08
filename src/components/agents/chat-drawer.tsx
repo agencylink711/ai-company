@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, type UIMessage } from "ai";
+import {
+  DefaultChatTransport,
+  getToolName,
+  lastAssistantMessageIsCompleteWithApprovalResponses,
+  type ToolUIPart,
+  type UIMessage,
+} from "ai";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Square } from "lucide-react";
+import { ArrowUp, Square, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -32,7 +39,64 @@ function textOf(message: UIMessage): string {
     .join("");
 }
 
+function isToolPart(part: UIMessage["parts"][number]): part is ToolUIPart {
+  return part.type.startsWith("tool-");
+}
+
+function ToolPartView({
+  part,
+  onApproval,
+}: {
+  part: ToolUIPart;
+  onApproval: (id: string, approve: boolean) => void;
+}) {
+  const t = useTranslations("agents");
+  const toolName = getToolName(part);
+  if (part.state === "approval-requested") {
+    return (
+      <div className="my-1 rounded-md border border-purple-300/60 bg-purple-50 p-2 text-xs dark:border-purple-500/40 dark:bg-purple-500/10">
+        <p className="flex items-center gap-1.5 font-medium">
+          <Wrench className="size-3.5" />
+          {toolName}
+        </p>
+        {part.input != null && (
+          <pre className="mt-1 max-h-32 overflow-auto whitespace-pre-wrap break-all text-[10px] opacity-80">
+            {JSON.stringify(part.input, null, 2)}
+          </pre>
+        )}
+        <p className="mt-1 opacity-80">
+          {t("approvalNotice")}
+        </p>
+        <div className="mt-2 flex gap-2">
+          <Button size="sm" onClick={() => onApproval(part.approval.id, true)}>
+            {t("approve")}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => onApproval(part.approval.id, false)}
+          >
+            {t("deny")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const summary =
+    part.state === "output-available" || part.state === "output-error"
+      ? `${toolName} — ${part.state === "output-error" ? t("failed") : t("done")}`
+      : toolName;
+  return (
+    <div className="text-muted-foreground my-1 flex items-center gap-1.5 text-[10px]">
+      <Wrench className="size-3" />
+      {summary}
+    </div>
+  );
+}
+
 function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void }) {
+  const t = useTranslations("agents");
   const [transport] = useState(
     () =>
       new DefaultChatTransport<UIMessage>({
@@ -40,10 +104,12 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
       }),
   );
 
-  const { messages, sendMessage, status, stop, error, clearError } = useChat({
-    id: agent.agentId,
-    transport,
-  });
+  const { messages, sendMessage, status, stop, error, clearError, addToolApprovalResponse } =
+    useChat({
+      id: agent.agentId,
+      transport,
+      sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+    });
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const streaming = status === "submitted" || status === "streaming";
@@ -60,15 +126,19 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
     setInput("");
   }
 
+  function handleApproval(id: string, approve: boolean) {
+    addToolApprovalResponse({ id, approved: approve });
+  }
+
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()} >
       <SheetContent className="flex w-full flex-col gap-0 sm:max-w-lg">
         <SheetHeader className="flex-row items-center gap-3 border-b">
           <AgentAvatar agentId={agent.agentId} name={agent.name} className="size-9" />
           <div className="min-w-0">
-            <SheetTitle>Chat with {agent.name}</SheetTitle>
+            <SheetTitle>{t("chatWith", { name: agent.name })}</SheetTitle>
             <SheetDescription className="truncate">
-              {agent.role ?? "AI employee"} · tool-free chat (Phase 5)
+              {t("chatDescription", { role: agent.role ?? t("aiEmployee") })}
             </SheetDescription>
           </div>
         </SheetHeader>
@@ -76,9 +146,9 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
           {messages.length === 0 && (
             <div className="text-muted-foreground mt-8 text-center text-sm">
-              <p>Say hello to your {agent.role ?? "AI employee"}.</p>
+              <p>{t("emptyGreeting", { role: agent.role ?? t("aiEmployee") })}</p>
               <p className="mt-1 text-xs">
-                Try: &ldquo;What can you do for me this week?&rdquo;
+                {t("emptySuggestion")}
               </p>
             </div>
           )}
@@ -98,7 +168,16 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
                 }
               >
                 {m.role === "assistant" ? (
-                  <Markdown text={textOf(m)} />
+                  <>
+                    {m.parts.filter(isToolPart).map((part, i) => (
+                      <ToolPartView
+                        key={`${m.id}-tool-${i}`}
+                        part={part}
+                        onApproval={handleApproval}
+                      />
+                    ))}
+                    <Markdown text={textOf(m)} />
+                  </>
                 ) : (
                   <p className="whitespace-pre-wrap">{textOf(m)}</p>
                 )}
@@ -106,13 +185,13 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
             </div>
           ))}
           {streaming && (
-            <div className="text-muted-foreground text-xs">thinking…</div>
+            <div className="text-muted-foreground text-xs">{t("chatThinking")}</div>
           )}
           {error && (
             <div className="rounded-md border border-destructive/40 bg-destructive/5 p-2 text-xs text-destructive">
               {error.message}{" "}
               <button className="underline" onClick={() => clearError()}>
-                dismiss
+                {t("dismiss")}
               </button>
             </div>
           )}
@@ -124,7 +203,7 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
             <textarea
               rows={1}
               value={input}
-              placeholder={`Message ${agent.name}…`}
+              placeholder={t("messagePlaceholder", { name: agent.name })}
               className="max-h-32 flex-1 resize-none rounded-md border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
@@ -137,12 +216,12 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
             {streaming ? (
               <Button size="icon" variant="outline" onClick={stop}>
                 <Square className="size-4" />
-                <span className="sr-only">Stop</span>
+                <span className="sr-only">{t("stop")}</span>
               </Button>
             ) : (
               <Button size="icon" onClick={send} disabled={!input.trim()}>
                 <ArrowUp className="size-4" />
-                <span className="sr-only">Send</span>
+                <span className="sr-only">{t("send")}</span>
               </Button>
             )}
           </div>

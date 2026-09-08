@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,7 +11,7 @@ import { OrgChartView } from "@/components/onboarding/org-chart-view";
 import { useUserDetail } from "@/context/user-detail-context";
 import type { SeedTemplate } from "@/lib/seed-templates";
 import type { InterviewQuestions, TailoredOrg } from "@/lib/org-schema";
-import { generateOrg, hireTeam, startInterview } from "@/app/(dashboard)/onboarding/actions";
+import { generateOrg, hireTeam, startInterview } from "@/app/[locale]/(dashboard)/onboarding/actions";
 
 type Step = "interview" | "review" | "hiring";
 
@@ -20,6 +21,7 @@ export function OnboardingWizard({
   template: SeedTemplate;
 }) {
   const router = useRouter();
+  const t = useTranslations("onboarding");
   const { user } = useUserDetail();
   const [step, setStep] = useState<Step>("interview");
   const [questions, setQuestions] = useState<InterviewQuestions | null>(null);
@@ -36,7 +38,7 @@ export function OnboardingWizard({
       try {
         setQuestions(await startInterview(template.slug));
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to start interview");
+        setError(e instanceof Error ? e.message : t("failedToStartInterview"));
       }
     });
   }
@@ -53,7 +55,7 @@ export function OnboardingWizard({
         setOrg(tailored);
         setStep("review");
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to generate org chart");
+        setError(e instanceof Error ? e.message : t("failedToGenerateOrg"));
       }
     });
   }
@@ -67,7 +69,7 @@ export function OnboardingWizard({
         await hireTeam({ templateSlug: template.slug, org });
         router.push("/agents");
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to hire team");
+        setError(e instanceof Error ? e.message : t("failedToHireTeam"));
         setStep("review");
       }
     });
@@ -84,15 +86,14 @@ export function OnboardingWizard({
       {step === "interview" && !questions && (
         <Card>
           <CardHeader>
-            <CardTitle>AI interview — {template.name}</CardTitle>
+            <CardTitle>{t("interviewTitle", { templateName: template.name })}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              4 quick questions so your AI team fits your business. The CEO copilot
-              conducts the interview.
+              {t("interviewIntro")}
             </p>
             <Button onClick={beginInterview} disabled={pending}>
-              {pending ? "Preparing…" : "Start interview"}
+              {pending ? t("preparing") : t("startInterview")}
             </Button>
           </CardContent>
         </Card>
@@ -101,7 +102,7 @@ export function OnboardingWizard({
       {step === "interview" && questions && (
         <Card>
           <CardHeader>
-            <CardTitle>A few questions about your business</CardTitle>
+            <CardTitle>{t("fewQuestionsTitle")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
             {questions.questions.map((q, i) => (
@@ -120,7 +121,7 @@ export function OnboardingWizard({
               </div>
             ))}
             <Button onClick={tailor} disabled={pending}>
-              {pending ? "Tailoring your org…" : "Generate my org chart"}
+              {pending ? t("tailoring") : t("generateOrgChart")}
             </Button>
           </CardContent>
         </Card>
@@ -131,11 +132,28 @@ export function OnboardingWizard({
           <OrgChartView org={org} />
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">
-              Cost: <span className="font-medium text-foreground">{roleCount} agent credits</span>{" "}
-              (you have {user.agentCredits})
+              {user.isSuperuser ? (
+                t.rich("costSuperuser", {
+                  roleCount,
+                  credits: (chunks) => (
+                    <span className="font-medium text-foreground">{chunks}</span>
+                  ),
+                })
+              ) : (
+                t.rich("costLimited", {
+                  roleCount,
+                  agentCredits: user.agentCredits,
+                  credits: (chunks) => (
+                    <span className="font-medium text-foreground">{chunks}</span>
+                  ),
+                })
+              )}
             </p>
-            <Button onClick={hire} disabled={pending || step === "hiring" || roleCount > user.agentCredits}>
-              {step === "hiring" ? "Hiring your team…" : "Hire Team"}
+            <Button
+              onClick={hire}
+              disabled={pending || step === "hiring" || (!user.isSuperuser && roleCount > user.agentCredits)}
+            >
+              {step === "hiring" ? t("hiring") : t("hireTeam")}
             </Button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -8,6 +9,7 @@ import {
 import type { AgentConfigDraft } from "@/lib/agent-schema";
 
 export function AgentAnatomy({ draft }: { draft: AgentConfigDraft }) {
+  const t = useTranslations("agents");
   return (
     <div className="space-y-4">
       <Card>
@@ -22,21 +24,21 @@ export function AgentAnatomy({ draft }: { draft: AgentConfigDraft }) {
         <CardContent className="space-y-4">
           <section>
             <h4 className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
-              Objective
+              {t("fieldObjective")}
             </h4>
             <p className="mt-1 text-sm">{draft.objective}</p>
           </section>
 
           <section>
             <h4 className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
-              Instructions
+              {t("fieldInstructions")}
             </h4>
             <p className="mt-1 whitespace-pre-wrap text-sm">{draft.instructions}</p>
           </section>
 
           <section>
             <h4 className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
-              Skills
+              {t("fieldSkills")}
             </h4>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {draft.skills.map((s) => (
@@ -49,10 +51,10 @@ export function AgentAnatomy({ draft }: { draft: AgentConfigDraft }) {
 
           <section>
             <h4 className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
-              Tools
+              {t("fieldTools")}
             </h4>
             {draft.tools.length === 0 ? (
-              <p className="text-muted-foreground mt-1 text-sm">No tools suggested.</p>
+              <p className="text-muted-foreground mt-1 text-sm">{t("noTools")}</p>
             ) : (
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {draft.tools.map((t) => (
@@ -66,21 +68,26 @@ export function AgentAnatomy({ draft }: { draft: AgentConfigDraft }) {
 
           <section>
             <h4 className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
-              Schedule
+              {t("fieldSchedule")}
             </h4>
             {draft.schedule ? (
               <p className="mt-1 text-sm">
-                {draft.schedule.type} — {draft.schedule.frequency}
-                {draft.schedule.time ? ` at ${draft.schedule.time}` : ""}
+                {t("scheduleInfo", {
+                  type: draft.schedule.type,
+                  frequency: draft.schedule.frequency,
+                })}
+                {draft.schedule.time
+                  ? ` ${t("scheduleAt", { time: draft.schedule.time })}`
+                  : ""}
               </p>
             ) : (
-              <p className="text-muted-foreground mt-1 text-sm">No schedule.</p>
+              <p className="text-muted-foreground mt-1 text-sm">{t("noSchedule")}</p>
             )}
           </section>
 
           <section>
             <h4 className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
-              Output format
+              {t("fieldOutputFormat")}
             </h4>
             <p className="mt-1 text-sm">{draft.outputFormat}</p>
           </section>

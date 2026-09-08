@@ -1,13 +1,20 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import createIntlMiddleware from "next-intl/middleware";
+import { routing } from "@/i18n/routing";
 
-const isProtectedRoute = createRouteMatcher(["/(dashboard|agents|runs|integrations|templates|settings|profile)(/.*)?"]);
+const intlMiddleware = createIntlMiddleware(routing);
+
+const isProtectedRoute = createRouteMatcher([
+  "/:locale(dashboard|agents|runs|integrations|templates|settings|profile)(/.*)?",
+]);
 
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
+  const isApi = req.nextUrl.pathname.startsWith("/api");
+  if (!isApi && isProtectedRoute(req)) {
     await auth.protect();
   }
-  return NextResponse.next();
+  if (isApi) return;
+  return intlMiddleware(req);
 });
 
 export const config = {

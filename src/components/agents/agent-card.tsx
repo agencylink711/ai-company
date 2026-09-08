@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   Archive,
@@ -30,7 +31,7 @@ import {
 import { AgentAvatar } from "@/components/agents/agent-avatar";
 import { AgentEditSheet } from "@/components/agents/agent-edit-sheet";
 import { ChatDrawer } from "@/components/agents/chat-drawer";
-import { setAgentStatus } from "@/app/(dashboard)/agents/actions";
+import { setAgentStatus } from "@/app/[locale]/(dashboard)/agents/actions";
 import type { AgentConfig } from "@/db/schema";
 
 const STATUS_STYLE: Record<string, string> = {
@@ -40,6 +41,7 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 export function AgentCard({ agent }: { agent: AgentConfig }) {
+  const t = useTranslations("agents");
   const [editOpen, setEditOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -48,9 +50,9 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
     startTransition(async () => {
       try {
         await setAgentStatus(agent.agentId, status);
-        toast.success(`Agent ${status === "active" ? "resumed" : status}.`);
+        toast.success(t("statusUpdated", { status }));
       } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Failed to update agent");
+        toast.error(e instanceof Error ? e.message : t("failedToUpdate"));
       }
     });
   }
@@ -67,7 +69,7 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
             </Badge>
           </div>
           <p className="text-muted-foreground truncate text-xs">
-            {agent.role ?? "Agent"}
+            {agent.role ?? t("defaultRole")}
             {agent.department ? ` · ${agent.department}` : ""}
           </p>
         </div>
@@ -75,20 +77,20 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon-sm" disabled={pending}>
               <MoreVertical className="size-4" />
-              <span className="sr-only">Agent actions</span>
+              <span className="sr-only">{t("agentActions")}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setEditOpen(true)}>
-              Edit agent
+              {t("editAgent")}
             </DropdownMenuItem>
             {agent.status === "paused" ? (
               <DropdownMenuItem onSelect={() => changeStatus("active")}>
-                <Play className="size-4" /> Resume
+                <Play className="size-4" /> {t("resume")}
               </DropdownMenuItem>
             ) : agent.status === "active" ? (
               <DropdownMenuItem onSelect={() => changeStatus("paused")}>
-                <Pause className="size-4" /> Pause
+                <Pause className="size-4" /> {t("pause")}
               </DropdownMenuItem>
             ) : null}
             {agent.status !== "archived" && (
@@ -98,7 +100,7 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
                   variant="destructive"
                   onSelect={() => changeStatus("archived")}
                 >
-                  <Archive className="size-4" /> Archive
+                  <Archive className="size-4" /> {t("archive")}
                 </DropdownMenuItem>
               </>
             )}
@@ -124,7 +126,7 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
         </div>
         <div className="text-muted-foreground flex items-center gap-4 text-xs">
           <span className="inline-flex items-center gap-1">
-            <Wrench className="size-3.5" /> {agent.tools.length} tools
+            <Wrench className="size-3.5" /> {t("toolsCount", { count: agent.tools.length })}
           </span>
           {agent.schedule && (
             <span className="inline-flex items-center gap-1">
@@ -139,12 +141,12 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
           size="sm"
           variant="outline"
           className="flex-1"
-          onClick={() => toast("Runs arrive in Phase 6 — scheduling MVP.")}
+          onClick={() => toast(t("runsPhase6"))}
         >
-          <Bot className="size-4" /> Run
+          <Bot className="size-4" /> {t("run")}
         </Button>
         <Button size="sm" className="flex-1" onClick={() => setChatOpen(true)}>
-          <MessageSquareText className="size-4" /> Chat
+          <MessageSquareText className="size-4" /> {t("chat")}
         </Button>
       </CardFooter>
 

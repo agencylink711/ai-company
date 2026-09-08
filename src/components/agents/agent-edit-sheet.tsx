@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +23,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
-import { updateAgent } from "@/app/(dashboard)/agents/actions";
+import { updateAgent } from "@/app/[locale]/(dashboard)/agents/actions";
 import type { AgentConfig, AgentSchedule } from "@/db/schema";
 
 function EditForm({
@@ -33,6 +34,7 @@ function EditForm({
   onClose: () => void;
 }) {
   const router = useRouter();
+  const t = useTranslations("agents");
   const [pending, startTransition] = useTransition();
   const [name, setName] = useState(agent.name);
   const [description, setDescription] = useState(agent.description ?? "");
@@ -72,11 +74,11 @@ function EditForm({
           schedule,
           outputFormat,
         });
-        toast.success("Agent updated.");
+        toast.success(t("updated"));
         onClose();
         router.refresh();
       } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Failed to update agent");
+        toast.error(e instanceof Error ? e.message : t("failedToUpdate"));
       }
     });
   }
@@ -85,16 +87,16 @@ function EditForm({
     <Sheet open onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="gap-0 overflow-y-auto sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Edit agent</SheetTitle>
+          <SheetTitle>{t("editTitle")}</SheetTitle>
           <SheetDescription>{agent.agentId}</SheetDescription>
         </SheetHeader>
         <div className="flex-1 space-y-4 p-4">
           <div className="space-y-1.5">
-            <Label htmlFor="edit-name">Name</Label>
+            <Label htmlFor="edit-name">{t("fieldName")}</Label>
             <Input id="edit-name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="edit-description">Description</Label>
+            <Label htmlFor="edit-description">{t("fieldDescription")}</Label>
             <Textarea
               id="edit-description"
               value={description}
@@ -102,7 +104,7 @@ function EditForm({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="edit-objective">Objective</Label>
+            <Label htmlFor="edit-objective">{t("fieldObjective")}</Label>
             <Textarea
               id="edit-objective"
               value={objective}
@@ -110,7 +112,7 @@ function EditForm({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="edit-instructions">Instructions</Label>
+            <Label htmlFor="edit-instructions">{t("fieldInstructions")}</Label>
             <Textarea
               id="edit-instructions"
               rows={5}
@@ -119,12 +121,12 @@ function EditForm({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="edit-skills">Skills (comma-separated tags)</Label>
+            <Label htmlFor="edit-skills">{t("skillsTagsLabel")}</Label>
             <Input id="edit-skills" value={skills} onChange={(e) => setSkills(e.target.value)} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>Schedule</Label>
+              <Label>{t("fieldSchedule")}</Label>
               <Select
                 value={scheduleType}
                 onValueChange={(v) => setScheduleType(v as AgentSchedule["type"] | "none")}
@@ -133,16 +135,16 @@ function EditForm({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="none">No schedule</SelectItem>
-                  <SelectItem value="daily">Daily</SelectItem>
-                  <SelectItem value="weekly">Weekly</SelectItem>
-                  <SelectItem value="custom">Custom</SelectItem>
+                  <SelectItem value="none">{t("scheduleNone")}</SelectItem>
+                  <SelectItem value="daily">{t("scheduleDaily")}</SelectItem>
+                  <SelectItem value="weekly">{t("scheduleWeekly")}</SelectItem>
+                  <SelectItem value="custom">{t("scheduleCustom")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             {scheduleType !== "none" && (
               <div className="space-y-1.5">
-                <Label htmlFor="edit-time">Time (UTC)</Label>
+                <Label htmlFor="edit-time">{t("timeUtcLabel")}</Label>
                 <Input
                   id="edit-time"
                   type="time"
@@ -153,7 +155,7 @@ function EditForm({
             )}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="edit-output">Output format</Label>
+            <Label htmlFor="edit-output">{t("fieldOutputFormat")}</Label>
             <Textarea
               id="edit-output"
               value={outputFormat}
@@ -163,10 +165,10 @@ function EditForm({
         </div>
         <SheetFooter className="flex-row">
           <Button variant="outline" onClick={onClose} disabled={pending}>
-            Cancel
+            {t("cancel")}
           </Button>
           <Button onClick={save} disabled={pending}>
-            {pending ? "Saving…" : "Save changes"}
+            {pending ? t("saving") : t("saveChanges")}
           </Button>
         </SheetFooter>
       </SheetContent>

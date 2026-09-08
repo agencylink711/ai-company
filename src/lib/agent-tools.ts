@@ -1,0 +1,135 @@
+import "server-only";
+
+import { and, eq } from "drizzle-orm";
+import { jsonSchema, tool, type ToolSet } from "ai";
+import { db } from "@/db";
+import { agentConfigs, agentRuns, approvals, toolConnections } from "@/db/schema";
+import { executeTool, getComposio } from "@/lib/composio";
+
+const READ_ONLY_PATTERN = /\b(GET|LIST|FETCH|SEARCH|FIND|RETRIEVE)\b/;
+const MAX_TOOLS_PER_RUN = 40;
+
+async function listAgentRawTools(
+  agent: typeof agentConfigs.$inferSelect,
+) {
+  const connected = await db
+    .select({ slug: toolConnections.toolSlug })
+    .from(toolConnections)
+    .where(
+      and(
+        eq(toolConnections.userId, agent.userId),
+        eq(toolConnections.status, "active"),
+      ),
+    );
+  const connectedSlugs = new Set(connected.map((c) => c.slug));
+  const toolkits = agent.tools.filter((t) => connectedSlugs.has(t));
+  if (toolkits.length === 0) return [];
+
+  const composio = getComposio();
+  return composio.tools.getRawComposioTools({
+    toolkits,
+    important: true,
+    limit: MAX_TOOLS_PER_RUN,
+  });
+}
+
+export function requiresApproval(toolSlug: string): boolean {
+  return !READ_ONLY_PATTERN.test(toolSlug);
+}
+
+export class ApprovalRequiredError extends Error {
+  constructor(
+    public readonly approvalId: string,
+    public readonly toolSlug: string,
+  ) {
+    super(`Owner approval required for ${toolSlug}`);
+  }
+}
+
+/** Walks the `cause` chain AI SDK wraps tool-execute errors in. */
+export function unwrapError(e: unknown): unknown {
+  let current = e;
+  const seen = new Set<unknown>();
+  while (
+    current instanceof Error &&
+    current.cause instanceof Error &&
+    !seen.has(current)
+  ) {
+    seen.add(current);
+    current = current.cause;
+  }
+  return current;
+}
+
+export async function buildAgentTools(
+  agent: typeof agentConfigs.$inferSelect,
+  runId: string,
+): Promise<ToolSet> {
+  const rawTools = await listAgentRawTools(agent);
+
+  const tools: ToolSet = {};
+  for (const raw of rawTools) {
+    if (!raw.slug || tools[raw.slug]) continue;
+    const toolSlug = raw.slug;
+    tools[toolSlug] = tool({
+      description:
+        requiresApproval(toolSlug) && raw.description
+          ? `${raw.description} (requires owner approval before execution)`
+          : (raw.description ?? raw.name),
+      inputSchema: jsonSchema<Record<string, unknown>>(
+        (raw.inputParameters ?? { type: "object", properties: {} }) as never,
+      ),
+      execute: async (args) => {
+        if (requiresApproval(toolSlug)) {
+          const [row] = await db
+            .insert(approvals)
+            .values({
+              orgId: agent.orgId,
+              runId,
+              agentId: agent.agentId,
+              summary: `Agent requested ${toolSlug}`,
+              payload: { toolSlug, args },
+              status: "pending",
+            })
+            .returning({ id: approvals.id });
+          await db
+            .update(agentRuns)
+            .set({ status: "awaiting_approval" })
+            .where(eq(agentRuns.id, runId));
+          throw new ApprovalRequiredError(row.id, toolSlug);
+        }
+        return executeTool(agent.userId, toolSlug, args);
+      },
+    });
+  }
+  return tools;
+}
+
+/**
+ * Tools for interactive chat. Approval-gated tools use the AI SDK's native
+ * `needsApproval` mechanism — the stream pauses and the owner decides inline;
+ * `execute` only runs after an explicit approval.
+ */
+export async function buildChatTools(
+  agent: typeof agentConfigs.$inferSelect,
+): Promise<ToolSet> {
+  const rawTools = await listAgentRawTools(agent);
+
+  const tools: ToolSet = {};
+  for (const raw of rawTools) {
+    if (!raw.slug || tools[raw.slug]) continue;
+    const toolSlug = raw.slug;
+    tools[toolSlug] = tool({
+      description:
+        requiresApproval(toolSlug) && raw.description
+          ? `${raw.description} (requires owner approval before execution)`
+          : (raw.description ?? raw.name),
+      inputSchema: jsonSchema<Record<string, unknown>>(
+        (raw.inputParameters ?? { type: "object", properties: {} }) as never,
+      ),
+      needsApproval: requiresApproval(toolSlug),
+      execute: async (args) => executeTool(agent.userId, toolSlug, args),
+    });
+  }
+  return tools;
+}

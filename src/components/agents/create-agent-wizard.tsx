@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,18 +21,19 @@ import {
   createAgent,
   generateAgentConfig,
   suggestAgentClarifications,
-} from "@/app/(dashboard)/agents/actions";
+} from "@/app/[locale]/(dashboard)/agents/actions";
 
 const CHIPS = [
-  "A daily market-research analyst who summarizes competitor news",
-  "A social-media manager who drafts 3 posts per week",
-  "A compliance officer who reviews my weekly reports",
-  "A customer-support agent who drafts email replies",
+  "chipMarketResearch",
+  "chipSocialMedia",
+  "chipCompliance",
+  "chipSupport",
 ];
 
 type Step = "describe" | "clarify" | "review" | "creating";
 
 export function CreateAgentWizard() {
+  const t = useTranslations("agents");
   const router = useRouter();
   const { user, refresh } = useUserDetail();
   const [step, setStep] = useState<Step>("describe");
@@ -44,7 +46,7 @@ export function CreateAgentWizard() {
 
   function clarify() {
     if (prompt.trim().length < 10) {
-      setError("Describe the agent in at least a few words.");
+      setError(t("minPromptError"));
       return;
     }
     setError(null);
@@ -53,7 +55,7 @@ export function CreateAgentWizard() {
         setQuestions(await suggestAgentClarifications(prompt));
         setStep("clarify");
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to start");
+        setError(e instanceof Error ? e.message : t("failedToStart"));
       }
     });
   }
@@ -70,7 +72,7 @@ export function CreateAgentWizard() {
         setDraft(config);
         setStep("review");
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to generate agent");
+        setError(e instanceof Error ? e.message : t("failedToGenerate"));
       }
     });
   }
@@ -82,11 +84,11 @@ export function CreateAgentWizard() {
     startTransition(async () => {
       try {
         await createAgent(draft);
-        toast.success(`${draft.name} is hired!`);
+        toast.success(t("hired", { name: draft.name }));
         refresh();
         router.push("/agents");
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to create agent");
+        setError(e instanceof Error ? e.message : t("failedToCreate"));
         setStep("review");
       }
     });
@@ -103,16 +105,17 @@ export function CreateAgentWizard() {
       {step === "describe" && (
         <Card>
           <CardHeader>
-            <CardTitle>Create an agent</CardTitle>
+            <CardTitle>{t("describeTitle")}</CardTitle>
             <p className="text-muted-foreground text-sm">
-              Describe the AI employee you need in plain language. Cost: 1 agent credit
-              (you have {user.agentCredits}).
+              {t("describeHint", {
+                credits: user.isSuperuser ? "∞" : user.agentCredits,
+              })}
             </p>
           </CardHeader>
           <CardContent className="space-y-4">
             <Textarea
               rows={4}
-              placeholder="e.g. An analyst who checks lottery statistics every morning and writes a short probability briefing…"
+              placeholder={t("promptPlaceholder")}
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
             />
@@ -124,12 +127,12 @@ export function CreateAgentWizard() {
                   className="rounded-full border bg-muted/50 px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   onClick={() => setPrompt(chip)}
                 >
-                  {chip}
+                  {t(chip)}
                 </button>
               ))}
             </div>
             <Button onClick={clarify} disabled={pending}>
-              {pending ? "Thinking…" : "Continue"}
+              {pending ? t("thinking") : t("continue")}
             </Button>
           </CardContent>
         </Card>
@@ -138,13 +141,13 @@ export function CreateAgentWizard() {
       {step === "clarify" && questions && (
         <Card>
           <CardHeader>
-            <CardTitle>A few questions first</CardTitle>
+            <CardTitle>{t("clarifyTitle")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
             {questions.questions.map((q, i) => (
               <div key={q.id} className="space-y-1.5">
                 <Label htmlFor={q.id}>
-                  {i + 1}. {q.text}
+                  {t("questionLabel", { number: i + 1, text: q.text })}
                 </Label>
                 {q.hint && <p className="text-muted-foreground text-xs">{q.hint}</p>}
                 <Input
@@ -157,7 +160,7 @@ export function CreateAgentWizard() {
               </div>
             ))}
             <Button onClick={generate} disabled={pending}>
-              {pending ? "Designing your agent…" : "Generate agent"}
+              {pending ? t("designing") : t("generateAgent")}
             </Button>
           </CardContent>
         </Card>
@@ -165,18 +168,23 @@ export function CreateAgentWizard() {
 
       {draft && (step === "review" || step === "creating") && (
         <div className="space-y-4">
-          <h2 className="font-medium">Agent anatomy — review before hiring</h2>
+          <h2 className="font-medium">{t("reviewTitle")}</h2>
           <AgentAnatomy draft={draft} />
           <div className="flex items-center justify-between">
             <p className="text-muted-foreground text-sm">
-              Cost: <span className="text-foreground font-medium">1 agent credit</span>{" "}
-              (you have {user.agentCredits})
+              {t("costPrefix")}{" "}
+              <span className="text-foreground font-medium">
+                {t("creditsUnit")}
+              </span>{" "}
+              {t("costSuffix", {
+                credits: user.isSuperuser ? "∞" : user.agentCredits,
+              })}
             </p>
             <Button
               onClick={hire}
-              disabled={pending || step === "creating" || user.agentCredits < 1}
+              disabled={pending || step === "creating" || (!user.isSuperuser && user.agentCredits < 1)}
             >
-              {step === "creating" ? "Hiring…" : "Hire Agent"}
+              {step === "creating" ? t("hiring") : t("hireAgent")}
             </Button>
           </div>
         </div>

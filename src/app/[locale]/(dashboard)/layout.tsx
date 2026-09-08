@@ -1,0 +1,34 @@
+import { currentUser } from "@clerk/nextjs/server";
+import type { ReactNode } from "react";
+import { UserButton } from "@clerk/nextjs";
+import { UserDetailProvider } from "@/context/user-detail-context";
+import { Sidebar } from "@/components/dashboard/sidebar";
+import { LanguageSwitcher } from "@/components/dashboard/language-switcher";
+import { Toaster } from "@/components/ui/sonner";
+import { getOrCreateDashboardUser } from "@/lib/user-service";
+import { countActiveAgents } from "@/lib/agents-service";
+
+export default async function DashboardLayout({ children }: { children: ReactNode }) {
+  const user = await getOrCreateDashboardUser();
+  const clerkUser = await currentUser();
+  const agentCount = await countActiveAgents();
+
+  return (
+    <UserDetailProvider user={user} agentCount={agentCount}>
+      <div className="flex min-h-screen">
+        <Sidebar />
+        <div className="flex flex-1 flex-col">
+          <header className="flex items-center justify-end gap-4 border-b px-6 py-3">
+            <LanguageSwitcher />
+            <span className="text-sm text-muted-foreground">
+              {clerkUser ? [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || clerkUser.username : ""}
+            </span>
+            <UserButton />
+          </header>
+          <main className="flex-1">{children}</main>
+        </div>
+      </div>
+      <Toaster />
+    </UserDetailProvider>
+  );
+}

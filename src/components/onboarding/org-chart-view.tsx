@@ -1,9 +1,11 @@
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShieldCheck } from "lucide-react";
 import type { TailoredOrg } from "@/lib/org-schema";
 
 export function OrgChartView({ org }: { org: TailoredOrg }) {
+  const t = useTranslations("onboarding");
   const roleCount = org.departments.reduce((n, d) => n + d.roles.length, 0);
   return (
     <Card>
@@ -11,7 +13,7 @@ export function OrgChartView({ org }: { org: TailoredOrg }) {
         <CardTitle className="flex items-center justify-between gap-2">
           <span>{org.orgName}</span>
           <span className="text-sm font-normal text-muted-foreground">
-            {roleCount} agents
+            {t("agentCount", { roleCount })}
           </span>
         </CardTitle>
       </CardHeader>
@@ -47,7 +49,7 @@ export function OrgChartView({ org }: { org: TailoredOrg }) {
         {org.complianceNotes && org.complianceNotes.length > 0 && (
           <div className="rounded-md border border-emerald-600/30 bg-emerald-500/5 p-3">
             <p className="flex items-center gap-2 text-sm font-medium">
-              <ShieldCheck className="size-4 text-emerald-600" /> Compliance notes
+              <ShieldCheck className="size-4 text-emerald-600" /> {t("complianceNotes")}
             </p>
             <ul className="mt-1 list-inside list-disc text-xs text-muted-foreground">
               {org.complianceNotes.map((n) => (

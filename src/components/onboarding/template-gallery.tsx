@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,6 +30,7 @@ function OrgPreview({ template }: { template: SeedTemplate }) {
 }
 
 export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
+  const tr = useTranslations("templates");
   return (
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {templates.map((t) => (
@@ -38,7 +40,7 @@ export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
               <CardTitle className="text-base">{t.name}</CardTitle>
               {t.complianceLevel === "elevated" && (
                 <Badge variant="outline" className="gap-1">
-                  <ShieldCheck className="size-3" /> Elevated compliance
+                  <ShieldCheck className="size-3" /> {tr("elevatedCompliance")}
                 </Badge>
               )}
             </div>
@@ -50,7 +52,7 @@ export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
           <CardFooter>
             <Button asChild className="w-full">
               <Link href={`/onboarding?template=${t.slug}`}>
-                Start with this team
+                {tr("startWithThisTeam")}
               </Link>
             </Button>
           </CardFooter>

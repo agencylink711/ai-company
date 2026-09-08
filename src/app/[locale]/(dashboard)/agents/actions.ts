@@ -1,0 +1,179 @@
+"use server";
+
+import { generateObject } from "ai";
+import { google } from "@ai-sdk/google";
+import { and, eq, sql } from "drizzle-orm";
+import { db } from "@/db";
+import { agentConfigs, agentRuns, creditLedger, orgs, users } from "@/db/schema";
+import type { AgentSchedule } from "@/db/schema";
+import { requireUserRow } from "@/lib/user-service";
+import { inngest } from "@/lib/inngest";
+import { ensureNextRun } from "@/lib/run-executor";
+import {
+  agentClarificationsSchema,
+  agentConfigDraftSchema,
+  type AgentClarifications,
+  type AgentConfigDraft,
+} from "@/lib/agent-schema";
+
+const SUGGESTION_CHIPS = [
+  "A daily market-research analyst who summarizes competitor news",
+  "A social-media manager who drafts 3 posts per week",
+  "A compliance officer who reviews my weekly reports",
+  "A customer-support agent who drafts email replies",
+];
+
+export async function getSuggestionChips(): Promise<string[]> {
+  return SUGGESTION_CHIPS;
+}
+
+export async function suggestAgentClarifications(
+  prompt: string,
+): Promise<AgentClarifications> {
+  const { object } = await generateObject({
+    model: google("gemini-3.6-flash"),
+    schema: agentClarificationsSchema,
+    prompt: [
+      `A one-person company owner wants to create a single AI employee. Their request:`,
+      prompt,
+      "Write 2-4 short clarifying questions that would most improve the agent's objective and instructions.",
+      "Each question: id (kebab-case key), text, optional hint. Ask only what the request leaves unclear — do not repeat information already given.",
+    ].join("\n"),
+  });
+  return object;
+}
+
+export async function generateAgentConfig(
+  prompt: string,
+  answers: Record<string, string>,
+): Promise<AgentConfigDraft> {
+  const answerText = Object.entries(answers)
+    .map(([q, a]) => `Q: ${q}\nA: ${a}`)
+    .join("\n\n");
+
+  const { object } = await generateObject({
+    model: google("gemini-3.6-flash"),
+    schema: agentConfigDraftSchema,
+    prompt: [
+      "Design a single AI employee (agent config) for a one-person company from the request and answers below.",
+      `Request: ${prompt}`,
+      `Clarification answers:\n${answerText}`,
+      "Fields: name (short, human-like), description, objective (one sentence), instructions (detailed operating instructions, second person),",
+      "skills (3-6 short tags), tools (0-4 tool slugs like 'gmail', 'slack', 'reddit', 'google-docs'; only suggest, connection comes later),",
+      "schedule (null or { type: 'daily'|'weekly'|'custom', frequency, time 'HH:MM', dayOfWeek 0-6 for weekly }),",
+      "outputFormat (how the deliverable should be formatted), role (job title), department (nullable).",
+    ].join("\n"),
+  });
+  return object;
+}
+
+/** Standalone agents live in a per-user default org so agentConfigs.orgId (NOT NULL FK) stays intact. */
+async function getOrCreateDefaultOrg(userId: string, ownerName: string | null) {
+  const existing = await db.select().from(orgs).where(eq(orgs.userId, userId)).limit(1);
+  if (existing.length > 0) return existing[0];
+
+  const inserted = await db
+    .insert(orgs)
+    .values({
+      userId,
+      name: ownerName ? `${ownerName}'s Company` : "My Company",
+      type: "custom",
+    })
+    .returning();
+  return inserted[0];
+}
+
+/** Ask Inngest to create the next scheduled run; falls back to a direct insert in dev without Inngest. */
+async function triggerNextRun(agentId: string) {
+  try {
+    await inngest.send({ name: "agent/schedule.updated", data: { agentId } });
+  } catch {
+    await ensureNextRun(agentId).catch(() => undefined);
+  }
+}
+
+export async function createAgent(draft: AgentConfigDraft): Promise<{ agentId: string }> {
+  const userRow = await requireUserRow();
+  if (!userRow.isSuperuser && userRow.agentCredits < 1) {
+    throw new Error("Not enough agent credits: need 1, have " + userRow.agentCredits + ".");
+  }
+
+  const org = await getOrCreateDefaultOrg(userRow.id, userRow.name);
+
+  const slug = draft.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const agentId = `${slug || "agent"}-${Date.now().toString(36)}`;
+
+  await db.insert(agentConfigs).values({
+    agentId,
+    orgId: org.id,
+    userId: userRow.id,
+    name: draft.name,
+    description: draft.description,
+    objective: draft.objective,
+    instructions: draft.instructions,
+    tools: draft.tools,
+    skills: draft.skills,
+    schedule: (draft.schedule
+      ? { ...draft.schedule, timeZone: "UTC" }
+      : null) as AgentSchedule | null,
+    outputFormat: draft.outputFormat,
+    role: draft.role,
+    department: draft.department,
+  });
+
+  if (draft.schedule) await triggerNextRun(agentId);
+
+  if (!userRow.isSuperuser) {
+    await db
+      .update(users)
+      .set({ agentCredits: sql`${users.agentCredits} - 1` })
+      .where(eq(users.id, userRow.id));
+  }
+
+  await db.insert(creditLedger).values({
+    userId: userRow.id,
+    delta: -1,
+    reason: "agent_hire",
+    metadata: { agentId },
+  });
+
+  return { agentId };
+}
+
+export async function updateAgent(
+  agentId: string,
+  patch: {
+    name?: string;
+    description?: string;
+    objective?: string;
+    instructions?: string;
+    skills?: string[];
+    schedule?: AgentSchedule | null;
+    outputFormat?: string;
+  },
+): Promise<void> {
+  const userRow = await requireUserRow();
+  const updated = await db
+    .update(agentConfigs)
+    .set({ ...patch, updatedAt: new Date() })
+    .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)))
+    .returning({ schedule: agentConfigs.schedule, status: agentConfigs.status });
+
+  if (patch.schedule !== undefined) {
+    // Schedule changed — drop stale pending runs so the next one is recomputed.
+    await db
+      .delete(agentRuns)
+      .where(and(eq(agentRuns.agentId, agentId), eq(agentRuns.status, "scheduled")));
+    if (patch.schedule && updated[0]?.status === "active") {
+      await triggerNextRun(agentId);
+    }
+  }
+}
+
+export async function setAgentStatus(agentId: string, status: "active" | "paused" | "archived"): Promise<void> {
+  const userRow = await requireUserRow();
+  await db
+    .update(agentConfigs)
+    .set({ status, updatedAt: new Date() })
+    .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)));
+}

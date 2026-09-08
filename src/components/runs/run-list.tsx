@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { RunRowView } from "@/app/(dashboard)/runs/page";
+import type { RunRowView } from "@/app/[locale]/(dashboard)/runs/page";
 
 const STATUS_STYLE: Record<string, string> = {
   scheduled: "bg-slate-500/10 text-slate-600",
@@ -34,14 +35,19 @@ function fmt(iso: string | null): string {
   return new Date(iso).toLocaleString();
 }
 
+function statusKey(status: string): string {
+  return status.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
+}
+
 export function RunList({ runs }: { runs: RunRowView[] }) {
+  const t = useTranslations("runs");
+
   if (runs.length === 0) {
     return (
       <div className="rounded-lg border border-dashed p-12 text-center">
-        <h2 className="font-medium">No runs yet</h2>
+        <h2 className="font-medium">{t("empty.title")}</h2>
         <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-          Agents with a schedule produce runs every day/week. Chat sessions also
-          appear here.
+          {t("empty.description")}
         </p>
       </div>
     );
@@ -57,6 +63,8 @@ export function RunList({ runs }: { runs: RunRowView[] }) {
 }
 
 function RunCard({ run }: { run: RunRowView }) {
+  const t = useTranslations("runs");
+  const tStatus = useTranslations("common.status");
   const [open, setOpen] = useState(false);
   const markdown = run.output?.markdown;
 
@@ -68,10 +76,10 @@ function RunCard({ run }: { run: RunRowView }) {
       >
         <CardTitle className="text-sm font-medium">{run.agentName}</CardTitle>
         <Badge variant="outline" className={STATUS_STYLE[run.status]}>
-          {run.status}
+          {tStatus(statusKey(run.status))}
         </Badge>
         <span className="text-muted-foreground ml-auto text-xs">
-          scheduled for {fmt(run.scheduleFor)}
+          {t("scheduledFor", { time: fmt(run.scheduleFor) })}
           {run.timeZone ? ` (${run.timeZone})` : ""}
         </span>
       </CardHeader>
@@ -98,7 +106,7 @@ function RunCard({ run }: { run: RunRowView }) {
                     {step.type}
                   </Badge>
                   <Badge variant="outline" className="text-xs">
-                    {step.status}
+                    {tStatus(statusKey(step.status))}
                   </Badge>
                 </div>
                 <p className="text-muted-foreground text-xs">
@@ -114,7 +122,7 @@ function RunCard({ run }: { run: RunRowView }) {
           {markdown ? (
             <Tabs defaultValue="output">
               <TabsList>
-                <TabsTrigger value="output">Output</TabsTrigger>
+                <TabsTrigger value="output">{t("output")}</TabsTrigger>
               </TabsList>
               <TabsContent value="output">
                 <div className="prose prose-sm dark:prose-invert max-w-none rounded-md border p-4">
@@ -126,7 +134,7 @@ function RunCard({ run }: { run: RunRowView }) {
             run.status !== "running" &&
             run.status !== "queued" &&
             run.status !== "scheduled" && (
-              <p className="text-muted-foreground text-sm">No output recorded.</p>
+              <p className="text-muted-foreground text-sm">{t("noOutput")}</p>
             )
           )}
         </CardContent>
