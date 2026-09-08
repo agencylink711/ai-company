@@ -8,6 +8,8 @@ import { agentConfigs, creditLedger, orgs, users } from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
 import { getOrgTemplate } from "@/lib/templates-service";
 import { requireUserRow } from "@/lib/user-service";
+import { actionT } from "@/lib/action-i18n";
+import { localeNames, type Locale } from "@/i18n/routing";
 import {
   interviewQuestionsSchema,
   tailoredOrgSchema,
@@ -15,9 +17,20 @@ import {
   type TailoredOrg,
 } from "@/lib/org-schema";
 
+async function requireUserLocale(): Promise<Locale> {
+  const userRow = await requireUserRow();
+  const locale = userRow.locale as Locale;
+  return locale in localeNames ? locale : "en";
+}
+
 export async function startInterview(templateSlug: string): Promise<InterviewQuestions> {
   const template = await getOrgTemplate(templateSlug);
-  if (!template) throw new Error("Unknown template");
+  if (!template) {
+    const t = await actionT("errors");
+    throw new Error(t("unknownTemplate"));
+  }
+  const locale = await requireUserLocale();
+  const language = localeNames[locale];
 
   const { object } = await generateObject({
     model: google("gemini-3.6-flash"),
@@ -28,6 +41,7 @@ export async function startInterview(templateSlug: string): Promise<InterviewQue
       `Departments in the default org: ${template.definition.departments.map((d) => d.name).join(", ")}.`,
       "Write 4 short interview questions (max 5) for the owner so the AI team can be tailored to their business.",
       "Each question: id (kebab-case key), text, optional hint. Focus on: business specifics, audience, goals for the next 90 days, tone/brand, tools they already use.",
+      `Write the question text and hints in ${language}.`,
     ].join("\n"),
   });
   return object;
@@ -38,7 +52,12 @@ export async function generateOrg(
   answers: Record<string, string>,
 ): Promise<TailoredOrg> {
   const template = await getOrgTemplate(templateSlug);
-  if (!template) throw new Error("Unknown template");
+  if (!template) {
+    const t = await actionT("errors");
+    throw new Error(t("unknownTemplate"));
+  }
+  const locale = await requireUserLocale();
+  const language = localeNames[locale];
 
   const answerText = Object.entries(answers)
     .map(([q, a]) => `Q: ${q}\nA: ${a}`)
@@ -55,6 +74,7 @@ export async function generateOrg(
         ? "This template is compliance-elevated: keep the Compliance department intact, use only 'probability optimization'/'statistical analysis' language, and never suggest guaranteed-win claims."
         : "Keep the department structure but tailor role objectives, instructions, skills and tools to the answers.",
       "Preserve roughly the same number of roles as the default org.",
+      `Write all human-readable content (org name, department names, role titles, objectives, instructions, skills) in ${language}.`,
     ].join("\n"),
   });
   return object;
@@ -66,14 +86,18 @@ export async function hireTeam(input: {
 }): Promise<{ orgId: string }> {
   const userRow = await requireUserRow();
   const template = await getOrgTemplate(input.templateSlug);
-  if (!template) throw new Error("Unknown template");
+  if (!template) {
+    const t = await actionT("errors");
+    throw new Error(t("unknownTemplate"));
+  }
 
   const roles = input.org.departments.flatMap((d) =>
     d.roles.map((r) => ({ ...r, department: d.name })),
   );
   if (!userRow.isSuperuser && roles.length > userRow.agentCredits) {
+    const t = await actionT("errors");
     throw new Error(
-      `Not enough agent credits: need ${roles.length}, have ${userRow.agentCredits}.`,
+      t("notEnoughAgentCredits", { need: roles.length, have: userRow.agentCredits }),
     );
   }
 

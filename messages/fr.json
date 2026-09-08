@@ -210,7 +210,25 @@
     "pickCompanyType": "Choisissez votre type d'entreprise",
     "oneClickSubtitle": "Un clic pour commencer — l'entretien IA adapte l'organigramme à votre activité.",
     "elevatedCompliance": "Conformité renforcée",
-    "startWithThisTeam": "Démarrer avec cette équipe"
+    "startWithThisTeam": "Démarrer avec cette équipe",
+    "catalog": {
+      "lottery-analytics": {
+        "name": "Société d'analyse de loterie",
+        "description": "Analyse statistique, aperçus de probabilités et gestion de syndicats — avec une couche de conformité et de jeu responsable intégrée."
+      },
+      "agency": {
+        "name": "Agence marketing et contenu",
+        "description": "Production de contenu, réseaux sociaux, SEO et reporting client pour une agence solo."
+      },
+      "e-commerce": {
+        "name": "Opérations boutique e-commerce",
+        "description": "Recherche produits, contenu boutique, brouillons de support et planification des promotions."
+      },
+      "consulting": {
+        "name": "Back-office consultant indépendant",
+        "description": "Recherche, propositions, contenu et support administratif pour un consultant indépendant."
+      }
+    }
   },
   "onboarding": {
     "unknownTemplate": "Modèle inconnu",
@@ -232,5 +250,11 @@
     "agentCount": "{roleCount} agents",
     "complianceNotes": "Notes de conformité"
   },
-  "auth": {}
+  "auth": {},
+  "errors": {
+    "unknownTemplate": "Modèle inconnu.",
+    "notEnoughAgentCredits": "Crédits d'agents insuffisants : besoin de {need}, il en reste {have}.",
+    "approvalNotFound": "Approbation introuvable.",
+    "composioNotConfigured": "Composio n'est pas configuré — définissez COMPOSIO_API_KEY pour connecter des intégrations."
+  }
 }

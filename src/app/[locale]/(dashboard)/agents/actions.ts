@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { agentConfigs, agentRuns, creditLedger, orgs, users } from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
+import { actionT } from "@/lib/action-i18n";
 import { inngest } from "@/lib/inngest";
 import { ensureNextRun } from "@/lib/run-executor";
 import {
@@ -95,7 +96,8 @@ async function triggerNextRun(agentId: string) {
 export async function createAgent(draft: AgentConfigDraft): Promise<{ agentId: string }> {
   const userRow = await requireUserRow();
   if (!userRow.isSuperuser && userRow.agentCredits < 1) {
-    throw new Error("Not enough agent credits: need 1, have " + userRow.agentCredits + ".");
+    const t = await actionT("errors");
+    throw new Error(t("notEnoughAgentCredits", { need: 1, have: userRow.agentCredits }));
   }
 
   const org = await getOrCreateDefaultOrg(userRow.id, userRow.name);

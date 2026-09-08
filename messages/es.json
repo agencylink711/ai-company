@@ -210,7 +210,25 @@
     "pickCompanyType": "Elige tu tipo de empresa",
     "oneClickSubtitle": "Un clic para empezar: la entrevista con IA adapta el organigrama a tu negocio.",
     "elevatedCompliance": "Cumplimiento reforzado",
-    "startWithThisTeam": "Empezar con este equipo"
+    "startWithThisTeam": "Empezar con este equipo",
+    "catalog": {
+      "lottery-analytics": {
+        "name": "Empresa de análisis de lotería",
+        "description": "Análisis estadístico, percepciones de probabilidad y gestión de sindicatos, con una capa de cumplimiento y juego responsable integrada."
+      },
+      "agency": {
+        "name": "Agencia de marketing y contenido",
+        "description": "Producción de contenido, redes sociales, SEO e informes para clientes de una agencia unipersonal."
+      },
+      "e-commerce": {
+        "name": "Operaciones de tienda online",
+        "description": "Investigación de productos, contenido de la tienda, borradores de soporte y planificación de promociones."
+      },
+      "consulting": {
+        "name": "Back-office para consultor independiente",
+        "description": "Investigación, propuestas, contenido y apoyo administrativo para un consultor independiente."
+      }
+    }
   },
   "onboarding": {
     "unknownTemplate": "Plantilla desconocida",
@@ -232,5 +250,11 @@
     "agentCount": "{roleCount} agentes",
     "complianceNotes": "Notas de cumplimiento"
   },
-  "auth": {}
+  "auth": {},
+  "errors": {
+    "unknownTemplate": "Plantilla desconocida.",
+    "notEnoughAgentCredits": "Créditos de agentes insuficientes: se necesitan {need}, quedan {have}.",
+    "approvalNotFound": "Aprobación no encontrada.",
+    "composioNotConfigured": "Composio no está configurado: define COMPOSIO_API_KEY para conectar integraciones."
+  }
 }

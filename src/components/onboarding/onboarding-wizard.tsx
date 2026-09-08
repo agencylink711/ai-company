@@ -22,6 +22,7 @@ export function OnboardingWizard({
 }) {
   const router = useRouter();
   const t = useTranslations("onboarding");
+  const tr = useTranslations("templates");
   const { user } = useUserDetail();
   const [step, setStep] = useState<Step>("interview");
   const [questions, setQuestions] = useState<InterviewQuestions | null>(null);
@@ -86,7 +87,13 @@ export function OnboardingWizard({
       {step === "interview" && !questions && (
         <Card>
           <CardHeader>
-            <CardTitle>{t("interviewTitle", { templateName: template.name })}</CardTitle>
+            <CardTitle>
+              {t("interviewTitle", {
+                templateName: tr.has(`catalog.${template.slug}.name`)
+                  ? tr(`catalog.${template.slug}.name`)
+                  : template.name,
+              })}
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">

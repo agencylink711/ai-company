@@ -210,7 +210,25 @@
     "pickCompanyType": "Wählen Sie Ihren Unternehmenstyp",
     "oneClickSubtitle": "Mit einem Klick starten — das KI-Interview passt das Organigramm an Ihr Unternehmen an.",
     "elevatedCompliance": "Erhöhte Compliance",
-    "startWithThisTeam": "Mit diesem Team starten"
+    "startWithThisTeam": "Mit diesem Team starten",
+    "catalog": {
+      "lottery-analytics": {
+        "name": "Lotterie-Analyseunternehmen",
+        "description": "Statistische Analyse, Wahrscheinlichkeitseinblicke und Syndikatsverwaltung – mit integrierter Compliance- und verantwortungsvoller-Spiel-Schicht."
+      },
+      "agency": {
+        "name": "Marketing- & Content-Agentur",
+        "description": "Contentproduktion, Social Media, SEO und Kundenreporting für eine Solo-Agentur."
+      },
+      "e-commerce": {
+        "name": "E-Commerce-Shop-Betrieb",
+        "description": "Produktrecherche, Shop-Inhalte, Support-Entwürfe und Aktionsplanung."
+      },
+      "consulting": {
+        "name": "Back-Office für Solo-Berater",
+        "description": "Recherche, Angebote, Inhalte und administrative Unterstützung für einen unabhängigen Berater."
+      }
+    }
   },
   "onboarding": {
     "unknownTemplate": "Unbekannte Vorlage",
@@ -232,5 +250,11 @@
     "agentCount": "{roleCount} Agenten",
     "complianceNotes": "Compliance-Hinweise"
   },
-  "auth": {}
+  "auth": {},
+  "errors": {
+    "unknownTemplate": "Unbekannte Vorlage.",
+    "notEnoughAgentCredits": "Nicht genügend Agenten-Guthaben: benötigt {need}, vorhanden {have}.",
+    "approvalNotFound": "Genehmigung nicht gefunden.",
+    "composioNotConfigured": "Composio ist nicht konfiguriert – setze COMPOSIO_API_KEY, um Integrationen zu verbinden."
+  }
 }

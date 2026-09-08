@@ -9,6 +9,7 @@ import {
   agentRuns,
   approvals,
   creditLedger,
+  users,
   type RunStep,
 } from "@/db/schema";
 import {
@@ -56,6 +57,16 @@ async function chainNextScheduled(agent: typeof agentConfigs.$inferSelect) {
       });
     }
   }
+}
+
+async function getUserLocale(userId: string): Promise<keyof typeof localeNames> {
+  const [row] = await db
+    .select({ locale: users.locale })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  const locale = row?.locale as keyof typeof localeNames | undefined;
+  return locale && locale in localeNames ? locale : "en";
 }
 
 /**
@@ -125,9 +136,10 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
   const hasTools = Object.keys(tools).length > 0;
 
   try {
+    const locale = await getUserLocale(run.userId);
     const result = await generateText({
       model: google("gemini-3.6-flash"),
-      system: buildSystemPrompt(agent, hasTools),
+      system: buildSystemPrompt(agent, hasTools, locale),
       prompt: [
         `Execute your scheduled task now (${genStartedAt.toISOString()}, timezone ${run.timeZone ?? "UTC"}).`,
         "Produce the deliverable in the agreed output format.",
@@ -331,9 +343,10 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
 
   const resumeStartedAt = new Date();
   try {
+    const locale = await getUserLocale(run.userId);
     const result = await generateText({
       model: google("gemini-3.6-flash"),
-      system: buildSystemPrompt(agent, false),
+      system: buildSystemPrompt(agent, false, locale),
       prompt: [
         `You were paused while executing ${payload.toolSlug}. The owner approved it and it executed successfully.`,
         `Tool result: ${JSON.stringify(toolResult).slice(0, 10000)}`,

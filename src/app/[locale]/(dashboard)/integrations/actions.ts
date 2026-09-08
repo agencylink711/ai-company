@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { db } from "@/db";
 import { toolConnections } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
+import { actionT } from "@/lib/action-i18n";
 import {
   encryptAccountId,
   isComposioConfigured,
@@ -34,7 +35,8 @@ export async function getConnectorStates(): Promise<ConnectorState[]> {
 export async function startConnect(slug: string): Promise<{ redirectUrl: string }> {
   const userRow = await requireUserRow();
   if (!isComposioConfigured()) {
-    throw new Error("COMPOSIO_API_KEY is not configured");
+    const t = await actionT("errors");
+    throw new Error(t("composioNotConfigured"));
   }
 
   const headerList = await headers();
@@ -49,7 +51,8 @@ export async function startConnect(slug: string): Promise<{ redirectUrl: string 
 export async function completeConnect(slug: string): Promise<{ ok: boolean }> {
   const userRow = await requireUserRow();
   if (!isComposioConfigured()) {
-    throw new Error("COMPOSIO_API_KEY is not configured");
+    const t = await actionT("errors");
+    throw new Error(t("composioNotConfigured"));
   }
 
   const accountId = await resolveConnectedAccountId(userRow.id, slug);

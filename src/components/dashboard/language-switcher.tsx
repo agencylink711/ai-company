@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { locales, localeNames, type Locale } from "@/i18n/routing";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { setLocale } from "@/app/[locale]/(dashboard)/dashboard/actions";
 
 export function LanguageSwitcher() {
   const t = useTranslations("common.languageSwitcher");
@@ -25,6 +26,7 @@ export function LanguageSwitcher() {
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=${60 * 60 * 24 * 365}`;
     startTransition(() => {
       router.replace(pathname, { locale: newLocale });
+      void setLocale(newLocale);
     });
   }
 

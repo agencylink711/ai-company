@@ -3,10 +3,20 @@
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
-import { approvals, orgs } from "@/db/schema";
+import { approvals, orgs, users } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
 import { inngest } from "@/lib/inngest";
 import { resumeRun } from "@/lib/run-executor";
+import { actionT } from "@/lib/action-i18n";
+import { locales } from "@/i18n/routing";
+
+export async function setLocale(locale: string): Promise<void> {
+  if (!locales.includes(locale as (typeof locales)[number])) {
+    throw new Error("Unsupported locale");
+  }
+  const user = await requireUserRow();
+  await db.update(users).set({ locale }).where(eq(users.id, user.id));
+}
 
 export async function decideApproval(
   approvalId: string,
@@ -22,7 +32,8 @@ export async function decideApproval(
     .limit(1);
   const row = rows[0];
   if (!row || row.ownerId !== user.id) {
-    throw new Error("Approval not found");
+    const t = await actionT("errors");
+    throw new Error(t("approvalNotFound"));
   }
 
   await db

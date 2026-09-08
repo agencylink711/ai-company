@@ -33,18 +33,23 @@ export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
   const tr = useTranslations("templates");
   return (
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-      {templates.map((t) => (
+      {templates.map((t) => {
+        const name = tr.has(`catalog.${t.slug}.name`) ? tr(`catalog.${t.slug}.name`) : t.name;
+        const description = tr.has(`catalog.${t.slug}.description`)
+          ? tr(`catalog.${t.slug}.description`)
+          : t.description;
+        return (
         <Card key={t.slug} className={t.isFeatured ? "border-primary" : undefined}>
           <CardHeader>
             <div className="flex items-start justify-between gap-2">
-              <CardTitle className="text-base">{t.name}</CardTitle>
+              <CardTitle className="text-base">{name}</CardTitle>
               {t.complianceLevel === "elevated" && (
                 <Badge variant="outline" className="gap-1">
                   <ShieldCheck className="size-3" /> {tr("elevatedCompliance")}
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-muted-foreground">{t.description}</p>
+            <p className="text-sm text-muted-foreground">{description}</p>
           </CardHeader>
           <CardContent>
             <OrgPreview template={t} />
@@ -57,7 +62,8 @@ export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
             </Button>
           </CardFooter>
         </Card>
-      ))}
+        );
+      })}
     </div>
   );
 }

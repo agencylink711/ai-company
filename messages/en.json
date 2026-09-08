@@ -210,7 +210,25 @@
     "pickCompanyType": "Pick your company type",
     "oneClickSubtitle": "One click to start — the AI interview tailors the org chart to your business.",
     "elevatedCompliance": "Elevated compliance",
-    "startWithThisTeam": "Start with this team"
+    "startWithThisTeam": "Start with this team",
+    "catalog": {
+      "lottery-analytics": {
+        "name": "Lottery Analytics Company",
+        "description": "Statistical analysis, probability insights and syndicate management — with a hard-coded compliance and responsible-gaming layer."
+      },
+      "agency": {
+        "name": "Marketing & Content Agency",
+        "description": "Content production, social media, SEO and client reporting for a solo agency."
+      },
+      "e-commerce": {
+        "name": "E-commerce Store Ops",
+        "description": "Product research, store content, support drafts and promotion planning."
+      },
+      "consulting": {
+        "name": "Solo Consultant Back-office",
+        "description": "Research, proposals, content and admin support for an independent consultant."
+      }
+    }
   },
   "onboarding": {
     "unknownTemplate": "Unknown template",
@@ -232,5 +250,11 @@
     "agentCount": "{roleCount} agents",
     "complianceNotes": "Compliance notes"
   },
-  "auth": {}
+  "auth": {},
+  "errors": {
+    "unknownTemplate": "Unknown template.",
+    "notEnoughAgentCredits": "Not enough agent credits: need {need}, have {have}.",
+    "approvalNotFound": "Approval not found.",
+    "composioNotConfigured": "Composio is not configured — set COMPOSIO_API_KEY to connect integrations."
+  }
 }

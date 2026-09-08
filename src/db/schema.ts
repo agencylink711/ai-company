@@ -61,6 +61,7 @@ export const users = pgTable("users", {
   name: varchar({ length: 255 }),
   plan: varchar({ length: 20 }).notNull().default("free"),
   isSuperuser: boolean().notNull().default(false),
+  locale: varchar({ length: 5 }).notNull().default("en"),
   agentCredits: integer().notNull().default(3),
   usageCredits: integer().notNull().default(200),
   createdAt: timestamp().notNull().defaultNow(),
