@@ -256,7 +256,8 @@
         "name": "Back-office consultant indépendant",
         "description": "Recherche, propositions, contenu et support administratif pour un consultant indépendant."
       }
-    }
+    },
+    "applyToOrg": "Appliquer à cette entreprise"
   },
   "onboarding": {
     "unknownTemplate": "Modèle inconnu",
@@ -315,6 +316,8 @@
     "departments": "Départements",
     "noDepartments": "Aucun département défini pour le moment.",
     "teamTree": "Structure de l'équipe",
-    "noAgents": "Aucun agent pour le moment — recrutez votre premier membre d'équipe."
+    "noAgents": "Aucun agent pour le moment — recrutez votre premier membre d'équipe.",
+    "applyCompanyTemplate": "Appliquer un modèle d'entreprise",
+    "emptyOrgHint": "Aucun agent pour le moment. Appliquez un modèle organisationnel complet — l'entretien IA l'adapte à cette entreprise en une passe."
   }
 }

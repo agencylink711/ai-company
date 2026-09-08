@@ -2,7 +2,7 @@
 
 import { generateObject } from "ai";
 import { google } from "@ai-sdk/google";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { agentConfigs, creditLedger, orgs, users } from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
@@ -84,6 +84,7 @@ export async function generateOrg(
 export async function hireTeam(input: {
   templateSlug: string;
   org: TailoredOrg;
+  orgSlug?: string;
 }): Promise<{ orgId: string }> {
   const userRow = await requireUserRow();
   const template = await getOrgTemplate(input.templateSlug);
@@ -102,15 +103,22 @@ export async function hireTeam(input: {
     );
   }
 
-  const org = (
+  let org: typeof orgs.$inferSelect;
+  if (input.orgSlug) {
+    const [existing] = await db
+      .select()
+      .from(orgs)
+      .where(and(eq(orgs.slug, input.orgSlug), eq(orgs.userId, userRow.id)))
+      .limit(1);
+    if (!existing) {
+      const t = await actionT("errors");
+      throw new Error(t("orgNotFound"));
+    }
+    org = existing;
     await db
-      .insert(orgs)
-      .values({
-        userId: userRow.id,
-        name: input.org.orgName,
+      .update(orgs)
+      .set({
         type: template.slug,
-        slug: `${slugifyOrgName(input.org.orgName)}-${Date.now().toString(36)}`,
-        orgTemplateId: null,
         chart: {
           departments: input.org.departments.map((d) => ({
             name: d.name,
@@ -119,8 +127,28 @@ export async function hireTeam(input: {
           reportingLines: [],
         },
       })
-      .returning()
-  )[0];
+      .where(eq(orgs.id, existing.id));
+  } else {
+    org = (
+      await db
+        .insert(orgs)
+        .values({
+          userId: userRow.id,
+          name: input.org.orgName,
+          type: template.slug,
+          slug: `${slugifyOrgName(input.org.orgName)}-${Date.now().toString(36)}`,
+          orgTemplateId: null,
+          chart: {
+            departments: input.org.departments.map((d) => ({
+              name: d.name,
+              roles: d.roles.map((r) => r.title),
+            })),
+            reportingLines: [],
+          },
+        })
+        .returning()
+    )[0];
+  }
 
   await db.insert(agentConfigs).values(
     roles.map((r) => ({

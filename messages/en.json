@@ -256,7 +256,8 @@
         "name": "Solo Consultant Back-office",
         "description": "Research, proposals, content and admin support for an independent consultant."
       }
-    }
+    },
+    "applyToOrg": "Apply to this company"
   },
   "onboarding": {
     "unknownTemplate": "Unknown template",
@@ -315,6 +316,8 @@
     "departments": "Departments",
     "noDepartments": "No departments charted yet.",
     "teamTree": "Team structure",
-    "noAgents": "No agents yet — hire your first team member."
+    "noAgents": "No agents yet — hire your first team member.",
+    "applyCompanyTemplate": "Apply a company template",
+    "emptyOrgHint": "No agents yet. Apply a full organisational template — the AI interview tailors it to this company in one pass."
   }
 }

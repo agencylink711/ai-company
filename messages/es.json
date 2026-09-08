@@ -256,7 +256,8 @@
         "name": "Back-office para consultor independiente",
         "description": "Investigación, propuestas, contenido y apoyo administrativo para un consultor independiente."
       }
-    }
+    },
+    "applyToOrg": "Aplicar a esta empresa"
   },
   "onboarding": {
     "unknownTemplate": "Plantilla desconocida",
@@ -315,6 +316,8 @@
     "departments": "Departamentos",
     "noDepartments": "Aún no hay departamentos definidos.",
     "teamTree": "Estructura del equipo",
-    "noAgents": "Aún no hay agentes: contrata a tu primer miembro del equipo."
+    "noAgents": "Aún no hay agentes: contrata a tu primer miembro del equipo.",
+    "applyCompanyTemplate": "Aplicar una plantilla de empresa",
+    "emptyOrgHint": "Aún no hay agentes. Aplica una plantilla organizativa completa: la entrevista con IA la adapta a esta empresa de una sola vez."
   }
 }

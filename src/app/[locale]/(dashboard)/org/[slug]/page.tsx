@@ -89,11 +89,19 @@ export default async function OrganisationPage({
               <Users className="size-4" /> {t("viewAgents")}
             </Link>
           </Button>
-          <Button asChild>
-            <Link href={`/agents/create?org=${slug}`}>
-              <Plus className="size-4" /> {t("hireAgent")}
-            </Link>
-          </Button>
+          {tree.length === 0 ? (
+            <Button asChild>
+              <Link href={`/templates?org=${slug}`}>
+                <Plus className="size-4" /> {t("applyCompanyTemplate")}
+              </Link>
+            </Button>
+          ) : (
+            <Button asChild>
+              <Link href={`/agents/create?org=${slug}`}>
+                <Plus className="size-4" /> {t("hireAgent")}
+              </Link>
+            </Button>
+          )}
         </div>
       </div>
 
@@ -133,7 +141,12 @@ export default async function OrganisationPage({
           </CardHeader>
           <CardContent>
             {tree.length === 0 ? (
-              <p className="text-muted-foreground text-sm">{t("noAgents")}</p>
+              <div className="space-y-3">
+                <p className="text-muted-foreground text-sm">{t("emptyOrgHint")}</p>
+                <Button asChild variant="outline" size="sm">
+                  <Link href={`/templates?org=${slug}`}>{t("applyCompanyTemplate")}</Link>
+                </Button>
+              </div>
             ) : (
               <ul>
                 {tree.map((node) => (

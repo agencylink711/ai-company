@@ -5,10 +5,11 @@ import { getOrgTemplate } from "@/lib/templates-service";
 export default async function OnboardingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ template?: string | string[] }>;
+  searchParams: Promise<{ template?: string | string[]; org?: string | string[] }>;
 }) {
   const params = await searchParams;
   const slug = Array.isArray(params.template) ? params.template[0] : params.template;
+  const org = Array.isArray(params.org) ? params.org[0] : params.org;
   const template = await getOrgTemplate(slug ?? "");
   const t = await getTranslations("onboarding");
 
@@ -25,7 +26,7 @@ export default async function OnboardingPage({
 
   return (
     <main className="flex-1 p-8">
-      <OnboardingWizard template={template} />
+      <OnboardingWizard template={template} orgSlug={org} />
     </main>
   );
 }

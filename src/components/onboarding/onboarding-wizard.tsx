@@ -17,8 +17,10 @@ type Step = "interview" | "review" | "hiring";
 
 export function OnboardingWizard({
   template,
+  orgSlug,
 }: {
   template: SeedTemplate;
+  orgSlug?: string;
 }) {
   const router = useRouter();
   const t = useTranslations("onboarding");
@@ -67,8 +69,8 @@ export function OnboardingWizard({
     setStep("hiring");
     startTransition(async () => {
       try {
-        await hireTeam({ templateSlug: template.slug, org });
-        router.push("/agents");
+        await hireTeam({ templateSlug: template.slug, org, orgSlug });
+        router.push(orgSlug ? `/org/${orgSlug}` : "/agents");
       } catch (e) {
         setError(e instanceof Error ? e.message : t("failedToHireTeam"));
         setStep("review");

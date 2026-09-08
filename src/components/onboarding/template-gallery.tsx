@@ -29,7 +29,13 @@ function OrgPreview({ template }: { template: SeedTemplate }) {
   );
 }
 
-export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
+export function TemplateGallery({
+  templates,
+  orgSlug,
+}: {
+  templates: SeedTemplate[];
+  orgSlug?: string;
+}) {
   const tr = useTranslations("templates");
   return (
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -56,8 +62,14 @@ export function TemplateGallery({ templates }: { templates: SeedTemplate[] }) {
           </CardContent>
           <CardFooter>
             <Button asChild className="w-full">
-              <Link href={`/onboarding?template=${t.slug}`}>
-                {tr("startWithThisTeam")}
+              <Link
+                href={
+                  orgSlug
+                    ? `/onboarding?template=${t.slug}&org=${orgSlug}`
+                    : `/onboarding?template=${t.slug}`
+                }
+              >
+                {orgSlug ? tr("applyToOrg") : tr("startWithThisTeam")}
               </Link>
             </Button>
           </CardFooter>

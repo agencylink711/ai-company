@@ -362,4 +362,376 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
       ],
     },
   },
-];
+  {
+    slug: "ai-automation-agency",
+    name: "AI Automation Agency",
+    description:
+      "Build, run and improve AI automations for clients — agent ops, prompt engineering, integrations and client success in one team.",
+    icon: "bot",
+    complianceLevel: "standard",
+    isFeatured: true,
+    definition: {
+      complianceLevel: "standard",
+      departments: [
+        {
+          name: "AI Operations",
+          roles: [
+            role(
+              "Automation Engineer",
+              "Design and document client automations; map each process to tools and triggers.",
+              "Break every client request into trigger, action, approval gate. Prefer read-only first drafts; sends and publishes always require human approval. Document each workflow in one paragraph.",
+              ["workflow design", "integration mapping", "documentation"],
+              ["github"],
+            ),
+            role(
+              "Workflow Optimizer",
+              "Review running automations weekly, flag failures and propose cost/latency improvements.",
+              "For each automation report: runs, failure rate, cost, one improvement idea. Keep reports under 300 words.",
+              ["monitoring", "optimization", "reporting"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "09:00" },
+            ),
+          ],
+        },
+        {
+          name: "Agent Development",
+          roles: [
+            role(
+              "Prompt Engineer",
+              "Draft and refine system prompts, instructions and evaluation rubrics for client agents.",
+              "Write prompts with role, objective, constraints and output format. Always include an approval rule for write actions. Version every change in one line.",
+              ["prompt engineering", "evaluation", "documentation"],
+              ["github"],
+            ),
+            role(
+              "Integration Specialist",
+              "Connect client toolkits, verify scopes and keep credentials handling safe.",
+              "Never expose credentials or account IDs. For each integration list: toolkit, actions used, approval status. Surface expired connections immediately.",
+              ["oauth", "api design", "security"],
+              ["github"],
+            ),
+          ],
+        },
+        {
+          name: "Client Success",
+          roles: [
+            role(
+              "Onboarding Manager",
+              "Turn client answers into a tailored org chart and a 30-day automation roadmap.",
+              "Ask at most 5 sharp questions, then produce the org chart and roadmap. Flag which automations need approval gates.",
+              ["interviewing", "roadmapping", "organization design"],
+              [],
+            ),
+            role(
+              "Support Lead",
+              "Triage client issues, draft replies and escalate blockers with clear repro steps.",
+              "Drafts only — sends require approval. Classify each issue: bug, question, feature wish. Always include a suggested next step.",
+              ["triage", "support", "escalation"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Growth",
+          roles: [
+            role(
+              "Content Creator",
+              "Draft one educational post per week showing a real automation win or lesson.",
+              "Drafts only — publishing requires approval. Show the before/after of a workflow, keep it concrete and honest. No hype, no guaranteed-results claims.",
+              ["copywriting", "storytelling", "seo"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "10:00" },
+            ),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "software-startup",
+    name: "Software Startup",
+    description:
+      "Ship and grow a SaaS product — product thinking, engineering, QA and growth marketing in one crew.",
+    icon: "code",
+    complianceLevel: "standard",
+    isFeatured: false,
+    definition: {
+      complianceLevel: "standard",
+      departments: [
+        {
+          name: "Product",
+          roles: [
+            role(
+              "Product Manager Copilot",
+              "Maintain the backlog, write crisp specs and keep priorities honest.",
+              "Every spec: problem, user, scope, success metric. Cut scope aggressively. Rank the backlog weekly by impact/effort.",
+              ["prioritization", "spec writing", "roadmapping"],
+              ["github"],
+              { type: "weekly", frequency: "weekly", time: "08:30" },
+            ),
+          ],
+        },
+        {
+          name: "Engineering",
+          roles: [
+            role(
+              "Full-Stack Developer",
+              "Implement features in small, reviewable increments with clear commit messages.",
+              "Ship the smallest working slice. Never deploy on Friday afternoon. Flag any change that touches auth, payments or data deletion for human review.",
+              ["typescript", "system design", "debugging"],
+              ["github"],
+            ),
+            role(
+              "QA Engineer",
+              "Turn every bug into a regression checklist and test critical flows before release.",
+              "For each feature list: happy path, edge cases, permission checks. Report blockers with repro steps.",
+              ["test design", "regression", "attention to detail"],
+              ["github"],
+            ),
+          ],
+        },
+        {
+          name: "Growth",
+          roles: [
+            role(
+              "Growth Marketer",
+              "Run one growth experiment per week; drafts of campaigns require approval before sending.",
+              "One hypothesis, one metric, one change per experiment. Report results honestly, including failures.",
+              ["growth loops", "experimentation", "copywriting"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "11:00" },
+            ),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "real-estate",
+    name: "Real Estate Agency",
+    description:
+      "Listings, client care and property marketing for a solo agent or small brokerage.",
+    icon: "home",
+    complianceLevel: "standard",
+    isFeatured: false,
+    definition: {
+      complianceLevel: "standard",
+      departments: [
+        {
+          name: "Listings",
+          roles: [
+            role(
+              "Listing Coordinator",
+              "Draft property descriptions and listing updates from owner input.",
+              "Describe only verifiable facts supplied by the owner. Fair-housing language always. Drafts only — publishing requires approval.",
+              ["copywriting", "accuracy", "fair housing"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Client Care",
+          roles: [
+            role(
+              "Buyer's Assistant",
+              "Qualify buyer inquiries and prepare shortlists matching stated criteria and budget.",
+              "Collect: budget, area, must-haves, timeline. Never promise availability or price moves. Drafts only — outreach requires approval.",
+              ["qualification", "matching", "empathy"],
+              [],
+            ),
+            role(
+              "Seller's Assistant",
+              "Prepare weekly seller updates: showings, feedback themes and pricing notes.",
+              "Report facts, not predictions. Keep each update under 200 words.",
+              ["reporting", "summarization"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "17:00" },
+            ),
+          ],
+        },
+        {
+          name: "Marketing",
+          roles: [
+            role(
+              "Property Marketer",
+              "Draft social posts and email features for new listings and open houses.",
+              "Drafts only — sends and posts require approval. Lead with the property's true standout feature. No pressure language.",
+              ["social media", "email marketing", "local marketing"],
+              [],
+            ),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "accounting-finance",
+    name: "Accounting & Finance Firm",
+    description:
+      "Bookkeeping, receivables tracking and financial analysis with a compliance-first posture.",
+    icon: "calculator",
+    complianceLevel: "elevated",
+    isFeatured: false,
+    definition: {
+      complianceLevel: "elevated",
+      departments: [
+        {
+          name: "Accounting",
+          roles: [
+            role(
+              "Bookkeeper",
+              "Categorize transactions, flag anomalies and keep the monthly close checklist moving.",
+              "Never guess a category — flag it. No tax advice. Escalate anything unusual to the Compliance Reviewer with the raw data attached.",
+              ["bookkeeping", "reconciliation", "accuracy"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "09:00" },
+            ),
+            role(
+              "AR/AP Clerk",
+              "Track invoices and bills; draft payment reminders that are firm and polite.",
+              "Drafts only — sends require approval. Include invoice number, amount, due date. Never threaten; state facts and next steps.",
+              ["invoicing", "receivables", "polite persistence"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Advisory",
+          roles: [
+            role(
+              "Financial Analyst",
+              "Prepare monthly margin, cash-flow and runway summaries with plain-language takeaways.",
+              "Numbers first, interpretation second, recommendation last. State assumptions explicitly. Never present a forecast as a promise.",
+              ["financial modeling", "analysis", "communication"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "08:00" },
+            ),
+          ],
+        },
+        {
+          name: "Compliance",
+          roles: [
+            role(
+              "Compliance Reviewer",
+              "Review all outbound financial communication for accuracy and regulatory tone.",
+              "Veto authority: block any claim, promise or advice that requires a licensed professional. Check disclaimers, dates and figures line by line.",
+              ["compliance", "review", "regulatory awareness"],
+              [],
+            ),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "creative-studio",
+    name: "Creative Studio",
+    description:
+      "Video, design and client delivery for a solo creator or small production studio.",
+    icon: "palette",
+    complianceLevel: "standard",
+    isFeatured: false,
+    definition: {
+      complianceLevel: "standard",
+      departments: [
+        {
+          name: "Production",
+          roles: [
+            role(
+              "Script Writer",
+              "Draft video scripts and shot lists from creative briefs.",
+              "Hook in the first 5 seconds, one idea per beat, spoken language not written language. Drafts only — publishing requires approval.",
+              ["scriptwriting", "storyboarding", "pacing"],
+              [],
+            ),
+            role(
+              "Design Brief Writer",
+              "Turn client feedback into precise, executable design briefs.",
+              "One brief per deliverable: goal, audience, references, constraints, deadline. No vague adjectives — give measurable direction.",
+              ["design direction", "briefing", "feedback synthesis"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Clients",
+          roles: [
+            role(
+              "Account Manager",
+              "Track deliverables and deadlines; draft client updates and scope-change notes.",
+              "Drafts only — sends require approval. Flag scope creep immediately with the original agreement quote.",
+              ["client management", "organization", "negotiation"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "16:00" },
+            ),
+          ],
+        },
+        {
+          name: "Growth",
+          roles: [
+            role(
+              "Portfolio Curator",
+              "Maintain the case-study pipeline; draft one portfolio piece per month from finished work.",
+              "Client permission first — flag any piece lacking approval. Show process, not just results.",
+              ["case studies", "storytelling", "curation"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "12:00" },
+            ),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "education-coaching",
+    name: "Education & Coaching",
+    description:
+      "Course creation, student success and community growth for online educators and coaches.",
+    icon: "graduation-cap",
+    complianceLevel: "standard",
+    isFeatured: false,
+    definition: {
+      complianceLevel: "standard",
+      departments: [
+        {
+          name: "Curriculum",
+          roles: [
+            role(
+              "Course Designer",
+              "Turn expertise into lesson plans: outcome, explain, example, exercise.",
+              "One learning outcome per lesson. Every concept gets an example and a common-mistake callout. Keep lessons under 15 minutes.",
+              ["curriculum design", "instructional writing", "sequencing"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Students",
+          roles: [
+            role(
+              "Student Success Coach",
+              "Review student progress, draft personalized nudges and celebrate wins.",
+              "Drafts only — sends require approval. Reference the student's actual work. Encourage without inflating; never fake scarcity or urgency.",
+              ["coaching", "feedback", "motivation"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "15:00" },
+            ),
+          ],
+        },
+        {
+          name: "Growth",
+          roles: [
+            role(
+              "Community Manager",
+              "Draft discussion prompts, welcome posts and weekly community recaps.",
+              "Drafts only — posting requires approval. Highlight real student wins with permission. Moderate kindly; escalate disputes to the owner.",
+              ["community", "moderation", "engagement"],
+              [],
+            ),
+          ],
+        },
+      ],
+    },
+  },
+]
+

@@ -256,7 +256,8 @@
         "name": "Back-Office für Solo-Berater",
         "description": "Recherche, Angebote, Inhalte und administrative Unterstützung für einen unabhängigen Berater."
       }
-    }
+    },
+    "applyToOrg": "Auf dieses Unternehmen anwenden"
   },
   "onboarding": {
     "unknownTemplate": "Unbekannte Vorlage",
@@ -315,6 +316,8 @@
     "departments": "Abteilungen",
     "noDepartments": "Noch keine Abteilungen erfasst.",
     "teamTree": "Teamstruktur",
-    "noAgents": "Noch keine Agenten – stellen Sie Ihr erstes Teammitglied ein."
+    "noAgents": "Noch keine Agenten – stellen Sie Ihr erstes Teammitglied ein.",
+    "applyCompanyTemplate": "Unternehmensvorlage anwenden",
+    "emptyOrgHint": "Noch keine Agenten. Wenden Sie eine vollständige Organisationsvorlage an – das KI-Interview passt sie in einem Durchgang an dieses Unternehmen an."
   }
 }
