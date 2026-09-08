@@ -11,9 +11,12 @@ export type DashboardUser = {
   email: string;
   name: string | null;
   plan: string;
+  isSuperuser: boolean;
   agentCredits: number;
   usageCredits: number;
 };
+
+const SUPERUSER_EMAILS = new Set(["agencylink711@gmail.com"]);
 
 const FALLBACK_USER: DashboardUser = {
   id: "00000000-0000-0000-0000-000000000000",
@@ -21,6 +24,7 @@ const FALLBACK_USER: DashboardUser = {
   email: "unknown@example.com",
   name: null,
   plan: "free",
+  isSuperuser: false,
   agentCredits: 3,
   usageCredits: 200,
 };
@@ -36,12 +40,25 @@ export async function requireUserRow(): Promise<User> {
   const name =
     [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") || null;
 
+  const isSuperuser = SUPERUSER_EMAILS.has(email);
+
   const existing = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-  if (existing.length > 0) return existing[0];
+  if (existing.length > 0) {
+    const row = existing[0];
+    if (isSuperuser && !row.isSuperuser) {
+      const [updated] = await db
+        .update(users)
+        .set({ isSuperuser: true })
+        .where(eq(users.id, row.id))
+        .returning();
+      return updated ?? row;
+    }
+    return row;
+  }
 
   const inserted = await db
     .insert(users)
-    .values({ clerkId, email, name })
+    .values({ clerkId, email, name, isSuperuser })
     .onConflictDoNothing()
     .returning();
   if (inserted.length > 0) return inserted[0];
@@ -63,12 +80,20 @@ export async function getOrCreateDashboardUser(): Promise<DashboardUser> {
     const existing = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
     if (existing.length > 0) {
       const row = existing[0];
+      if (SUPERUSER_EMAILS.has(row.email) && !row.isSuperuser) {
+        const [updated] = await db
+          .update(users)
+          .set({ isSuperuser: true })
+          .where(eq(users.id, row.id))
+          .returning();
+        return { ...(updated ?? row), name: row.name ?? name };
+      }
       return { ...row, name: row.name ?? name };
     }
 
     const inserted = await db
       .insert(users)
-      .values({ clerkId, email, name })
+      .values({ clerkId, email, name, isSuperuser: SUPERUSER_EMAILS.has(email) })
       .onConflictDoNothing()
       .returning();
     if (inserted.length > 0) return inserted[0];

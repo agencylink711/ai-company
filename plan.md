@@ -1,233 +1,209 @@
-# Master Build Plan: ACR (AI-Company-Runner) — AI Employees for One-Man Companies
+# Master Build Plan: Groovy AI Agent Platform
 
-> **Naming note:** the working name is **ACR (AI-Company-Runner)**. *Groovi AI* is the product we took inspiration from; older references to "Groovi" in docs mean ACR.
+## 1. Project Overview
 
-## 0. Dev Environment (build-time tooling)
+THE AI COMPANY
+For my new company, my lottery analysis and simulation for customers company for which the is already code graph of the front end and the back end so one gets to see exactly how or what the product is about I want to establish a digital company.
+This digital company is a company with AI employees. It is going to have a complete organizational structure. This organization will comprise of:
+A board of directors
+Managers
+Different company departments: for example personnel department, marketing department, research department, sales department, normal workers, comprising of example, social media content produces, blog writing producers,
 
-The dev-environment skills/tooling used to build ACR are cataloged and installed per `AGENTS.md` Part A0/A — see that file for locations and status. Summary: Graphify (global), claude-mem (global), Superpowers (global plugin), Karpathy guidelines (global), 13 ACR project skills (`.opencode/skill/`), OpenDesign (configured in project `opencode.json`). Build-time MCP servers (composio, browserbase, playwright) are added to `opencode.json` when their phases begin (5, 7, E2E).
+Below further:
 
-## 1. Product Definition
+Designing an organizational structure for an AI company focused on **lottery analysis and number generation** requires a highly specialized approach.
 
-**ACR** is a hosted SaaS platform where one-person companies hire a team of AI employees.
+_Crucial Disclaimer:_ Mathematically, true lotteries are independent, random events. An AI cannot "predict" winning numbers with certainty. Therefore, to be a **legitimate, sustainable, and legal business**, the company must position itself around **statistical probability, historical data analysis, syndicate management, and entertainment**, rather than making fraudulent "guaranteed win" claims.
 
-### 1.0 Product Positioning (B2B, dogfood-first)
+Because of the regulatory scrutiny surrounding gambling-adjacent industries, **Compliance and Ethics must be elevated to the highest levels of the organization.**
 
-- **ACR itself is a B2B product**: we sell it to businesses — solo companies first, larger company types later.
-- **The first customer is our own lottery analytics & simulation company** — a B2C-facing business. We dogfood the platform on it before offering templates to other solo/bigger companies.
-- This makes the `lottery-analytics` template a **first-class, permanent use case** (the founding customer), not merely a demo.
+Here is a recommended organizational structure for this AI company:
 
-Each user gets a complete digital organization — a board of directors, managers, and department staff (marketing, research, sales, content, compliance, finance, support) — all powered by AI agents that can:
+---
 
-- Be created from natural language or hired from a pre-built org template
-- Be connected to real-world tools (Gmail, Slack, GitHub, Google Docs, Reddit, etc.)
-- Run scheduled/recurring background jobs with live run telemetry
-- Chat in real time and produce deliverables (drafts, reports, briefings)
-- Escalate decisions to the human owner via an approval inbox
+### **1. Executive Leadership (C-Suite)**
 
-### 1.1 Product vs. First Use Case (critical distinction)
+- **Chief Executive Officer (CEO):** Sets the overall vision, manages investor relations, and ensures the company maintains a legitimate, ethical brand identity.
+- **Chief Technology Officer (CTO):** Oversees all AI, data science, and software engineering efforts. Ensures the tech stack is scalable and secure.
+- **Chief Compliance & Legal Officer (CCO):** _(Elevated to C-Level due to industry risk)_. Responsible for navigating global gambling/lottery regulations, ensuring marketing claims are legally sound, and protecting the company from fraud accusations.
+- **Chief Product Officer (CPO):** Bridges the gap between complex AI data and the end-user, ensuring the product is intuitive, engaging, and clearly communicates its limitations.
+- **Chief Marketing Officer (CMO):** Drives user acquisition while strictly adhering to responsible marketing guidelines (no "get rich quick" messaging).
 
-- **The product is the platform**: any user selects a company type and gets a tailored AI organization.
-- **The lottery-analysis company** (statistical probability, historical data analysis, syndicate management, entertainment — never "guaranteed wins") is shipped as the first **org template**: `lottery-analytics`. It is a *demonstration of the platform*, not the product itself.
-- Because lottery is gambling-adjacent, the `lottery-analytics` template hard-codes elevated Compliance/Ethics roles (Compliance Officer with veto authority, Responsible Gaming Advocate, AI Transparency Officer) and strictly uses language like "probability optimization" and "statistical analysis."
+---
 
-### 1.2 Org Template Anatomy
+### **2. AI & Data Science Division (Reports to CTO)**
 
-Every template defines: org chart (roles, reporting lines), per-role agent defaults (objective, instructions, suggested skills/tools, schedule suggestions), department groupings, and a compliance level (`standard` | `elevated`).
+This is the core engine of the company. The focus here is on rigorous mathematics, not magic.
 
-Seed templates for v1:
-1. `lottery-analytics` — compliance-elevated, the flagship example
-2. `agency` — marketing/content agency
-3. `e-commerce` — store ops, support, product research
-4. `consulting` — solo consultant back-office
+- **Head of Data Science / Chief Data Scientist:** Leads the research and development of predictive models.
+- **Quantitative Analysts (Quants):** Experts in probability theory, statistics, and game theory. They validate that the AI models are mathematically sound and do not overfit historical data.
+- **Machine Learning Engineers:** Build and train the models (e.g., Monte Carlo simulations, time-series analysis, anomaly detection for biased physical lottery machines).
+- **Data Engineers:** Build and maintain the pipelines that ingest, clean, and store massive datasets of historical lottery results, jackpot sizes, and draw frequencies from global sources.
 
-## 2. Ease of Use (UX Philosophy)
+---
 
-A non-technical user must go from signup to a working AI team in **3 steps**:
+### **3. Software Engineering & Infrastructure (Reports to CTO)**
 
-### Step 1 — Pick your company type
-- Onboarding wizard: pick a template from a gallery (cards with org-chart preview) or start blank.
-- One click — no configuration required to proceed.
+- **VP of Engineering:** Manages the development lifecycle and technical roadmap.
+- **Backend Developers:** Build secure APIs, handle user authentication, and manage the logic for number generation and syndicate pooling.
+- **Frontend/Mobile Developers:** Create the user-facing dashboards, data visualizations, and mobile applications.
+- **DevSecOps & Cloud Architects:** Ensure high availability and, most importantly, **ironclad security**. Protecting user data and preventing any possibility of the platform being hacked or manipulated is paramount.
 
-### Step 2 — AI interview
-- A short conversational interview (the "CEO copilot") asks 3–5 questions about the user's business.
-- AI tailors the generated org chart, agent objectives, and instructions to the answers.
+---
 
-### Step 3 — One-click hire
-- User reviews the generated org chart and clicks "Hire Team."
-- All agents are created at once with a credits meter showing cost; templates offer a free-tier discount.
-- User lands on the dashboard with a populated "My Agents" card grid.
+### **4. Compliance, Legal & Ethics Division (Reports to CCO)**
 
-### Ongoing UX requirements (from reference UI)
-- **Dashboard**: sidebar nav — Dashboard, Agents, Runs, Integrations, Templates, Settings, Profile; usage indicators (Agents 2/5, Credits 90); AI briefing widget.
-- **My Agents**: card grid with DiceBear avatars; each card has **Run**, **Chat**, and edit actions.
-- **Create Agent**: natural-language prompt + suggestion chips; generated agent anatomy displayed as Objective / Instructions / Skills / Tools / Schedule; skills shown as tags; connected tools as icons.
-- **Run telemetry**: per-run timeline — queued → running → tool call (named, with status) → completed; output rendered as Markdown.
-- **Schedules**: recurring picker (daily/weekly/custom + timezone); chain support (e.g., Gmail fetch → AI Summarizer → Slack post).
-- **Approval inbox**: agents pause on flagged actions; user approves/rejects in one click.
-- **Integrations page**: connect/disconnect OAuth tools per user (not per agent).
+_This department is the company's shield. It must have the authority to veto product features or marketing campaigns._
 
-## 3. Tech Stack
+- **Regulatory Affairs Manager:** Monitors and ensures compliance with local, national, and international gambling and lottery laws (which vary wildly by jurisdiction).
+- **AI Ethics & Transparency Officer:** Audits AI models to ensure they are not generating biased outputs. Ensures the "Black Box" problem is solved by making the AI's probability reasoning explainable to the user.
+- **Responsible Gaming Advocate:** Implements age verification, spending limits, and integrates resources for gambling addiction. Ensures the platform is marketed strictly as an analytical/entertainment tool.
+- **Legal Counsel:** Handles intellectual property (patenting unique analytical methods, not the numbers themselves), terms of service, and liability waivers.
 
-| Layer | Choice | Notes |
-|---|---|---|
-| Framework | Next.js (App Router, TypeScript) | Server Components by default |
-| UI / Styling | Tailwind CSS, Shadcn UI, Lucide React | No custom CSS files |
-| Database | Neon (Serverless PostgreSQL) | Hosted-first |
-| ORM | Drizzle ORM + drizzle-kit | `npx drizzle-kit push` for schema changes |
-| Auth | Clerk | `clerkMiddleware` + route protection |
-| **AI / LLM** | **Vercel AI SDK (`ai`)** | Single abstraction. Provider plugins: `@ai-sdk/google` (Gemini, free tier at launch), `@openrouter/ai-sdk-provider` (OpenRouter, added later per §3.1). Structured output via `generateObject` / `streamObject` with Zod schemas. Do **NOT** use deprecated `@google/generative-ai`. |
-| Tool Integration | Composio (`composio-core`) | OAuth + MCP tool routing; per-user connections |
-| Browser Automation | Browserbase | Custom tool with Zod schema for live web research |
-| Background Jobs | Inngest | Cron scheduling, timezone-aware runs, step functions |
-| Payments | Stripe | Subscriptions + usage credits (metered via `creditLedger`) |
-| Utilities | `zod`, `axios`, `date-fns-tz`, `react-markdown`, `remark-gfm`, `dicebear` | |
+---
 
-> Language note: the stack is **TypeScript end-to-end — no Python services**. The AI SDK calls LLM providers directly, so no separate backend language is needed.
+### **5. Product & User Experience (Reports to CPO)**
 
-### 3.1 LLM Strategy (single abstraction, free-tier-first)
-- **Provider access**: everything goes through the Vercel AI SDK, so the provider/model is a one-line swap.
-- **Start (dev + early production): Google Gemini free tier** via a Google AI Studio API key and `@ai-sdk/google` — $0, rate-limited; used for both agent config generation and execution/chat.
-- **Later: OpenRouter** via `@openrouter/ai-sdk-provider` for cheaper/advanced models as usage grows; added behind the same abstraction with per-model pricing visible in the UI.
-- **Agent config generation**: `generateObject` with a Zod schema for the agent config.
-- **Execution & chat**: `streamText` for chat; `streamObject` where progressive config generation is useful. Composio/Browserbase tools attach at Phases 7–8.
-- **Cost tracking**: every LLM call records model + token counts into `creditLedger.metadata` so free-tier usage and later per-model spend are measurable from day one.
+- **Product Managers:** Define features such as "Syndicate Manager" (pooling money with friends), "Hot/Cold Number Dashboards," or "Budget Tracking."
+- **UX/UI Designers:** Translate complex statistical data into beautiful, easy-to-understand visualizations (e.g., heat maps of number frequencies).
+- **Technical Writers / Content Strategists:** Write clear, plain-English explanations of how the AI works, explicitly stating that past performance does not guarantee future results.
 
-## 4. Database Schema (Drizzle)
+---
 
-Multi-tenant from day one. All FKs are real references; indexes on lookup columns.
+### **6. Marketing & Business Development (Reports to CMO)**
+
+- **Growth Marketing Manager:** Focuses on SEO, content marketing (e.g., blogs on the mathematics of probability), and ethical user acquisition.
+- **B2B Partnerships Manager:** Explores legitimate B2B revenue streams, such as licensing the analytics engine to lottery syndicate platforms, financial literacy apps, or media companies covering major jackpots.
+- **Community Manager:** Manages user forums, handles customer expectations, and fosters a community focused on the _fun_ and _math_ of the game, rather than gambling addiction.
+
+---
+
+### **7. Operations & Finance (Reports to COO/CFO)**
+
+- **Customer Success & Support:** Handles user inquiries. _Crucially, this team must be trained to handle frustrated users who did not win, reiterating the probabilistic nature of the service._
+- **Financial Analysts:** Manage the high costs of cloud computing (AI inference is expensive) and subscription revenues.
+- **HR & Talent Acquisition:** Recruits highly specialized talent (Quants, AI Ethicists) in a competitive market.
+
+---
+
+### **Critical Success Factors & Red Flags to Avoid**
+
+1.  **The "Guarantee" Trap:** The moment the company claims it can "generate winning numbers," it becomes a target for class-action lawsuits and regulatory shutdowns. All messaging must use terms like _"probability optimization," "statistical analysis,"_ and _"strategic number selection."_
+2.  **Transparency:** The UI should show _why_ the AI suggested a set of numbers (e.g., "These numbers have a historically lower co-occurrence rate, optimizing for unique jackpot splits").
+3.  **B2B over B2C:** While a B2C app is viable, the most lucrative and legally safe path is often B2B: providing the analytics API to existing, legally licensed lottery syndicate managers or financial education platforms.
+4.  **Geo-Fencing:** The software engineering team must work closely with Compliance to geo-fence the application, blocking access from jurisdictions where even _analyzing_ lottery data for commercial gain is restricted.
+
+This will be the organizational structure for this company that is the main company. We will be building AI agents on, but there should be a general company structural format that any new user can implement that is the user and state the company type and a drop-down of employees or companies structure type can be picked by a new user purchasing this SAAS product.
+
+I also need options whether this product should run locally or on an external server.so we will have to look into these options as well in the plan mode before we go into executing the code.
+
+A full-stack SaaS platform where users can create personalized AI agents using natural language, connect them to real-world tools (Gmail, Slack, GitHub, etc.), schedule recurring background tasks, and chat with them in real-time.
+
+## 2. Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **UI/Styling**: Tailwind CSS, Shadcn UI, Lucide React
+- **Database**: Neon (Serverless PostgreSQL)
+- **ORM**: Drizzle ORM
+- **Authentication**: Clerk
+- **AI / LLM**:
+  - Google Gemini (`@google/generative-ai`) for initial Agent Config generation.
+  - OpenAI Agents SDK (`openai`) for execution and real-time chat.
+- **Tool Integration**: Composio (`composio-core`) for OAuth and MCP tool routing.
+- **Browser Automation**: Browserbase (`@browserbase/sdk`) for live web scraping.
+- **Background Jobs**: Inngest (`inngest`) for cron scheduling and background execution.
+- **Utilities**: `zod`, `axios`, `date-fns-tz`, `react-markdown`, `remark-gfm`.
+
+## 3. Database Schema (Drizzle)
 
 ### `users`
-- `id` (uuid, PK, default gen_random_uuid())
-- `clerkId` (varchar, unique, not null) — Clerk user ID
-- `email` (varchar, unique, not null)
+
+- `id` (serial, PK)
 - `name` (varchar)
-- `plan` (varchar, default 'free') — 'free' | 'pro' | 'business'
+- `email` (varchar, unique)
 - `agentCredits` (int, default 3)
 - `usageCredits` (int, default 200)
-- `createdAt` (timestamp, default now)
+- `createdAt` (timestamp)
 
-### `orgs`
-- `id` (uuid, PK)
-- `userId` (uuid, FK → users.id, cascade) — owner; one-man companies are single-owner orgs
+### `tools`
+
+- `id` (serial, PK)
+- `slug` (varchar, unique)
 - `name` (varchar)
-- `type` (varchar) — mirrors template slug
-- `orgTemplateId` (uuid, FK → orgTemplates.id, nullable)
-- `chart` (jsonb) — generated org chart: departments, roles, reporting lines
-- `createdAt` (timestamp)
-- Index: `userId`
+- `description` (text)
+- `icon` (varchar)
+- `category` (varchar)
+- `requireAuth` (boolean)
 
-### `orgTemplates`
-- `id` (uuid, PK)
-- `slug` (varchar, unique) — 'lottery-analytics', 'agency', 'e-commerce', 'consulting'
-- `name`, `description`, `icon`
-- `complianceLevel` (varchar, default 'standard') — 'standard' | 'elevated'
-- `definition` (jsonb) — org chart skeleton + per-role agent defaults
-- `isFeatured` (boolean, default false)
-- `createdAt` (timestamp)
+### `agentConfig`
 
-### `agentConfigs`
-- `id` (uuid, PK)
-- `agentId` (varchar, unique) — public slug used in URLs/Inngest
-- `orgId` (uuid, FK → orgs.id, cascade)
-- `userId` (uuid, FK → users.id, cascade) — denormalized for fast per-user queries
-- `name`, `description`, `agentImage`
-- `objective` (text), `instructions` (text)
-- `tools` (jsonb) — tool slugs (resolved at runtime via `toolConnections`)
-- `skills` (jsonb) — string tags
-- `schedule` (jsonb, nullable) — `{ type, frequency, time, dayOfWeek?, timeZone }`
+- `id` (serial, PK)
+- `userEmail` (varchar, references users.email)
+- `agentId` (varchar, unique)
+- `name` (varchar)
+- `agentImage` (varchar)
+- `description` (text)
+- `instructions` (text)
+- `objective` (text)
+- `tools` (jsonb)
+- `skills` (jsonb)
+- `schedule` (jsonb) -> `{ time, type, frequency, timeZone }`
 - `outputFormat` (text)
-- `role` (varchar) — role title in org chart (e.g., "CMO")
-- `department` (varchar, nullable)
-- `status` (varchar, default 'active') — 'active' | 'paused' | 'archived'
-- `createdAt`, `updatedAt` (timestamps)
-- Indexes: `orgId`, `userId`, `agentId`
+- `status` (varchar, default 'active')
+- `composioSessionId` (varchar)
+- `createdAt` (timestamp)
 
-### `agentRuns`
-- `id` (uuid, PK)
-- `agentId` (varchar, FK → agentConfigs.agentId, cascade)
-- `userId` (uuid, FK → users.id, cascade)
-- `scheduleFor` (timestamp) — when this run is meant to execute
+### `agentRun`
+
+- `id` (serial, PK)
+- `agentId` (varchar, references agentConfig.agentId)
+- `userEmail` (varchar)
+- `scheduleFor` (timestamp)
 - `timeZone` (varchar)
-- `status` (varchar) — 'scheduled' | 'queued' | 'running' | 'completed' | 'failed' | 'awaiting_approval'
-- `steps` (jsonb) — telemetry: tool calls, durations, errors
-- `output` (jsonb) — final Markdown/structured result
-- `startedAt`, `completedAt`, `createdAt` (timestamps)
-- Indexes: `agentId`, `userId`, `(status, scheduleFor)` for the Inngest cron query
-
-### `toolConnections`
-- `id` (uuid, PK)
-- `userId` (uuid, FK → users.id, cascade)
-- `toolSlug` (varchar) — e.g., 'gmail', 'slack'
-- `composioConnectedAccountId` (varchar) — server-side only; never expose to client
-- `status` (varchar, default 'active') — 'active' | 'expired' | 'revoked'
+- `status` (varchar) -> 'scheduled', 'queued', 'running', 'completed', 'failed'
+- `output` (jsonb)
+- `startedAt` (timestamp)
+- `completedAt` (timestamp)
 - `createdAt` (timestamp)
-- Index: `(userId, toolSlug)` unique where active
 
-### `tasks` / `deliverables`
-- `id` (uuid, PK)
-- `orgId` (uuid, FK → orgs.id)
-- `agentId` (varchar, FK → agentConfigs.agentId, nullable)
-- `runId` (uuid, FK → agentRuns.id, nullable)
-- `type` (varchar) — 'draft' | 'report' | 'briefing' | 'social_post' | ...
-- `title`, `content` (text, Markdown)
-- `status` (varchar, default 'pending') — 'pending' | 'in_review' | 'approved' | 'rejected' | 'published'
-- `createdAt` (timestamp)
-- Indexes: `orgId`, `status`
+## 4. Core Workflows
 
-### `approvals`
-- `id` (uuid, PK)
-- `orgId` (uuid, FK → orgs.id)
-- `taskId` (uuid, FK → tasks.id, nullable)
-- `runId` (uuid, FK → agentRuns.id, nullable)
-- `agentId` (varchar, FK → agentConfigs.agentId)
-- `summary` (text) — human-readable description of the decision requested
-- `payload` (jsonb) — action details (e.g., email draft to send)
-- `status` (varchar, default 'pending') — 'pending' | 'approved' | 'rejected' | 'expired'
-- `decidedAt` (timestamp, nullable)
-- `createdAt` (timestamp)
-- Index: `(orgId, status)`
+1. **Agent Generation**: User inputs prompt -> Gemini AI evaluates -> Asks clarification questions (if needed) -> Generates structured JSON config -> Saves to `agentConfig`.
+2. **Tool Connection**: User clicks "Connect" -> Backend calls Composio to generate OAuth URL -> User authorizes -> Composio session ID saved to `agentConfig`.
+3. **Real-time Chat**: User sends message -> Backend uses OpenAI Agents SDK with Composio tools & Browserbase tools -> Streams/Returns Markdown response.
+4. **Background Scheduling**: Inngest Cron runs every 5 mins -> Queries `agentRun` for upcoming tasks -> Queues execution -> Inngest waits for exact time -> Executes via OpenAI Agents SDK -> Calculates next run.
 
-### `creditLedger`
-- `id` (uuid, PK)
-- `userId` (uuid, FK → users.id, cascade)
-- `delta` (int) — negative for consumption, positive for grants/purchases
-- `reason` (varchar) — 'signup_grant' | 'agent_hire' | 'agent_run' | 'tool_call' | 'subscription' | 'topup'
-- `metadata` (jsonb, nullable) — e.g., runId, model, token counts
-- `createdAt` (timestamp)
-- Index: `(userId, createdAt)`
+## 5. Implementation Phases
 
-> Migration note: previous `userEmail` FK-by-string and inline OAuth (`composioSessionId` on agentConfig) are replaced by `users.id` references and the `toolConnections` table.
+- **Phase 1**: Project Setup, Clerk Auth, Neon DB, Drizzle Schema.
+- **Phase 2**: Dashboard Layout, Sidebar, Routing, User Context.
+- **Phase 3**: Create Agent UI, Gemini Config Generation, Clarification Questionnaire.
+- **Phase 4**: Agent Management (Edit Sheet, My Agents Grid, DiceBear Avatars).
+- **Phase 5**: Composio Integration (Connect/Disconnect Tools, Session Management).
+- **Phase 6**: Real-time Chat Drawer, OpenAI Agents SDK Execution, Markdown UI.
+- **Phase 7**: Browserbase Custom Tool (Zod schema, live web research).
+- **Phase 8**: Inngest Setup, Timezone handling, Cron Jobs, Background Execution.
 
-## 5. Core Workflows
+## 6. Progress Log
 
-1. **Onboarding**: Template pick → AI interview (Gemini via AI SDK, structured JSON) → org chart generation → one-click hire → agents inserted + credits deducted (ledger entries) → dashboard.
-2. **Agent generation (standalone)**: User prompt + clarification questions → `generateObject` with Zod schema → agent config saved → suggested tools/skills shown as tags.
-3. **Tool connection**: Integrations page → Composio OAuth URL → user authorizes → row in `toolConnections` (per user, reusable across agents).
-4. **Real-time chat**: Chat drawer → `streamText` (AI SDK) with Composio tools + Browserbase tool → streamed Markdown response; tool calls logged.
-5. **Background scheduling**: Agent save with schedule → Inngest event → cron sweep every 5 min queries `agentRuns` where `(status='scheduled' AND scheduleFor <= now+5min)` → queue → step function executes via AI SDK + tools → telemetry written to `steps` → next run scheduled → deliverable created + optional approval row.
-6. **Chained schedules**: Agent A's output posted to Agent B's trigger (e.g., Gmail fetch → Summarizer → Slack post) via Inngest step functions.
-7. **Approvals**: Agent flags action → run pauses (`awaiting_approval`) → approval row → user decision → Inngest resumes/rejects.
-8. **Billing**: Stripe checkout → webhook grants credits (ledger) → metered consumption debits ledger; UI shows credits meter.
+### Done as of 2026-09-07
 
-## 6. Deployment (Hosted-First)
+- **Phase 1 ✅** — Next.js App Router + Neon (Postgres) + Drizzle + Clerk Google login (forced redirect to `/dashboard`). Full schema live: `users`, `orgs`, `org_templates`, `agent_configs`, `agent_runs`, `tool_connections`, `tasks`, `approvals`, `credit_ledger` (seeded 4 org templates).
+- **Phase 2 ✅ (extended)** — Sidebar shell + user context, plus a real ops-overview dashboard (org card, active agents, pending approvals, recent runs, latest tasks — `src/lib/dashboard-service.ts`).
+- **Phase 3 ✅** — Onboarding interview: Gemini generates 4 tailored questions → tailored org chart → hire whole team (credits checked, superuser bypass).
+- **Phase 4 ✅** — Agents grid, chat, runs, single-agent creation wizard with clarifying questions. Avatars: DiceBear `personas` (human-illustrated).
+- **Phase 5 ✅ (mostly)** — Integrations catalog (15 connectors) with live Composio OAuth connect/disconnect via `@composio/core` **sessions API**; account IDs AES-256-GCM encrypted (`src/lib/crypto.ts`); graceful "finish/retry" state when OAuth isn't completed.
 
-- **Primary**: Vercel (app) + Neon (DB) + Inngest Cloud + Clerk + Stripe + Composio Cloud.
-- **Local dev mode**: `npm run dev` + `npx inngest-cli@latest dev` + local `.env.local`; Neon branch or local Postgres.
-- Fully-local/self-hosted option (Docker Compose for Postgres/Inngest) is **deferred to post-v1** — document, don't build.
-- Secrets in Vercel env vars; `ENCRYPTION_KEY` used to encrypt Composio account IDs at rest.
+### Deviations from original plan
 
-## 7. Implementation Phases (vertical-slice-first)
+- LLM is **Gemini `gemini-3.6-flash`** everywhere (Vercel AI SDK, not OpenAI Agents SDK) — 2.5 is unavailable to new accounts.
+- Identity is **Clerk userId → `users` row** (not `userEmail` columns); Composio sessions key off `users.id`.
+- `COMPOSIO_API_KEY` + `ENCRYPTION_KEY` required in `.env.local`; superuser list in `src/lib/user-service.ts` (`SUPERUSER_EMAILS`).
 
-**MVP goal: a usable vertical slice early** — the owner (first B2C customer) tests the core loop and gives feedback before the integration-heavy phases are built.
+### Remaining (next sessions)
 
-- **Phase 1 — Setup**: Next.js + TypeScript + Tailwind + Shadcn; Clerk auth; Neon + Drizzle; all migrations from §4; env validation with Zod; Gemini free-tier key wired via `@ai-sdk/google`.
-- **Phase 2 — Dashboard shell**: Sidebar layout, protected routes, `UserDetailContext`, credits meter components.
-- **Phase 3 — Onboarding & Org Builder**: Template gallery, AI interview flow, org chart generation + rendering, one-click hire, seeded `orgTemplates` (lottery-analytics first).
-- **Phase 4 — Agent creation & management**: Create Agent page (prompt + chips + clarification), agent anatomy display, My Agents grid (DiceBear), edit sheet, pause/archive.
-- **Phase 5 — Chat (tool-free)**: Real-time chat drawer, AI SDK `streamText` on Gemini free tier, Markdown rendering, run logging. No external tools yet — pure LLM conversation.
-- **Phase 6 — Scheduling MVP**: Inngest cron sweep, one scheduled run per agent, tool-free generation runs, run telemetry timeline UI. Timezone handling included; chaining and approvals deferred.
-- **★ MVP Feedback Checkpoint**: owner tests signup → pick template → interview → hire team → chat → scheduled run fires with visible telemetry. Feedback steers Phases 7–10.
-- **Phase 7 — Composio integration**: Integrations page, connect/disconnect, `toolConnections` CRUD, per-agent tool picker reading user connections; tools become available in chat and scheduled runs.
-- **Phase 8 — Browserbase**: Custom tool with Zod schema; enable live web research agents.
-- **Phase 9 — Tasks & Approvals**: Deliverables list, approval inbox, approve/reject resume flow.
-- **Phase 10 — Stripe billing**: Plans, checkout, webhooks, credit ledger, usage limits, free-tier enforcement; OpenRouter provider added here (or when usage demands) per §3.1.
+1. **Agent tool execution** — agents actually call connected Composio tools; sends/publishes must create `approvals` rows and pause runs (`awaiting_approval`).
+2. **Phase 7** — Browserbase web research tool.
+3. **Phase 8** — Inngest cron/background scheduling for agent runs.
+4. **Stripe billing** (credit packs/plans) — schema (`credit_ledger`) already in place.
+5. **Production deploy** (Vercel + env vars).
