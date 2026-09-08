@@ -166,7 +166,9 @@ export function IntegrationsCatalog({ configured }: { configured: boolean }) {
                         </Badge>
                       )}
                     </div>
-                    <p className="text-sm text-muted-foreground">{def.description}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {t(`connectors.${def.slug}`)}
+                    </p>
                     <div className="mt-auto">
                       {connected ? (
                         <Button

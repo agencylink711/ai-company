@@ -187,6 +187,23 @@
       "marketing": "Marketing",
       "business": "Business",
       "dev": "Entwicklung"
+    },
+    "connectors": {
+      "gmail": "E-Mails senden und lesen, Outreach-Kampagnen entwerfen.",
+      "googlecalendar": "Meetings, Briefings und Erinnerungen planen.",
+      "googledrive": "Dokumente und Berichte speichern und abrufen.",
+      "googlesheets": "Tabellen und Datenpipelines lesen und schreiben.",
+      "slack": "Updates und Briefings in Kanälen posten.",
+      "telegram": "Nachrichten an Kanäle, Gruppen und Bots senden.",
+      "whatsapp": "Geschäftsnachrichten an Kunden senden.",
+      "notion": "Dokumente, Wikis und Datenbanken erstellen und aktualisieren.",
+      "reddit": "Communities beobachten und Inhalte posten.",
+      "youtube": "Videos hochladen und Ihren Kanal verwalten.",
+      "twitter": "Tweets posten und mit Followern interagieren.",
+      "linkedin": "Beiträge veröffentlichen und Ihre Präsenz verwalten.",
+      "mailchimp": "E-Mail-Kampagnen und Zielgruppen verwalten.",
+      "stripe": "Zahlungen, Kunden und Umsätze einsehen.",
+      "github": "Repos, Issues und Pull Requests verwalten."
     }
   },
   "templates": {

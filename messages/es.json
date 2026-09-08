@@ -187,6 +187,23 @@
       "marketing": "Marketing",
       "business": "Negocios",
       "dev": "Desarrollo"
+    },
+    "connectors": {
+      "gmail": "Envía y lee correos, redacta campañas de contacto.",
+      "googlecalendar": "Programa reuniones, informes y recordatorios.",
+      "googledrive": "Almacena y recupera documentos e informes.",
+      "googlesheets": "Lee y escribe hojas de cálculo y flujos de datos.",
+      "slack": "Publica novedades e informes en los canales.",
+      "telegram": "Envía mensajes a canales, grupos y bots.",
+      "whatsapp": "Envía mensajes comerciales a los clientes.",
+      "notion": "Crea y actualiza documentos, wikis y bases de datos.",
+      "reddit": "Supervisa comunidades y publica contenido.",
+      "youtube": "Sube vídeos y gestiona tu canal.",
+      "twitter": "Publica tuits e interactúa con tus seguidores.",
+      "linkedin": "Publica entradas y gestiona tu presencia.",
+      "mailchimp": "Gestiona campañas de correo y audiencias.",
+      "stripe": "Consulta pagos, clientes e ingresos.",
+      "github": "Gestiona repos, issues y pull requests."
     }
   },
   "templates": {
