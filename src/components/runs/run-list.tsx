@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { RunRowView } from "@/app/[locale]/(dashboard)/runs/page";
+import type { RunRowView } from "@/app/[locale]/(dashboard)/org/[slug]/runs/page";
 
 const STATUS_STYLE: Record<string, string> = {
   scheduled: "bg-slate-500/10 text-slate-600",

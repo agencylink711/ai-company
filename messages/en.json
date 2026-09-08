@@ -56,7 +56,9 @@
       "integrations": "Integrations",
       "templates": "Templates",
       "settings": "Settings",
-      "profile": "Profile"
+      "profile": "Profile",
+      "companies": "Companies",
+      "organisation": "Organisation"
     },
     "agents": "Agents",
     "credits": "Credits",
@@ -67,7 +69,9 @@
       "free": "free",
       "pro": "pro",
       "business": "business"
-    }
+    },
+    "organisation": "Organisation",
+    "switchOrg": "Switch organisation"
   },
   "agents": {
     "title": "My Agents",
@@ -152,7 +156,9 @@
     "done": "done",
     "stop": "Stop",
     "send": "Send",
-    "messagePlaceholder": "Message {name}…"
+    "messagePlaceholder": "Message {name}…",
+    "addSubagent": "Add subagent",
+    "teamTreeHint": "{count} top-level team member(s); {extra} have subagents."
   },
   "runs": {
     "title": "Runs",
@@ -255,6 +261,36 @@
     "unknownTemplate": "Unknown template.",
     "notEnoughAgentCredits": "Not enough agent credits: need {need}, have {have}.",
     "approvalNotFound": "Approval not found.",
-    "composioNotConfigured": "Composio is not configured — set COMPOSIO_API_KEY to connect integrations."
+    "composioNotConfigured": "Composio is not configured — set COMPOSIO_API_KEY to connect integrations.",
+    "orgNameRequired": "Please enter a company name.",
+    "parentAgentNotFound": "Parent agent not found in this organisation."
+  },
+  "companies": {
+    "title": "Companies",
+    "subtitle": "Your organisations at a glance. Each company runs its own AI team.",
+    "organisation": "Organisation",
+    "agentCount": "{count, plural, =0 {no agents} =1 {1 agent} other {# agents}}",
+    "open": "Open",
+    "created": "Created",
+    "createdToday": "today",
+    "createdDaysAgo": "{count, plural, =1 {yesterday} other {# days ago}}",
+    "addCompany": "Add a company",
+    "addCompanyHint": "Spin up another organisation — e.g. RunKilo — with its own agents, runs and structure.",
+    "companyNamePlaceholder": "Company name (e.g. RunKilo)",
+    "create": "Create",
+    "creating": "Creating…",
+    "createFailed": "Could not create the company.",
+    "emptyTitle": "No companies yet",
+    "emptyDescription": "Hire your first AI team from a template to create your first organisation.",
+    "browseTemplates": "Browse templates"
+  },
+  "organisation": {
+    "addSubagent": "Add subagent",
+    "viewAgents": "View agents",
+    "hireAgent": "Hire agent",
+    "departments": "Departments",
+    "noDepartments": "No departments charted yet.",
+    "teamTree": "Team structure",
+    "noAgents": "No agents yet — hire your first team member."
   }
 }

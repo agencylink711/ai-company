@@ -56,7 +56,9 @@
       "integrations": "Integraciones",
       "templates": "Plantillas",
       "settings": "Ajustes",
-      "profile": "Perfil"
+      "profile": "Perfil",
+      "companies": "Empresas",
+      "organisation": "Organización"
     },
     "agents": "Agentes",
     "credits": "Créditos",
@@ -67,7 +69,9 @@
       "free": "gratis",
       "pro": "pro",
       "business": "business"
-    }
+    },
+    "organisation": "Organización",
+    "switchOrg": "Cambiar de organización"
   },
   "agents": {
     "title": "Mis agentes",
@@ -152,7 +156,9 @@
     "done": "completado",
     "stop": "Detener",
     "send": "Enviar",
-    "messagePlaceholder": "Mensaje a {name}…"
+    "messagePlaceholder": "Mensaje a {name}…",
+    "addSubagent": "Añadir subagente",
+    "teamTreeHint": "{count} miembro(s) del equipo de primer nivel; {extra} tienen subagentes."
   },
   "runs": {
     "title": "Ejecuciones",
@@ -255,6 +261,36 @@
     "unknownTemplate": "Plantilla desconocida.",
     "notEnoughAgentCredits": "Créditos de agentes insuficientes: se necesitan {need}, quedan {have}.",
     "approvalNotFound": "Aprobación no encontrada.",
-    "composioNotConfigured": "Composio no está configurado: define COMPOSIO_API_KEY para conectar integraciones."
+    "composioNotConfigured": "Composio no está configurado: define COMPOSIO_API_KEY para conectar integraciones.",
+    "orgNameRequired": "Introduce un nombre de empresa.",
+    "parentAgentNotFound": "Agente padre no encontrado en esta organización."
+  },
+  "companies": {
+    "title": "Empresas",
+    "subtitle": "Tus organizaciones de un vistazo. Cada empresa tiene su propio equipo de IA.",
+    "organisation": "Organización",
+    "agentCount": "{count, plural, =0 {sin agentes} =1 {1 agente} other {# agentes}}",
+    "open": "Abrir",
+    "created": "Creada",
+    "createdToday": "hoy",
+    "createdDaysAgo": "{count, plural, =1 {ayer} other {hace # días}}",
+    "addCompany": "Añadir una empresa",
+    "addCompanyHint": "Crea otra organización — p. ej. RunKilo — con sus propios agentes, ejecuciones y estructura.",
+    "companyNamePlaceholder": "Nombre de la empresa (p. ej. RunKilo)",
+    "create": "Crear",
+    "creating": "Creando…",
+    "createFailed": "No se pudo crear la empresa.",
+    "emptyTitle": "Aún no hay empresas",
+    "emptyDescription": "Contrata a tu primer equipo de IA desde una plantilla para crear tu primera organización.",
+    "browseTemplates": "Explorar plantillas"
+  },
+  "organisation": {
+    "addSubagent": "Añadir subagente",
+    "viewAgents": "Ver agentes",
+    "hireAgent": "Contratar agente",
+    "departments": "Departamentos",
+    "noDepartments": "Aún no hay departamentos definidos.",
+    "teamTree": "Estructura del equipo",
+    "noAgents": "Aún no hay agentes: contrata a tu primer miembro del equipo."
   }
 }

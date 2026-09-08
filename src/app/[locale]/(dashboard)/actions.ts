@@ -9,6 +9,40 @@ import { inngest } from "@/lib/inngest";
 import { resumeRun } from "@/lib/run-executor";
 import { actionT } from "@/lib/action-i18n";
 import { locales } from "@/i18n/routing";
+import { slugifyOrgName } from "@/lib/org-service";
+
+export async function createOrg(
+  name: string,
+  type?: string,
+): Promise<{ slug: string }> {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    const t = await actionT("errors");
+    throw new Error(t("orgNameRequired"));
+  }
+  const user = await requireUserRow();
+
+  const base = slugifyOrgName(trimmed);
+  const existing = await db
+    .select({ slug: orgs.slug })
+    .from(orgs)
+    .where(eq(orgs.slug, base));
+  const slug = existing.length > 0 ? `${base}-${Date.now().toString(36)}` : base;
+
+  const [org] = await db
+    .insert(orgs)
+    .values({
+      userId: user.id,
+      name: trimmed,
+      type: type ?? null,
+      slug,
+      chart: { departments: [], reportingLines: [] },
+    })
+    .returning();
+
+  revalidatePath("/dashboard");
+  return { slug: org.slug };
+}
 
 export async function setLocale(locale: string): Promise<void> {
   if (!locales.includes(locale as (typeof locales)[number])) {

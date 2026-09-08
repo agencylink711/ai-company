@@ -1,39 +1,63 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bot,
   Building2,
   CreditCard,
-  LayoutDashboard,
   ListChecks,
+  Network,
   Plug,
   Settings,
   Sparkles,
   User,
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useUserDetail } from "@/context/user-detail-context";
 import { useTranslations } from "next-intl";
 
 const AGENT_LIMIT: Record<string, number> = { free: 5, pro: 25, business: 100 };
 
-const NAV = [
-  { href: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
-  { href: "/agents", labelKey: "nav.agents", icon: Bot },
-  { href: "/runs", labelKey: "nav.runs", icon: ListChecks },
-  { href: "/integrations", labelKey: "nav.integrations", icon: Plug },
-  { href: "/templates", labelKey: "nav.templates", icon: Building2 },
-  { href: "/settings", labelKey: "nav.settings", icon: Settings },
-  { href: "/profile", labelKey: "nav.profile", icon: User },
-] as const;
+export type SidebarOrg = { slug: string; name: string };
 
-export function Sidebar() {
+export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
   const t = useTranslations("sidebar");
   const pathname = usePathname();
+  const router = useRouter();
   const { user, agentCount } = useUserDetail();
   const agentLimit = AGENT_LIMIT[user.plan] ?? 5;
+
+  const orgMatch = pathname.match(/^\/org\/([^/]+)/);
+  const activeSlug = orgMatch?.[1] ?? orgs[0]?.slug;
+  const section = orgMatch ? pathname.replace(/^\/org\/[^/]+/, "") : "";
+
+  function navHref(kind: "org" | "global", path: string): string {
+    if (kind === "global") return path;
+    return activeSlug ? `/org/${activeSlug}${path}` : "/dashboard";
+  }
+
+  const NAV = [
+    { href: "/dashboard", labelKey: "nav.companies", icon: Building2, kind: "global" },
+    { href: "", labelKey: "nav.organisation", icon: Network, kind: "org" },
+    { href: "/agents", labelKey: "nav.agents", icon: Bot, kind: "org" },
+    { href: "/runs", labelKey: "nav.runs", icon: ListChecks, kind: "org" },
+    { href: "/integrations", labelKey: "nav.integrations", icon: Plug, kind: "global" },
+    { href: "/templates", labelKey: "nav.templates", icon: Building2, kind: "global" },
+    { href: "/settings", labelKey: "nav.settings", icon: Settings, kind: "global" },
+    { href: "/profile", labelKey: "nav.profile", icon: User, kind: "global" },
+  ] as const;
+
+  function switchOrg(slug: string) {
+    router.push(`/org/${slug}${section}`);
+  }
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r bg-card">
@@ -49,13 +73,37 @@ export function Sidebar() {
         </span>
       </div>
 
+      {orgs.length > 0 && (
+        <div className="border-b px-3 py-3">
+          <p className="text-muted-foreground mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wide">
+            {t("organisation")}
+          </p>
+          <Select value={activeSlug} onValueChange={switchOrg}>
+            <SelectTrigger size="sm" className="w-full" aria-label={t("switchOrg")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {orgs.map((org) => (
+                <SelectItem key={org.slug} value={org.slug}>
+                  {org.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
       <nav className="flex-1 space-y-1 p-3">
-        {NAV.map(({ href, labelKey, icon: Icon }) => {
-          const active = pathname.startsWith(href);
+        {NAV.map(({ href, labelKey, icon: Icon, kind }) => {
+          const resolved = navHref(kind, href);
+          const active =
+            kind === "org"
+              ? activeSlug !== undefined && pathname === `/org/${activeSlug}${href}`
+              : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
-              key={href}
-              href={href}
+              key={labelKey}
+              href={resolved}
               className={
                 "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors " +
                 (active

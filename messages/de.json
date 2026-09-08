@@ -56,7 +56,9 @@
       "integrations": "Integrationen",
       "templates": "Vorlagen",
       "settings": "Einstellungen",
-      "profile": "Profil"
+      "profile": "Profil",
+      "companies": "Unternehmen",
+      "organisation": "Organisation"
     },
     "agents": "Agents",
     "credits": "Guthaben",
@@ -67,7 +69,9 @@
       "free": "kostenlos",
       "pro": "pro",
       "business": "Business"
-    }
+    },
+    "organisation": "Organisation",
+    "switchOrg": "Organisation wechseln"
   },
   "agents": {
     "title": "Meine Agenten",
@@ -152,7 +156,9 @@
     "done": "abgeschlossen",
     "stop": "Stoppen",
     "send": "Senden",
-    "messagePlaceholder": "Nachricht an {name}…"
+    "messagePlaceholder": "Nachricht an {name}…",
+    "addSubagent": "Subagenten hinzufügen",
+    "teamTreeHint": "{count} Teammitglied(er) auf der obersten Ebene; {extra} haben Subagenten."
   },
   "runs": {
     "title": "Ausführungen",
@@ -255,6 +261,36 @@
     "unknownTemplate": "Unbekannte Vorlage.",
     "notEnoughAgentCredits": "Nicht genügend Agenten-Guthaben: benötigt {need}, vorhanden {have}.",
     "approvalNotFound": "Genehmigung nicht gefunden.",
-    "composioNotConfigured": "Composio ist nicht konfiguriert – setze COMPOSIO_API_KEY, um Integrationen zu verbinden."
+    "composioNotConfigured": "Composio ist nicht konfiguriert – setze COMPOSIO_API_KEY, um Integrationen zu verbinden.",
+    "orgNameRequired": "Bitte einen Firmennamen eingeben.",
+    "parentAgentNotFound": "Übergeordneter Agent in dieser Organisation nicht gefunden."
+  },
+  "companies": {
+    "title": "Unternehmen",
+    "subtitle": "Ihre Organisationen auf einen Blick. Jedes Unternehmen führt sein eigenes KI-Team.",
+    "organisation": "Organisation",
+    "agentCount": "{count, plural, =0 {keine Agenten} =1 {1 Agent} other {# Agenten}}",
+    "open": "Öffnen",
+    "created": "Erstellt",
+    "createdToday": "heute",
+    "createdDaysAgo": "{count, plural, =1 {gestern} other {vor # Tagen}}",
+    "addCompany": "Unternehmen hinzufügen",
+    "addCompanyHint": "Richten Sie eine weitere Organisation ein – z. B. RunKilo – mit eigenen Agenten, Läufen und Struktur.",
+    "companyNamePlaceholder": "Unternehmensname (z. B. RunKilo)",
+    "create": "Erstellen",
+    "creating": "Wird erstellt…",
+    "createFailed": "Unternehmen konnte nicht erstellt werden.",
+    "emptyTitle": "Noch keine Unternehmen",
+    "emptyDescription": "Stellen Sie Ihr erstes KI-Team aus einer Vorlage ein, um Ihre erste Organisation zu erstellen.",
+    "browseTemplates": "Vorlagen ansehen"
+  },
+  "organisation": {
+    "addSubagent": "Subagenten hinzufügen",
+    "viewAgents": "Agenten ansehen",
+    "hireAgent": "Agenten einstellen",
+    "departments": "Abteilungen",
+    "noDepartments": "Noch keine Abteilungen erfasst.",
+    "teamTree": "Teamstruktur",
+    "noAgents": "Noch keine Agenten – stellen Sie Ihr erstes Teammitglied ein."
   }
 }

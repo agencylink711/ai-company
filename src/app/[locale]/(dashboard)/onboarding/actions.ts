@@ -9,6 +9,7 @@ import type { AgentSchedule } from "@/db/schema";
 import { getOrgTemplate } from "@/lib/templates-service";
 import { requireUserRow } from "@/lib/user-service";
 import { actionT } from "@/lib/action-i18n";
+import { slugifyOrgName } from "@/lib/org-service";
 import { localeNames, type Locale } from "@/i18n/routing";
 import {
   interviewQuestionsSchema,
@@ -108,6 +109,7 @@ export async function hireTeam(input: {
         userId: userRow.id,
         name: input.org.orgName,
         type: template.slug,
+        slug: `${slugifyOrgName(input.org.orgName)}-${Date.now().toString(36)}`,
         orgTemplateId: null,
         chart: {
           departments: input.org.departments.map((d) => ({

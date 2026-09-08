@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { decideApproval } from "@/app/[locale]/(dashboard)/dashboard/actions";
+import { decideApproval } from "@/app/[locale]/(dashboard)/actions";
 
 export function ApprovalActions({ approvalId }: { approvalId: string }) {
   const [pending, startTransition] = useTransition();

@@ -10,6 +10,7 @@ import {
   uniqueIndex,
   uuid,
   varchar,
+  type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
 export type OrgChart = {
@@ -88,11 +89,15 @@ export const orgs = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     name: varchar({ length: 255 }).notNull(),
     type: varchar({ length: 100 }),
+    slug: varchar({ length: 100 }).notNull(),
     orgTemplateId: uuid().references(() => orgTemplates.id),
     chart: jsonb().$type<OrgChart>(),
     createdAt: timestamp().notNull().defaultNow(),
   },
-  (t) => [index("orgs_user_id_idx").on(t.userId)],
+  (t) => [
+    index("orgs_user_id_idx").on(t.userId),
+    uniqueIndex("orgs_slug_uq").on(t.slug),
+  ],
 );
 
 export const agentConfigs = pgTable(
@@ -117,6 +122,10 @@ export const agentConfigs = pgTable(
     outputFormat: text(),
     role: varchar({ length: 255 }),
     department: varchar({ length: 255 }),
+    parentAgentId: varchar({ length: 255 }).references(
+      (): AnyPgColumn => agentConfigs.agentId,
+      { onDelete: "cascade" },
+    ),
     status: varchar({ length: 20 }).notNull().default("active"),
     createdAt: timestamp().notNull().defaultNow(),
     updatedAt: timestamp().notNull().defaultNow(),
@@ -125,6 +134,7 @@ export const agentConfigs = pgTable(
     index("agent_configs_org_id_idx").on(t.orgId),
     index("agent_configs_user_id_idx").on(t.userId),
     index("agent_configs_agent_id_idx").on(t.agentId),
+    index("agent_configs_parent_agent_id_idx").on(t.parentAgentId),
   ],
 );
 

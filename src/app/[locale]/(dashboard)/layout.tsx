@@ -7,16 +7,20 @@ import { LanguageSwitcher } from "@/components/dashboard/language-switcher";
 import { Toaster } from "@/components/ui/sonner";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
 import { countActiveAgents } from "@/lib/agents-service";
+import { listOrgsForUser } from "@/lib/org-service";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const user = await getOrCreateDashboardUser();
   const clerkUser = await currentUser();
-  const agentCount = await countActiveAgents();
+  const [agentCount, orgs] = await Promise.all([
+    countActiveAgents(),
+    listOrgsForUser(),
+  ]);
 
   return (
     <UserDetailProvider user={user} agentCount={agentCount}>
       <div className="flex min-h-screen">
-        <Sidebar />
+        <Sidebar orgs={orgs.map((o) => ({ slug: o.slug, name: o.name }))} />
         <div className="flex flex-1 flex-col">
           <header className="flex items-center justify-end gap-4 border-b px-6 py-3">
             <LanguageSwitcher />

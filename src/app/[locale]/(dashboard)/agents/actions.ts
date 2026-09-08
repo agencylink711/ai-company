@@ -10,6 +10,7 @@ import { requireUserRow } from "@/lib/user-service";
 import { actionT } from "@/lib/action-i18n";
 import { inngest } from "@/lib/inngest";
 import { ensureNextRun } from "@/lib/run-executor";
+import { slugifyOrgName } from "@/lib/org-service";
 import {
   agentClarificationsSchema,
   agentConfigDraftSchema,
@@ -73,12 +74,15 @@ async function getOrCreateDefaultOrg(userId: string, ownerName: string | null) {
   const existing = await db.select().from(orgs).where(eq(orgs.userId, userId)).limit(1);
   if (existing.length > 0) return existing[0];
 
+  const name = ownerName ? `${ownerName}'s Company` : "My Company";
   const inserted = await db
     .insert(orgs)
     .values({
       userId,
-      name: ownerName ? `${ownerName}'s Company` : "My Company",
+      name,
       type: "custom",
+      slug: `${slugifyOrgName(name)}-${Date.now().toString(36)}`,
+      chart: { departments: [], reportingLines: [] },
     })
     .returning();
   return inserted[0];
@@ -93,14 +97,47 @@ async function triggerNextRun(agentId: string) {
   }
 }
 
-export async function createAgent(draft: AgentConfigDraft): Promise<{ agentId: string }> {
+export async function createAgent(
+  draft: AgentConfigDraft,
+  opts: { orgSlug?: string; parentAgentId?: string } = {},
+): Promise<{ agentId: string }> {
   const userRow = await requireUserRow();
   if (!userRow.isSuperuser && userRow.agentCredits < 1) {
     const t = await actionT("errors");
     throw new Error(t("notEnoughAgentCredits", { need: 1, have: userRow.agentCredits }));
   }
 
-  const org = await getOrCreateDefaultOrg(userRow.id, userRow.name);
+  let parent: typeof agentConfigs.$inferSelect | undefined;
+  if (opts.parentAgentId) {
+    const [row] = await db
+      .select()
+      .from(agentConfigs)
+      .where(eq(agentConfigs.agentId, opts.parentAgentId))
+      .limit(1);
+    if (!row || row.userId !== userRow.id) {
+      const t = await actionT("errors");
+      throw new Error(t("parentAgentNotFound"));
+    }
+    parent = row;
+  }
+
+  let org: typeof orgs.$inferSelect | undefined;
+  if (opts.orgSlug) {
+    [org] = await db
+      .select()
+      .from(orgs)
+      .where(and(eq(orgs.slug, opts.orgSlug), eq(orgs.userId, userRow.id)))
+      .limit(1);
+  } else if (parent) {
+    [org] = await db.select().from(orgs).where(eq(orgs.id, parent.orgId)).limit(1);
+  }
+  if (!org) {
+    org = await getOrCreateDefaultOrg(userRow.id, userRow.name);
+  }
+  if (parent && parent.orgId !== org.id) {
+    const t = await actionT("errors");
+    throw new Error(t("parentAgentNotFound"));
+  }
 
   const slug = draft.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const agentId = `${slug || "agent"}-${Date.now().toString(36)}`;
@@ -120,7 +157,8 @@ export async function createAgent(draft: AgentConfigDraft): Promise<{ agentId: s
       : null) as AgentSchedule | null,
     outputFormat: draft.outputFormat,
     role: draft.role,
-    department: draft.department,
+    department: draft.department ?? parent?.department ?? null,
+    parentAgentId: parent?.agentId ?? null,
   });
 
   if (draft.schedule) await triggerNextRun(agentId);

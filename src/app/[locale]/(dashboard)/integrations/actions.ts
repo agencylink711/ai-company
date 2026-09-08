@@ -20,16 +20,21 @@ export type ConnectorState = {
 };
 
 export async function getConnectorStates(): Promise<ConnectorState[]> {
-  const userRow = await requireUserRow();
-  const rows = await db
-    .select()
-    .from(toolConnections)
-    .where(and(eq(toolConnections.userId, userRow.id), eq(toolConnections.status, "active")));
-  return rows.map((r) => ({
-    slug: r.toolSlug,
-    status: "connected" as const,
-    connectedAt: r.createdAt.toISOString(),
-  }));
+  try {
+    const userRow = await requireUserRow();
+    const rows = await db
+      .select()
+      .from(toolConnections)
+      .where(and(eq(toolConnections.userId, userRow.id), eq(toolConnections.status, "active")));
+    return rows.map((r) => ({
+      slug: r.toolSlug,
+      status: "connected" as const,
+      connectedAt: r.createdAt.toISOString(),
+    }));
+  } catch (e) {
+    console.error("GET_CONNECTOR_STATES_FAIL\n", e instanceof Error ? e.stack : e);
+    throw e;
+  }
 }
 
 export async function startConnect(slug: string): Promise<{ redirectUrl: string }> {

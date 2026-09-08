@@ -32,7 +32,13 @@ const CHIPS = [
 
 type Step = "describe" | "clarify" | "review" | "creating";
 
-export function CreateAgentWizard() {
+export function CreateAgentWizard({
+  orgSlug,
+  parentAgentId,
+}: {
+  orgSlug?: string;
+  parentAgentId?: string;
+}) {
   const t = useTranslations("agents");
   const router = useRouter();
   const { user, refresh } = useUserDetail();
@@ -83,10 +89,10 @@ export function CreateAgentWizard() {
     setStep("creating");
     startTransition(async () => {
       try {
-        await createAgent(draft);
+        await createAgent(draft, { orgSlug, parentAgentId });
         toast.success(t("hired", { name: draft.name }));
         refresh();
-        router.push("/agents");
+        router.push(orgSlug ? `/org/${orgSlug}/agents` : "/agents");
       } catch (e) {
         setError(e instanceof Error ? e.message : t("failedToCreate"));
         setStep("review");

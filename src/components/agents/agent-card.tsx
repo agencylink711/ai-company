@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
@@ -9,6 +10,7 @@ import {
   CalendarClock,
   MessageSquareText,
   MoreVertical,
+  Network,
   Pause,
   Play,
   Wrench,
@@ -40,7 +42,15 @@ const STATUS_STYLE: Record<string, string> = {
   archived: "bg-muted text-muted-foreground",
 };
 
-export function AgentCard({ agent }: { agent: AgentConfig }) {
+export function AgentCard({
+  agent,
+  orgSlug,
+  canHaveSubagents = false,
+}: {
+  agent: AgentConfig;
+  orgSlug?: string;
+  canHaveSubagents?: boolean;
+}) {
   const t = useTranslations("agents");
   const [editOpen, setEditOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
@@ -84,6 +94,15 @@ export function AgentCard({ agent }: { agent: AgentConfig }) {
             <DropdownMenuItem onSelect={() => setEditOpen(true)}>
               {t("editAgent")}
             </DropdownMenuItem>
+            {canHaveSubagents && orgSlug && (
+              <DropdownMenuItem asChild>
+                <Link
+                  href={`/agents/create?org=${orgSlug}&parent=${agent.agentId}`}
+                >
+                  <Network className="size-4" /> {t("addSubagent")}
+                </Link>
+              </DropdownMenuItem>
+            )}
             {agent.status === "paused" ? (
               <DropdownMenuItem onSelect={() => changeStatus("active")}>
                 <Play className="size-4" /> {t("resume")}

@@ -67,11 +67,23 @@ export async function getDashboardData(): Promise<DashboardData> {
       .where(eq(orgs.userId, user.id))
       .orderBy(desc(orgs.createdAt))
       .limit(1);
+    if (!orgRow) return EMPTY;
+    return await getOrgDashboardData(orgRow);
+  } catch {
+    return EMPTY;
+  }
+}
 
+/** Org-scoped ops overview: agents, runs and approvals for one organisation. */
+export async function getOrgDashboardData(org: Org): Promise<DashboardData> {
+  const user = await getOrCreateDashboardUser();
+  if (user.clerkId === "fallback") return EMPTY;
+
+  try {
     const agentRows = await db
       .select({ status: agentConfigs.status, count: sql<number>`count(*)::int` })
       .from(agentConfigs)
-      .where(eq(agentConfigs.userId, user.id))
+      .where(eq(agentConfigs.orgId, org.id))
       .groupBy(agentConfigs.status);
 
     const agentSummary = agentRows.reduce<AgentSummary>(
@@ -94,7 +106,7 @@ export async function getDashboardData(): Promise<DashboardData> {
       })
       .from(agentRuns)
       .innerJoin(agentConfigs, eq(agentRuns.agentId, agentConfigs.agentId))
-      .where(eq(agentRuns.userId, user.id))
+      .where(eq(agentConfigs.orgId, org.id))
       .orderBy(desc(agentRuns.createdAt))
       .limit(10);
 
@@ -106,26 +118,24 @@ export async function getDashboardData(): Promise<DashboardData> {
         createdAt: approvals.createdAt,
       })
       .from(approvals)
-      .where(and(eq(approvals.orgId, orgRow?.id ?? ""), eq(approvals.status, "pending")))
+      .where(and(eq(approvals.orgId, org.id), eq(approvals.status, "pending")))
       .orderBy(desc(approvals.createdAt))
       .limit(5);
 
-    const taskRows = orgRow
-      ? await db
-          .select({
-            id: tasks.id,
-            title: tasks.title,
-            status: tasks.status,
-            createdAt: tasks.createdAt,
-          })
-          .from(tasks)
-          .where(eq(tasks.orgId, orgRow.id))
-          .orderBy(desc(tasks.createdAt))
-          .limit(5)
-      : [];
+    const taskRows = await db
+      .select({
+        id: tasks.id,
+        title: tasks.title,
+        status: tasks.status,
+        createdAt: tasks.createdAt,
+      })
+      .from(tasks)
+      .where(eq(tasks.orgId, org.id))
+      .orderBy(desc(tasks.createdAt))
+      .limit(5);
 
     return {
-      org: orgRow ?? null,
+      org,
       agentSummary,
       recentRuns: runRows.map((r) => ({
         id: r.id,
@@ -148,6 +158,6 @@ export async function getDashboardData(): Promise<DashboardData> {
       })),
     };
   } catch {
-    return EMPTY;
+    return { org, agentSummary: { total: 0, active: 0, archived: 0 }, recentRuns: [], pendingApprovals: [], recentTasks: [] };
   }
 }
