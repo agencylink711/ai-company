@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { agentConfigs, agentRuns, approvals, toolConnections } from "@/db/schema";
 import { executeTool, getComposio } from "@/lib/composio";
+import { notifyOwnerApproval } from "@/lib/approval-notify";
 import {
   executeWebResearch,
   isBrowserbaseConfigured,
@@ -132,6 +133,10 @@ export async function buildAgentTools(
             .update(agentRuns)
             .set({ status: "awaiting_approval" })
             .where(eq(agentRuns.id, runId));
+          await notifyOwnerApproval({
+            orgId: agent.orgId,
+            summary: `${agent.name} requested ${toolSlug}`,
+          }).catch(() => undefined);
           throw new ApprovalRequiredError(row.id, toolSlug);
         }
         return executeTool(agent.userId, toolSlug, args);
@@ -144,7 +149,9 @@ export async function buildAgentTools(
 /**
  * Tools for interactive chat. Approval-gated tools use the AI SDK's native
  * `needsApproval` mechanism — the stream pauses and the owner decides inline;
- * `execute` only runs after an explicit approval.
+ * `execute` only runs after an explicit approval. Every approval request is
+ * also persisted to the `approvals` table (best-effort) so it shows up in the
+ * dashboard inbox; the chat route marks the row decided when the owner answers.
  */
 export async function buildChatTools(
   agent: typeof agentConfigs.$inferSelect,
@@ -163,7 +170,26 @@ export async function buildChatTools(
       inputSchema: jsonSchema<Record<string, unknown>>(
         (raw.inputParameters ?? { type: "object", properties: {} }) as never,
       ),
-      needsApproval: requiresApproval(toolSlug),
+      needsApproval: requiresApproval(toolSlug)
+        ? async (input, { toolCallId }) => {
+            try {
+              await db.insert(approvals).values({
+                orgId: agent.orgId,
+                agentId: agent.agentId,
+                summary: `Chat: ${toolSlug}`,
+                payload: { toolSlug, toolCallId, args: input },
+                status: "pending",
+              });
+              await notifyOwnerApproval({
+                orgId: agent.orgId,
+                summary: `${agent.name} (chat) requested ${toolSlug}`,
+              }).catch(() => undefined);
+            } catch {
+              // Persistence is best-effort; the inline flow must not break.
+            }
+            return true;
+          }
+        : false,
       execute: async (args) => executeTool(agent.userId, toolSlug, args),
     });
   }

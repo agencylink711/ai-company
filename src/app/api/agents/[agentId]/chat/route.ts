@@ -1,9 +1,9 @@
 import { convertToModelMessages, streamText, stepCountIs, type ToolSet, type UIMessage } from "ai";
 import { google, GEMINI_MODEL } from "@/lib/gemini";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { db } from "@/db";
-import { agentConfigs, agentRuns, creditLedger, type RunStep } from "@/db/schema";
+import { approvals, agentConfigs, agentRuns, creditLedger, type RunStep } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
 import { buildChatTools } from "@/lib/agent-tools";
 import { localeNames, type Locale } from "@/i18n/routing";
@@ -24,6 +24,39 @@ export async function POST(
     .limit(1);
   const agent = rows[0];
   if (!agent) return new Response("Agent not found", { status: 404 });
+
+  // Owner answered an inline approval in a previous turn — mark the persisted
+  // approval rows (created by buildChatTools) decided. Best-effort: the inline
+  // flow works even if persistence fails.
+  const decisions = messages.flatMap((m) =>
+    m.parts.flatMap((p) => {
+      if (!("state" in p) || p.state !== "approval-responded") return [];
+      const toolCallId = "toolCallId" in p ? p.toolCallId : undefined;
+      const approved = (p as { approval?: { approved?: unknown } }).approval
+        ?.approved;
+      if (typeof toolCallId !== "string" || typeof approved !== "boolean")
+        return [];
+      return [{ toolCallId, approved }];
+    }),
+  );
+  await Promise.all(
+    decisions.map((d) =>
+      db
+        .update(approvals)
+        .set({
+          status: d.approved ? "approved" : "rejected",
+          decidedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(approvals.agentId, agent.agentId),
+            eq(approvals.status, "pending"),
+            sql`${approvals.payload} ->> 'toolCallId' = ${d.toolCallId}`,
+          ),
+        )
+        .catch(() => undefined),
+    ),
+  );
 
   // Tool listing is best-effort; chat proceeds without tools on failure.
   const tools = await buildChatTools(agent).catch(() => ({}) as ToolSet);
