@@ -22,9 +22,150 @@
     }
   },
   "landing": {
-    "tagline": "Hire a complete team of AI employees for your one-person company: board, managers, and department staff — on your first day.",
-    "getStarted": "Get started",
-    "openDashboard": "Open dashboard"
+    "ctaBuild": "Build my AI company",
+    "nav": {
+      "howItWorks": "How it works",
+      "features": "Features",
+      "templates": "Templates",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "signIn": "Sign in",
+      "openDashboard": "Open dashboard",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "hero": {
+      "badge": "Now in public beta",
+      "title": "Hire a full team of AI employees on day one",
+      "subtitle": "ACR interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes.",
+      "ctaSecondary": "See how it works",
+      "note": "Free to start. No credit card required."
+    },
+    "preview": {
+      "ariaLabel": "Preview of the ACR dashboard showing an AI team overview",
+      "orgName": "Acme Inc.",
+      "navDashboard": "Dashboard",
+      "navAgents": "Agents",
+      "navRuns": "Runs",
+      "navIntegrations": "Integrations",
+      "navApprovals": "Approvals",
+      "headline": "Operations overview",
+      "subline": "Your AI team at a glance",
+      "chatCta": "Chat with any agent",
+      "statAgents": "Active agents",
+      "statRuns": "Runs today",
+      "statApprovals": "Awaiting approval",
+      "ceo": "CEO",
+      "executive": "Executive",
+      "marketer": "Content Marketer",
+      "marketing": "Marketing",
+      "analyst": "Data Analyst",
+      "analytics": "Analytics",
+      "rep": "Sales Rep",
+      "sales": "Sales",
+      "statusActive": "Active",
+      "statusRunning": "Running",
+      "statusWaiting": "Awaiting approval"
+    },
+    "stats": {
+      "templates": "10+",
+      "templatesLabel": "Ready-made company templates",
+      "integrations": "15+",
+      "integrationsLabel": "Business tool integrations",
+      "setup": "2 min",
+      "setupLabel": "From interview to hired team"
+    },
+    "howItWorks": {
+      "title": "Your AI company in three steps",
+      "subtitle": "From a five-minute conversation to a fully staffed organisation.",
+      "s1t": "Tell us about your business",
+      "s1d": "A short AI-guided interview captures what your company does, your goals, and how you like to work.",
+      "s2t": "AI designs your org chart",
+      "s2d": "ACR drafts a tailored structure with a board, departments, and roles, each with its own objectives and instructions.",
+      "s3t": "Hire your team and go",
+      "s3d": "Hire the whole team or pick individual agents. Chat with them, delegate work, and watch runs in real time."
+    },
+    "features": {
+      "titlePre": "Everything a ",
+      "titleCompound": "one-person",
+      "titlePost": " company needs",
+      "subtitle": "A full team, without the payroll.",
+      "f1t": "Tailored org charts",
+      "f1d": "Every team is designed around your actual business, not generic departments from a textbook.",
+      "f2t": "Company templates",
+      "f2d": "Start fast from 10+ proven organisations, from agencies to analytics firms, then customise freely.",
+      "f3t": "Chat with any agent",
+      "f3d": "Direct conversations with every employee on your chart. Give instructions, ask for reports, brainstorm.",
+      "f4t": "Run history",
+      "f4d": "Every agent run is logged with its full output, so you always know what your team has been doing.",
+      "f5t": "Tool integrations",
+      "f5d": "Connect Gmail, Slack, Notion, and more through secure OAuth so agents work with your real tools.",
+      "f6t": "Multiple ventures",
+      "f6d": "Run several organisations side by side and switch between them with one click."
+    },
+    "templates": {
+      "title": "Start from a proven company",
+      "subtitle": "Don't start from a blank page. Pick a ready-made organisation and tailor it to your business.",
+      "use": "Use template",
+      "departmentsCount": "{count, plural, one {# department} other {# departments}}"
+    },
+    "pricing": {
+      "title": "Simple pricing that scales with you",
+      "subtitle": "Start free, upgrade when your team grows.",
+      "betaPill": "Payments launch soon. Every plan is free during the beta.",
+      "popular": "Most popular",
+      "starterName": "Starter",
+      "starterPrice": "$0",
+      "starterF1": "1 AI organisation",
+      "starterF2": "Up to 5 agents",
+      "starterF3": "Monthly credit allowance",
+      "proName": "Pro",
+      "proPrice": "$29",
+      "perMonth": "/month",
+      "proBetaPrice": "$0 during beta, then $29/month",
+      "proF1": "Unlimited organisations",
+      "proF2": "Unlimited agents",
+      "proF3": "Large monthly credit allowance",
+      "proF4": "All tool integrations",
+      "agencyName": "Agency",
+      "agencyPrice": "Custom",
+      "agencyF1": "Client organisations in bulk",
+      "agencyF2": "Priority support",
+      "agencyF3": "Custom templates & onboarding",
+      "ctaSales": "Contact sales"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "What exactly is ACR?",
+      "a1": "ACR builds and staffs a complete AI company around your business. A short interview captures what you do, ACR designs the org chart, and AI agents are hired into every role. You manage the team through chat and approve important actions yourself.",
+      "q2": "Do I need technical skills?",
+      "a2": "No. If you can describe your business in a conversation, you can run an AI company. ACR handles the setup, and agents ask you plain-language questions whenever they need direction.",
+      "q3": "What are credits?",
+      "a3": "Credits are what agents consume when they work. Every plan includes a monthly allowance, and heavier workloads use more credits. You can always see usage before you spend it.",
+      "q4": "Can agents use my business tools?",
+      "a4": "Yes. Agents connect to Gmail, Slack, Notion, and other tools through secure OAuth. You choose which tools to connect and can revoke access at any time.",
+      "q5": "Can I run more than one company?",
+      "a5": "Yes. Run several organisations side by side, each with its own team of agents, and switch between them with one click."
+    },
+    "finalCta": {
+      "title": "Your AI company is one interview away",
+      "subtitle": "Answer five questions today and have a full team working for you tomorrow."
+    },
+    "footer": {
+      "desc": "ACR builds and runs AI companies for founders.",
+      "product": "Product",
+      "productHowItWorks": "How it works",
+      "productFeatures": "Features",
+      "productTemplates": "Templates",
+      "productPricing": "Pricing",
+      "productFaq": "FAQ",
+      "resources": "Resources",
+      "resourceTemplates": "Templates",
+      "resourceFaq": "FAQ",
+      "contact": "Contact",
+      "rights": "© 2026 ACR. All rights reserved.",
+      "beta": "Public beta"
+    }
   },
   "dashboard": {
     "title": "Dashboard",
@@ -58,7 +199,8 @@
       "settings": "Settings",
       "profile": "Profile",
       "companies": "Companies",
-      "organisation": "Organisation"
+      "organisation": "Organisation",
+      "skills": "Skills"
     },
     "agents": "Agents",
     "credits": "Credits",
@@ -180,7 +322,22 @@
     "noSkills": "No skills yet.",
     "addSkillPlaceholder": "Add a skill from the catalog…",
     "customSkillPlaceholder": "Or type a custom skill…",
-    "addSkill": "Add"
+    "addSkill": "Add",
+    "searchSkills": "Search skills…",
+    "noSkillsFound": "No skills found.",
+    "searchTools": "Search tools…",
+    "noToolsFound": "No tools found.",
+    "skillsUsage": "Skills: {used}/{limit} on your plan",
+    "toolsUsage": "Tools: {used}/{limit} on your plan",
+    "skillsLimitReached": "Skill limit reached for your plan.",
+    "toolsLimitReached": "Tool limit reached for your plan.",
+    "aiAssistTitle": "AI assist",
+    "aiAssistHint": "Describe what to improve — AI rewrites the description, objective, instructions and output format. Review before saving.",
+    "aiAssistPlaceholder": "e.g. Make it focus on weekly investor updates in a formal tone",
+    "aiAssistButton": "Improve with AI",
+    "aiAssistApplying": "Improving…",
+    "failedAiAssist": "AI assist failed. Try again.",
+    "browseSkillsCatalog": "Browse the full skills catalog"
   },
   "runs": {
     "title": "Runs",
@@ -231,8 +388,11 @@
       "linkedin": "Publish posts and manage your presence.",
       "mailchimp": "Run email campaigns and audiences.",
       "stripe": "Check payments, customers, and revenue.",
-      "github": "Manage repos, issues, and pull requests."
-    }
+      "github": "Manage repos, issues, and pull requests.",
+      "browserbase": "Search the web and read pages for research tasks."
+    },
+    "serverManagedActive": "Active for all agents — managed by the server, no connection needed.",
+    "serverManagedMissing": "Waiting for the server's BROWSERBASE_API_KEY — ask your admin to set it in .env.local."
   },
   "templates": {
     "pickCompanyType": "Pick your company type",
@@ -288,7 +448,11 @@
     "orgNameRequired": "Please enter a company name.",
     "parentAgentNotFound": "Parent agent not found in this organisation.",
     "departmentNameRequired": "Please enter a department name.",
-    "orgNotFound": "Organisation not found."
+    "orgNotFound": "Organisation not found.",
+    "toolLimitReached": "You have reached the {limit}-tool limit for the {plan} plan. Upgrade or remove a tool.",
+    "skillLimitReached": "You have reached the {limit}-skill limit for the {plan} plan. Upgrade or remove a skill.",
+    "browserbaseActive": "Web Research is already active for all agents.",
+    "browserbaseNeedsKey": "Web Research needs a server-side Browserbase API key. Add BROWSERBASE_API_KEY to .env.local and restart."
   },
   "companies": {
     "title": "Companies",
@@ -319,5 +483,14 @@
     "noAgents": "No agents yet — hire your first team member.",
     "applyCompanyTemplate": "Apply a company template",
     "emptyOrgHint": "No agents yet. Apply a full organisational template — the AI interview tailors it to this company in one pass."
+  },
+  "skills": {
+    "title": "Skills catalog",
+    "subtitle": "Expertise you can give to any AI employee. Skills are injected into the agent's system prompt — pick them in the agent editor, or type your own.",
+    "searchPlaceholder": "Search skills…",
+    "skillCount": "{count, plural, =1 {1 skill} other {# skills}}",
+    "noResults": "No skills match your search.",
+    "perAgentLimits": "Per-agent limits on your plan ({plan}): {skills} skills · {tools} tools",
+    "planSuperuser": "superuser"
   }
 }

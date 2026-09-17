@@ -12,6 +12,7 @@ import {
   resolveConnectedAccountId,
   startToolkitConnect,
 } from "@/lib/composio";
+import { isBrowserbaseConfigured } from "@/lib/web-research";
 
 export type ConnectorState = {
   slug: string;
@@ -26,11 +27,21 @@ export async function getConnectorStates(): Promise<ConnectorState[]> {
       .select()
       .from(toolConnections)
       .where(and(eq(toolConnections.userId, userRow.id), eq(toolConnections.status, "active")));
-    return rows.map((r) => ({
+    const dbStates = rows.map((r) => ({
       slug: r.toolSlug,
       status: "connected" as const,
       connectedAt: r.createdAt.toISOString(),
     }));
+    // Browserbase is server-managed (one API key in env), not per-user OAuth:
+    // it counts as connected whenever the server is configured.
+    return [
+      ...dbStates,
+      {
+        slug: "browserbase",
+        status: isBrowserbaseConfigured() ? ("connected" as const) : ("not_connected" as const),
+        connectedAt: null,
+      },
+    ];
   } catch (e) {
     console.error("GET_CONNECTOR_STATES_FAIL\n", e instanceof Error ? e.stack : e);
     throw e;
@@ -38,6 +49,10 @@ export async function getConnectorStates(): Promise<ConnectorState[]> {
 }
 
 export async function startConnect(slug: string): Promise<{ redirectUrl: string }> {
+  if (slug === "browserbase") {
+    const t = await actionT("errors");
+    throw new Error(isBrowserbaseConfigured() ? t("browserbaseActive") : t("browserbaseNeedsKey"));
+  }
   const userRow = await requireUserRow();
   if (!isComposioConfigured()) {
     const t = await actionT("errors");

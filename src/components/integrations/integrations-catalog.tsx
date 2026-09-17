@@ -161,7 +161,7 @@ export function IntegrationsCatalog({ configured }: { configured: boolean }) {
                         <span className="font-medium">{def.name}</span>
                       </div>
                       {connected && (
-                        <Badge className="bg-green-100 text-green-700 hover:bg-green-100">
+                        <Badge className="bg-primary/10 text-primary hover:bg-primary/10">
                           <Check className="size-3" /> {t("active")}
                         </Badge>
                       )}
@@ -170,7 +170,13 @@ export function IntegrationsCatalog({ configured }: { configured: boolean }) {
                       {t(`connectors.${def.slug}`)}
                     </p>
                     <div className="mt-auto">
-                      {connected ? (
+                      {def.slug === "browserbase" ? (
+                        connected ? (
+                          <p className="text-muted-foreground text-xs">{t("serverManagedActive")}</p>
+                        ) : (
+                          <p className="text-xs text-amber-600">{t("serverManagedMissing")}</p>
+                        )
+                      ) : connected ? (
                         <Button
                           variant="outline"
                           size="sm"

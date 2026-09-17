@@ -42,7 +42,7 @@ import { setAgentPin, setAgentStatus } from "@/app/[locale]/(dashboard)/agents/a
 import type { AgentConfig } from "@/db/schema";
 
 const STATUS_STYLE: Record<string, string> = {
-  active: "bg-emerald-500/10 text-emerald-600",
+  active: "bg-primary/10 text-primary",
   paused: "bg-amber-500/10 text-amber-600",
   archived: "bg-muted text-muted-foreground",
 };
@@ -108,9 +108,13 @@ export function AgentCard({
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" disabled={pending}>
+            <Button
+              size="icon-sm"
+              disabled={pending}
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+              aria-label={t("agentActions")}
+            >
               <MoreVertical className="size-4" />
-              <span className="sr-only">{t("agentActions")}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

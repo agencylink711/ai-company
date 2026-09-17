@@ -1,10 +1,17 @@
 "use server";
 
 import { generateObject } from "ai";
-import { google } from "@ai-sdk/google";
-import { and, eq, sql } from "drizzle-orm";
+import { google, GEMINI_MODEL } from "@/lib/gemini";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { agentConfigs, creditLedger, orgs, users } from "@/db/schema";
+import {
+  agentConfigs,
+  agentRuns,
+  creditLedger,
+  departments,
+  orgs,
+  users,
+} from "@/db/schema";
 import type { AgentSchedule } from "@/db/schema";
 import { getOrgTemplate } from "@/lib/templates-service";
 import { requireUserRow } from "@/lib/user-service";
@@ -34,7 +41,7 @@ export async function startInterview(templateSlug: string): Promise<InterviewQue
   const language = localeNames[locale];
 
   const { object } = await generateObject({
-    model: google("gemini-3.6-flash"),
+    model: google(GEMINI_MODEL),
     schema: interviewQuestionsSchema,
     prompt: [
       `A one-person company is hiring an AI organization based on the "${template.name}" template.`,
@@ -65,7 +72,7 @@ export async function generateOrg(
     .join("\n\n");
 
   const { object } = await generateObject({
-    model: google("gemini-3.6-flash"),
+    model: google(GEMINI_MODEL),
     schema: tailoredOrgSchema,
     prompt: [
       `Tailor the "${template.name}" AI organization for this owner.`,
@@ -79,6 +86,24 @@ export async function generateOrg(
     ].join("\n"),
   });
   return object;
+}
+
+/** Upsert departments from a tailored org chart (existing rows are kept). */
+async function syncDepartments(
+  orgId: string,
+  names: string[],
+): Promise<void> {
+  if (names.length === 0) return;
+  await db
+    .insert(departments)
+    .values(
+      names.map((name, position) => ({
+        orgId,
+        name: name.slice(0, 100),
+        position,
+      })),
+    )
+    .onConflictDoNothing({ target: [departments.orgId, departments.name] });
 }
 
 export async function hireTeam(input: {
@@ -128,6 +153,38 @@ export async function hireTeam(input: {
         },
       })
       .where(eq(orgs.id, existing.id));
+
+    // Re-applying a template replaces the team: archive the current one
+    // and drop its pending scheduled runs before hiring the new members.
+    const previous = await db
+      .select({ agentId: agentConfigs.agentId })
+      .from(agentConfigs)
+      .where(
+        and(
+          eq(agentConfigs.orgId, existing.id),
+          ne(agentConfigs.status, "archived"),
+        ),
+      );
+    if (previous.length > 0) {
+      await db
+        .update(agentConfigs)
+        .set({ status: "archived", updatedAt: new Date() })
+        .where(
+          and(
+            eq(agentConfigs.orgId, existing.id),
+            ne(agentConfigs.status, "archived"),
+          ),
+        );
+      await db.delete(agentRuns).where(
+        and(
+          eq(agentRuns.status, "scheduled"),
+          inArray(
+            agentRuns.agentId,
+            previous.map((a) => a.agentId),
+          ),
+        ),
+      );
+    }
   } else {
     org = (
       await db
@@ -149,6 +206,11 @@ export async function hireTeam(input: {
         .returning()
     )[0];
   }
+
+  await syncDepartments(
+    org.id,
+    input.org.departments.map((d) => d.name),
+  );
 
   await db.insert(agentConfigs).values(
     roles.map((r) => ({

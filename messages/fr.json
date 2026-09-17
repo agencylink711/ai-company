@@ -22,9 +22,150 @@
     }
   },
   "landing": {
-    "tagline": "Engagez une équipe complète d'employés IA pour votre entreprise individuelle : conseil d'administration, managers et équipes opérationnelles — dès votre premier jour.",
-    "getStarted": "Commencer",
-    "openDashboard": "Ouvrir le tableau de bord"
+    "ctaBuild": "Créer mon entreprise IA",
+    "nav": {
+      "howItWorks": "Comment ça marche",
+      "features": "Fonctionnalités",
+      "templates": "Modèles",
+      "pricing": "Tarifs",
+      "faq": "FAQ",
+      "signIn": "Se connecter",
+      "openDashboard": "Ouvrir le tableau de bord",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu"
+    },
+    "hero": {
+      "badge": "Bêta publique",
+      "title": "Engagez une équipe complète d'employés IA dès le premier jour",
+      "subtitle": "ACR vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes.",
+      "ctaSecondary": "Voir comment ça marche",
+      "note": "Gratuit pour commencer. Sans carte bancaire."
+    },
+    "preview": {
+      "ariaLabel": "Aperçu du tableau de bord ACR montrant une vue d'équipe IA",
+      "orgName": "Acme Inc.",
+      "navDashboard": "Tableau de bord",
+      "navAgents": "Agents",
+      "navRuns": "Exécutions",
+      "navIntegrations": "Intégrations",
+      "navApprovals": "Approbations",
+      "headline": "Vue des opérations",
+      "subline": "Votre équipe IA en un coup d'œil",
+      "chatCta": "Discuter avec un agent",
+      "statAgents": "Agents actifs",
+      "statRuns": "Exécutions du jour",
+      "statApprovals": "En attente d'approbation",
+      "ceo": "PDG",
+      "executive": "Direction",
+      "marketer": "Marketeur contenu",
+      "marketing": "Marketing",
+      "analyst": "Analyste de données",
+      "analytics": "Analytique",
+      "rep": "Commercial",
+      "sales": "Ventes",
+      "statusActive": "Actif",
+      "statusRunning": "En cours",
+      "statusWaiting": "À approuver"
+    },
+    "stats": {
+      "templates": "10+",
+      "templatesLabel": "Modèles d'entreprise prêts à l'emploi",
+      "integrations": "15+",
+      "integrationsLabel": "Intégrations d'outils métier",
+      "setup": "2 min",
+      "setupLabel": "De l'entretien à l'équipe recrutée"
+    },
+    "howItWorks": {
+      "title": "Votre entreprise IA en trois étapes",
+      "subtitle": "D'une conversation de cinq minutes à une organisation entièrement recrutée.",
+      "s1t": "Parlez-nous de votre entreprise",
+      "s1d": "Un court entretien guidé par l'IA capture ce que fait votre entreprise, vos objectifs et votre façon de travailler.",
+      "s2t": "L'IA conçoit votre organigramme",
+      "s2d": "ACR propose une structure sur mesure avec un conseil, des départements et des rôles, chacun avec ses objectifs et ses instructions.",
+      "s3t": "Recrutez votre équipe et lancez-vous",
+      "s3d": "Recrutez toute l'équipe ou choisissez des agents. Discutez avec eux, déléguez et suivez les exécutions en temps réel."
+    },
+    "features": {
+      "titlePre": "Tout ce dont une entreprise ",
+      "titleCompound": "unipersonnelle",
+      "titlePost": " a besoin",
+      "subtitle": "Une équipe complète, sans la masse salariale.",
+      "f1t": "Organigrammes sur mesure",
+      "f1d": "Chaque équipe est conçue pour votre entreprise réelle, pas des départements génériques de manuel.",
+      "f2t": "Modèles d'entreprise",
+      "f2d": "Démarrez vite avec plus de 10 organisations éprouvées, des agences aux firmes d'analyse, puis personnalisez librement.",
+      "f3t": "Discutez avec chaque agent",
+      "f3d": "Des conversations directes avec chaque employé de votre organigramme. Donnez des consignes, demandez des rapports, brainstormez.",
+      "f4t": "Historique des exécutions",
+      "f4d": "Chaque exécution est journalisée avec son résultat complet : vous savez toujours ce que fait votre équipe.",
+      "f5t": "Intégrations d'outils",
+      "f5d": "Connectez Gmail, Slack, Notion et plus via OAuth sécurisé pour que les agents utilisent vos vrais outils.",
+      "f6t": "Plusieurs activités",
+      "f6d": "Gérez plusieurs organisations côte à côte et basculez entre elles en un clic."
+    },
+    "templates": {
+      "title": "Partez d'une entreprise éprouvée",
+      "subtitle": "Ne partez pas d'une page blanche. Choisissez une organisation prête à l'emploi et adaptez-la.",
+      "use": "Utiliser le modèle",
+      "departmentsCount": "{count, plural, one {# service} other {# services}}"
+    },
+    "pricing": {
+      "title": "Une tarification simple qui grandit avec vous",
+      "subtitle": "Commencez gratuitement, évoluez quand votre équipe grandit.",
+      "betaPill": "Paiements bientôt disponibles. Tout est gratuit pendant la bêta.",
+      "popular": "Le plus populaire",
+      "starterName": "Starter",
+      "starterPrice": "0 $",
+      "starterF1": "1 organisation IA",
+      "starterF2": "Jusqu'à 5 agents",
+      "starterF3": "Crédits mensuels inclus",
+      "proName": "Pro",
+      "proPrice": "29 $",
+      "perMonth": "/mois",
+      "proBetaPrice": "0 $ pendant la bêta, puis 29 $/mois",
+      "proF1": "Organisations illimitées",
+      "proF2": "Agents illimités",
+      "proF3": "Large quota mensuel de crédits",
+      "proF4": "Toutes les intégrations d'outils",
+      "agencyName": "Agence",
+      "agencyPrice": "Sur mesure",
+      "agencyF1": "Organisations clients en volume",
+      "agencyF2": "Support prioritaire",
+      "agencyF3": "Modèles et accueil personnalisés",
+      "ctaSales": "Contacter l'équipe"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": "Qu'est-ce qu'ACR exactement ?",
+      "a1": "ACR construit et recrute une entreprise IA complète autour de votre activité. Un court entretien capture ce que vous faites, ACR conçoit l'organigramme et des agents IA sont recrutés dans chaque rôle. Vous pilotez l'équipe par le chat et approuvez vous-même les actions importantes.",
+      "q2": "Faut-il des compétences techniques ?",
+      "a2": "Non. Si vous pouvez décrire votre activité dans une conversation, vous pouvez diriger une entreprise IA. ACR s'occupe de la configuration, et les agents vous posent des questions en langage naturel dès qu'ils ont besoin de directives.",
+      "q3": "Que sont les crédits ?",
+      "a3": "Les crédits sont ce que les agents consomment quand ils travaillent. Chaque formule inclut un quota mensuel, et les charges plus lourdes consomment plus de crédits. Vous voyez toujours l'usage avant de dépenser.",
+      "q4": "Les agents peuvent-ils utiliser mes outils ?",
+      "a4": "Oui. Les agents se connectent à Gmail, Slack, Notion et d'autres outils via OAuth sécurisé. Vous choisissez les outils à connecter et pouvez révoquer l'accès à tout moment.",
+      "q5": "Puis-je gérer plusieurs entreprises ?",
+      "a5": "Oui. Gérez plusieurs organisations côte à côte, chacune avec sa propre équipe d'agents, et basculez entre elles en un clic."
+    },
+    "finalCta": {
+      "title": "Votre entreprise IA est à un entretien",
+      "subtitle": "Répondez à cinq questions aujourd'hui, et demain une équipe complète travaille pour vous."
+    },
+    "footer": {
+      "desc": "ACR construit et pilote des entreprises IA pour les fondateurs.",
+      "product": "Produit",
+      "productHowItWorks": "Comment ça marche",
+      "productFeatures": "Fonctionnalités",
+      "productTemplates": "Modèles",
+      "productPricing": "Tarifs",
+      "productFaq": "FAQ",
+      "resources": "Ressources",
+      "resourceTemplates": "Modèles",
+      "resourceFaq": "FAQ",
+      "contact": "Contact",
+      "rights": "© 2026 ACR. Tous droits réservés.",
+      "beta": "Bêta publique"
+    }
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -58,7 +199,8 @@
       "settings": "Paramètres",
       "profile": "Profil",
       "companies": "Entreprises",
-      "organisation": "Organisation"
+      "organisation": "Organisation",
+      "skills": "Compétences"
     },
     "agents": "Agents",
     "credits": "Crédits",
@@ -180,7 +322,22 @@
     "noSkills": "Aucune compétence pour le moment.",
     "addSkillPlaceholder": "Ajouter une compétence du catalogue…",
     "customSkillPlaceholder": "Ou saisir une compétence personnalisée…",
-    "addSkill": "Ajouter"
+    "addSkill": "Ajouter",
+    "searchSkills": "Rechercher des compétences…",
+    "noSkillsFound": "Aucune compétence trouvée.",
+    "searchTools": "Rechercher des outils…",
+    "noToolsFound": "Aucun outil trouvé.",
+    "skillsUsage": "Compétences : {used}/{limit} selon votre plan",
+    "toolsUsage": "Outils : {used}/{limit} selon votre plan",
+    "skillsLimitReached": "Limite de compétences atteinte pour votre plan.",
+    "toolsLimitReached": "Limite d'outils atteinte pour votre plan.",
+    "aiAssistTitle": "Assistant IA",
+    "aiAssistHint": "Décrivez ce qu'il faut améliorer — l'IA réécrit la description, l'objectif, les instructions et le format de sortie. Vérifiez avant d'enregistrer.",
+    "aiAssistPlaceholder": "ex. Se concentrer sur les mises à jour investisseurs hebdomadaires, ton formel",
+    "aiAssistButton": "Améliorer avec l'IA",
+    "aiAssistApplying": "Amélioration…",
+    "failedAiAssist": "Échec de l'assistant IA. Réessayez.",
+    "browseSkillsCatalog": "Parcourir le catalogue complet des compétences"
   },
   "runs": {
     "title": "Exécutions",
@@ -231,8 +388,11 @@
       "linkedin": "Publier des posts et gérer votre présence.",
       "mailchimp": "Gérer des campagnes e-mail et des audiences.",
       "stripe": "Consulter paiements, clients et revenus.",
-      "github": "Gérer dépôts, issues et pull requests."
-    }
+      "github": "Gérer dépôts, issues et pull requests.",
+      "browserbase": "Recherchez sur le web et lisez des pages pour vos tâches de recherche."
+    },
+    "serverManagedActive": "Actif pour tous les agents — géré par le serveur, aucune connexion requise.",
+    "serverManagedMissing": "En attente de la clé BROWSERBASE_API_KEY du serveur — demandez à votre admin de la définir dans .env.local."
   },
   "templates": {
     "pickCompanyType": "Choisissez votre type d'entreprise",
@@ -288,7 +448,11 @@
     "orgNameRequired": "Veuillez saisir un nom d'entreprise.",
     "parentAgentNotFound": "Agent parent introuvable dans cette organisation.",
     "departmentNameRequired": "Veuillez saisir un nom de département.",
-    "orgNotFound": "Organisation introuvable."
+    "orgNotFound": "Organisation introuvable.",
+    "toolLimitReached": "Vous avez atteint la limite de {limit} outils pour le plan {plan}. Passez à un plan supérieur ou retirez un outil.",
+    "skillLimitReached": "Vous avez atteint la limite de {limit} compétences pour le plan {plan}. Passez à un plan supérieur ou retirez une compétence.",
+    "browserbaseActive": "La recherche web est déjà active pour tous les agents.",
+    "browserbaseNeedsKey": "La recherche web nécessite une clé API Browserbase côté serveur. Ajoutez BROWSERBASE_API_KEY dans .env.local et redémarrez."
   },
   "companies": {
     "title": "Entreprises",
@@ -319,5 +483,14 @@
     "noAgents": "Aucun agent pour le moment — recrutez votre premier membre d'équipe.",
     "applyCompanyTemplate": "Appliquer un modèle d'entreprise",
     "emptyOrgHint": "Aucun agent pour le moment. Appliquez un modèle organisationnel complet — l'entretien IA l'adapte à cette entreprise en une passe."
+  },
+  "skills": {
+    "title": "Catalogue de compétences",
+    "subtitle": "L'expertise à confier à n'importe quel employé IA. Les compétences sont injectées dans le prompt système de l'agent — choisissez-les dans l'éditeur ou saisissez les vôtres.",
+    "searchPlaceholder": "Rechercher des compétences…",
+    "skillCount": "{count, plural, =1 {1 compétence} other {# compétences}}",
+    "noResults": "Aucune compétence ne correspond à votre recherche.",
+    "perAgentLimits": "Limites par agent selon votre plan ({plan}) : {skills} compétences · {tools} outils",
+    "planSuperuser": "superutilisateur"
   }
 }

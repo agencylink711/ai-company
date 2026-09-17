@@ -1,5 +1,5 @@
 import { convertToModelMessages, streamText, stepCountIs, type ToolSet, type UIMessage } from "ai";
-import { google } from "@ai-sdk/google";
+import { google, GEMINI_MODEL } from "@/lib/gemini";
 import { and, eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { db } from "@/db";
@@ -43,7 +43,7 @@ export async function POST(
     `Always respond in ${languageName}.`,
     "You are chatting directly with the company owner. Be concise, professional, and proactive.",
     hasTools
-      ? "You have connected tools available. Read-only tools (list, search, fetch) execute immediately. Tools that send, publish, or modify anything require the owner's approval — the owner will be asked to approve before the tool runs. Never claim to have used a tool you did not actually call."
+      ? "You have connected tools available. Read-only tools (list, search, fetch, web_research) execute immediately. Tools that send, publish, or modify anything require the owner's approval — the owner will be asked to approve before the tool runs. Never claim to have used a tool you did not actually call."
       : "You have no external tools connected yet — never claim to have read email, browsed the web, or used any tool. If asked to do something requiring a tool, explain you will be able to once your integrations are connected.",
   ]
     .filter(Boolean)
@@ -52,7 +52,7 @@ export async function POST(
   const startedAt = new Date();
 
   const result = streamText({
-    model: google("gemini-3.6-flash"),
+    model: google(GEMINI_MODEL),
     system,
     messages: await convertToModelMessages(messages),
     ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),

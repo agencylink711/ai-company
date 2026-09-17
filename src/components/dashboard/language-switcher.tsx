@@ -26,7 +26,9 @@ export function LanguageSwitcher() {
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=${60 * 60 * 24 * 365}`;
     startTransition(() => {
       router.replace(pathname, { locale: newLocale });
-      void setLocale(newLocale);
+      // Persisting the preference requires an authed user row; the cookie
+      // above already covers signed-out visitors (e.g. the landing page).
+      setLocale(newLocale).catch(() => {});
     });
   }
 

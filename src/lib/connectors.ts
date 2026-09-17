@@ -21,4 +21,5 @@ export const CONNECTOR_CATALOG: ConnectorDef[] = [
   { slug: "mailchimp", name: "Mailchimp", description: "Run email campaigns and audiences.", category: "Marketing" },
   { slug: "stripe", name: "Stripe", description: "Check payments, customers, and revenue.", category: "Business" },
   { slug: "github", name: "GitHub", description: "Manage repos, issues, and pull requests.", category: "Dev" },
+  { slug: "browserbase", name: "Web Research", description: "Search the web and read pages for research tasks.", category: "Dev" },
 ];

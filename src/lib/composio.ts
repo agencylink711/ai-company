@@ -53,7 +53,9 @@ export async function resolveConnectedAccountId(
 ): Promise<string | null> {
   const composio = getComposio();
   const session = await composio.create(userId, { manageConnections: false });
-  const toolkits = await session.toolkits();
+  // Filter to the requested toolkit — toolkits() is paginated and the default
+  // first page may not contain the slug we need.
+  const toolkits = await session.toolkits({ toolkits: [toolkitSlug] });
   const match = toolkits.items.find((t) => t.slug === toolkitSlug);
   return match?.connection?.connectedAccount?.id ?? null;
 }

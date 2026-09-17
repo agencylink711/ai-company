@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import {
   Bot,
   Building2,
@@ -50,6 +50,7 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
     { href: "/agents", labelKey: "nav.agents", icon: Bot, kind: "org" },
     { href: "/runs", labelKey: "nav.runs", icon: ListChecks, kind: "org" },
     { href: "/integrations", labelKey: "nav.integrations", icon: Plug, kind: "global" },
+    { href: "/skills", labelKey: "nav.skills", icon: Sparkles, kind: "global" },
     { href: "/templates", labelKey: "nav.templates", icon: Building2, kind: "global" },
     { href: "/settings", labelKey: "nav.settings", icon: Settings, kind: "global" },
     { href: "/profile", labelKey: "nav.profile", icon: User, kind: "global" },

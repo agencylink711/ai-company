@@ -1,7 +1,7 @@
 "use server";
 
 import { generateObject } from "ai";
-import { google } from "@ai-sdk/google";
+import { google, GEMINI_MODEL } from "@/lib/gemini";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
@@ -15,6 +15,7 @@ import {
 import type { AgentSchedule } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
 import { actionT } from "@/lib/action-i18n";
+import { skillLimitFor, toolLimitFor } from "@/lib/skills-catalog";
 import { inngest } from "@/lib/inngest";
 import { ensureNextRun } from "@/lib/run-executor";
 import {
@@ -25,9 +26,12 @@ import {
 import {
   agentClarificationsSchema,
   agentConfigDraftSchema,
+  refineAgentFieldsSchema,
   type AgentClarifications,
   type AgentConfigDraft,
+  type RefinedAgentFields,
 } from "@/lib/agent-schema";
+import { localeNames, type Locale } from "@/i18n/routing";
 
 const SUGGESTION_CHIPS = [
   "A daily market-research analyst who summarizes competitor news",
@@ -36,15 +40,68 @@ const SUGGESTION_CHIPS = [
   "A customer-support agent who drafts email replies",
 ];
 
+async function enforceToolSkillLimits(
+  userRow: { plan: string; isSuperuser: boolean },
+  toolCount: number,
+  skillCount: number,
+): Promise<void> {
+  const t = await actionT("errors");
+  const toolLimit = toolLimitFor(userRow.plan, userRow.isSuperuser);
+  const skillLimit = skillLimitFor(userRow.plan, userRow.isSuperuser);
+  if (toolCount > toolLimit) {
+    throw new Error(
+      `${t("toolLimitReached", { limit: toolLimit, plan: userRow.plan })}`,
+    );
+  }
+  if (skillCount > skillLimit) {
+    throw new Error(
+      `${t("skillLimitReached", { limit: skillLimit, plan: userRow.plan })}`,
+    );
+  }
+}
+
 export async function getSuggestionChips(): Promise<string[]> {
   return SUGGESTION_CHIPS;
+}
+
+/** AI assist in the agent editor: short prompt in, polished fields out. */
+export async function refineAgentFields(input: {
+  name: string;
+  role: string | null;
+  current: {
+    description: string;
+    objective: string;
+    instructions: string;
+    outputFormat: string;
+  };
+  userPrompt: string;
+}): Promise<RefinedAgentFields> {
+  const userRow = await requireUserRow();
+  const locale = userRow.locale as Locale;
+  const language = localeNames[locale] ?? "English";
+  const { object } = await generateObject({
+    model: google(GEMINI_MODEL),
+    schema: refineAgentFieldsSchema,
+    prompt: [
+      `Improve the configuration of an AI employee named "${input.name}" (role: ${input.role ?? "unspecified"}).`,
+      `The owner's direction: ${input.userPrompt}`,
+      `Current description: ${input.current.description || "(empty)"}`,
+      `Current objective: ${input.current.objective || "(empty)"}`,
+      `Current instructions: ${input.current.instructions || "(empty)"}`,
+      `Current output format: ${input.current.outputFormat || "(empty)"}`,
+      "Rewrite description, objective, instructions and output format so they are concrete, specific and actionable for a one-person company.",
+      "Keep any existing requirements the direction does not change.",
+      `Write all fields in ${language}.`,
+    ].join("\n"),
+  });
+  return object;
 }
 
 export async function suggestAgentClarifications(
   prompt: string,
 ): Promise<AgentClarifications> {
   const { object } = await generateObject({
-    model: google("gemini-3.6-flash"),
+    model: google(GEMINI_MODEL),
     schema: agentClarificationsSchema,
     prompt: [
       `A one-person company owner wants to create a single AI employee. Their request:`,
@@ -65,7 +122,7 @@ export async function generateAgentConfig(
     .join("\n\n");
 
   const { object } = await generateObject({
-    model: google("gemini-3.6-flash"),
+    model: google(GEMINI_MODEL),
     schema: agentConfigDraftSchema,
     prompt: [
       "Design a single AI employee (agent config) for a one-person company from the request and answers below.",
@@ -131,6 +188,8 @@ export async function createAgent(
     }
     parent = row;
   }
+
+  await enforceToolSkillLimits(userRow, draft.tools.length, draft.skills.length);
 
   let org: typeof orgs.$inferSelect | undefined;
   if (opts.orgSlug) {
@@ -205,6 +264,20 @@ export async function updateAgent(
   },
 ): Promise<void> {
   const userRow = await requireUserRow();
+  if (patch.tools || patch.skills) {
+    const [current] = await db
+      .select({ tools: agentConfigs.tools, skills: agentConfigs.skills })
+      .from(agentConfigs)
+      .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)))
+      .limit(1);
+    if (current) {
+      await enforceToolSkillLimits(
+        userRow,
+        patch.tools?.length ?? current.tools.length,
+        patch.skills?.length ?? current.skills.length,
+      );
+    }
+  }
   const updated = await db
     .update(agentConfigs)
     .set({ ...patch, updatedAt: new Date() })

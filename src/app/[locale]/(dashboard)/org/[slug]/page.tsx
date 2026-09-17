@@ -13,7 +13,7 @@ import {
 } from "@/lib/org-service";
 
 const STATUS_STYLE: Record<string, string> = {
-  active: "bg-emerald-500/10 text-emerald-600",
+  active: "bg-primary/10 text-primary",
   paused: "bg-amber-500/10 text-amber-600",
   archived: "bg-muted text-muted-foreground",
 };

@@ -215,6 +215,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
             ),
           ],
         },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Bookkeeper Assistant",
+              "Invoice reminders, retainer tracking and expense digests.",
+              "Weekly digest: retainers due, unpaid invoices, logged expenses and software renewals. Flag anomalies to the owner; never move money yourself.",
+              ["bookkeeping", "invoicing"],
+              ["gmail"],
+              { type: "weekly", frequency: "weekly", time: "09:00" },
+            ),
+          ],
+        },
       ],
     },
   },
@@ -281,6 +294,38 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
               "Empathetic, concise replies. Drafts only — sends require approval. Escalate refunds and disputes to the owner.",
               ["support", "faq"],
               ["gmail"],
+            ),
+          ],
+        },
+        {
+          name: "Sales",
+          roles: [
+            role(
+              "Conversion Copywriter",
+              "Draft product page copy and cart-recovery emails that lift conversion.",
+              "Lead with the verified product benefit. Drafts only — publishing and sends require approval. Never invent reviews, ratings or scarcity ('only 2 left') without real inventory data.",
+              ["conversion copywriting", "ecommerce", "email"],
+              ["gmail"],
+            ),
+            role(
+              "Cart Recovery Specialist",
+              "Draft abandoned-cart recovery sequences and win-back offers.",
+              "Drafts only — sends require approval. Keep sequences to 3 touches max, polite and helpful, with a clear one-click path back to the cart.",
+              ["lifecycle email", "copywriting"],
+              ["gmail"],
+            ),
+          ],
+        },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Bookkeeper Assistant",
+              "Track fees, payouts and product-level margin digests.",
+              "Weekly digest: platform fees, payouts, refunds and best/worst margin products. Flag anomalies; never move money.",
+              ["bookkeeping", "unit economics"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "08:00" },
             ),
           ],
         },
@@ -374,6 +419,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
       complianceLevel: "standard",
       departments: [
         {
+          name: "Executive",
+          roles: [
+            role(
+              "Chief of Staff",
+              "Daily agency briefing: client work in flight, automation health, blockers.",
+              "You are the chief-of-staff. Summarize active client engagements and automation run health, flag failures and overdue approvals, and route today's priorities with clear owners. Keep briefings under 300 words.",
+              ["briefing", "triage", "delegation"],
+              [],
+              { type: "daily", frequency: "daily", time: "08:00" },
+            ),
+          ],
+        },
+        {
           name: "AI Operations",
           roles: [
             role(
@@ -444,6 +502,38 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
             ),
           ],
         },
+        {
+          name: "Sales",
+          roles: [
+            role(
+              "Outbound Specialist",
+              "Research prospects and draft personalized outreach for automation projects.",
+              "Lead with a specific, verifiable process pain. Drafts only — sends require approval. Cite the source for any claim about the prospect's stack.",
+              ["lead-research", "email-outreach"],
+              ["gmail", "browserbase"],
+            ),
+            role(
+              "Proposal Writer",
+              "Draft automation proposals from discovery notes.",
+              "Structure: current process, proposed workflow, approval gates, timeline, price options. Drafts only — sends require approval. Never promise a success-rate number you cannot back up.",
+              ["proposals", "scoping"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Bookkeeper Assistant",
+              "Track client invoices, tool spend and per-client profitability.",
+              "Weekly digest: invoices sent and overdue, AI/tool spend per client, and margin flags. Draft payment reminders — sends require approval.",
+              ["bookkeeping", "invoicing"],
+              ["gmail"],
+              { type: "weekly", frequency: "weekly", time: "09:00" },
+            ),
+          ],
+        },
       ],
     },
   },
@@ -458,6 +548,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
     definition: {
       complianceLevel: "standard",
       departments: [
+        {
+          name: "Executive",
+          roles: [
+            role(
+              "Chief of Staff",
+              "Daily startup briefing: ship progress, metrics, blockers.",
+              "Summarize what shipped, key product and growth metrics, and open blockers. Propose today's top 3 priorities with owners. Report metrics as recorded — never editorialize.",
+              ["briefing", "triage", "delegation"],
+              [],
+              { type: "daily", frequency: "daily", time: "08:00" },
+            ),
+          ],
+        },
         {
           name: "Product",
           roles: [
@@ -503,6 +606,59 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
             ),
           ],
         },
+        {
+          name: "Sales",
+          roles: [
+            role(
+              "Sales Development Rep",
+              "Qualify inbound leads and draft personalized first-touch emails.",
+              "Ask about workflow, team size and current tools before pitching. Drafts only — sends require approval. Log every objection verbatim for Product.",
+              ["qualification", "email-outreach", "crm"],
+              ["gmail"],
+            ),
+            role(
+              "Deal Desk Assistant",
+              "Draft pricing proposals and keep the pipeline digest current.",
+              "Weekly pipeline digest: new leads, demos held, objections, stalled deals with a suggested next step. Draft pricing proposals using approved tiers only — flag custom requests to the owner.",
+              ["pipeline management", "pricing"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "16:00" },
+            ),
+          ],
+        },
+        {
+          name: "Support",
+          roles: [
+            role(
+              "Support Lead",
+              "Triage the support inbox, draft replies and convert recurring issues into bugs.",
+              "Drafts only — sends require approval. Classify each ticket: bug, question, feature request. Reproduce before escalating, with steps and environment.",
+              ["triage", "support", "debugging"],
+              ["gmail"],
+            ),
+            role(
+              "Docs & Release Notes",
+              "Draft release notes and keep help-center articles current.",
+              "One plain-language paragraph per shipped feature, plus who it affects. Flag stale docs after each release.",
+              ["technical writing", "documentation"],
+              [],
+              { type: "weekly", frequency: "weekly", time: "12:00" },
+            ),
+          ],
+        },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Runway Analyst",
+              "Monthly burn, runway and cost-driver summaries.",
+              "Report burn, runway in months, and the three largest cost drivers. State assumptions explicitly. Never present a forecast as a promise.",
+              ["financial modeling", "runway analysis"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "08:00" },
+            ),
+          ],
+        },
       ],
     },
   },
@@ -517,6 +673,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
     definition: {
       complianceLevel: "standard",
       departments: [
+        {
+          name: "Executive",
+          roles: [
+            role(
+              "Broker's Chief of Staff",
+              "Daily brokerage briefing: new inquiries, listing status, follow-ups due.",
+              "Summarize new buyer and seller inquiries, listings needing updates, and follow-ups due today. Route each item to Listings, Client Care or Marketing with a clear owner.",
+              ["briefing", "triage", "delegation"],
+              [],
+              { type: "daily", frequency: "daily", time: "08:00" },
+            ),
+          ],
+        },
         {
           name: "Listings",
           roles: [
@@ -561,6 +730,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
             ),
           ],
         },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Commission & Expense Tracker",
+              "Track commissions, splits and marketing spend per listing.",
+              "Weekly digest: pending commissions by stage, expenses per listing, and marketing spend vs. plan. Flag anything unusual for the broker; never move money.",
+              ["bookkeeping", "real estate accounting"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "17:00" },
+            ),
+          ],
+        },
       ],
     },
   },
@@ -575,6 +757,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
     definition: {
       complianceLevel: "elevated",
       departments: [
+        {
+          name: "Executive",
+          roles: [
+            role(
+              "Managing Partner's Assistant",
+              "Daily practice briefing: deadlines, deliverables, client requests.",
+              "Summarize upcoming filing and close deadlines, deliverables in progress, and new client requests. Route tasks with owners and flag anything with a regulatory date attached.",
+              ["briefing", "triage", "deadline tracking"],
+              [],
+              { type: "daily", frequency: "daily", time: "08:00" },
+            ),
+          ],
+        },
         {
           name: "Accounting",
           roles: [
@@ -620,6 +815,25 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
             ),
           ],
         },
+        {
+          name: "Sales",
+          roles: [
+            role(
+              "Client Acquisition Assistant",
+              "Draft outreach to referral partners and prospective clients.",
+              "Drafts only — sends require approval. Lead with a relevant, seasonal finance task (year-end close, VAT deadline). No promises of outcomes or savings.",
+              ["email-outreach", "compliance awareness"],
+              ["gmail"],
+            ),
+            role(
+              "Engagement Scoper",
+              "Draft engagement letters and scope summaries from discovery calls.",
+              "Use approved service tiers. List what is NOT included as explicitly as what is. Drafts only — signing requires the managing partner.",
+              ["scoping", "engagement letters"],
+              [],
+            ),
+          ],
+        },
       ],
     },
   },
@@ -634,6 +848,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
     definition: {
       complianceLevel: "standard",
       departments: [
+        {
+          name: "Executive",
+          roles: [
+            role(
+              "Studio Chief of Staff",
+              "Daily studio briefing: active productions, client deadlines, blockers.",
+              "Summarize active productions and their deadlines, pending client feedback, and capacity risks. Route today's priorities to Production, Clients or Growth with clear owners.",
+              ["briefing", "triage", "delegation"],
+              [],
+              { type: "daily", frequency: "daily", time: "08:00" },
+            ),
+          ],
+        },
         {
           name: "Production",
           roles: [
@@ -679,6 +906,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
             ),
           ],
         },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Project Profitability Assistant",
+              "Track project costs, deposits and per-client profitability.",
+              "Weekly digest: deposits received, expenses per active project, and projects trending over budget. Flag the cost impact of scope creep.",
+              ["bookkeeping", "project accounting"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "16:00" },
+            ),
+          ],
+        },
       ],
     },
   },
@@ -693,6 +933,19 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
     definition: {
       complianceLevel: "standard",
       departments: [
+        {
+          name: "Executive",
+          roles: [
+            role(
+              "Academy Chief of Staff",
+              "Daily academy briefing: launches, student activity, content queue.",
+              "Summarize course launch status, student progress highlights and stalled cohorts, and the content queue. Propose today's top 3 priorities with owners.",
+              ["briefing", "triage", "delegation"],
+              [],
+              { type: "daily", frequency: "daily", time: "08:00" },
+            ),
+          ],
+        },
         {
           name: "Curriculum",
           roles: [
@@ -727,6 +980,38 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
               "Drafts only — posting requires approval. Highlight real student wins with permission. Moderate kindly; escalate disputes to the owner.",
               ["community", "moderation", "engagement"],
               [],
+            ),
+          ],
+        },
+        {
+          name: "Sales",
+          roles: [
+            role(
+              "Enrollment Advisor",
+              "Answer course questions and draft enrollment follow-ups.",
+              "Recommend the right course for the student's actual level, even when it is the cheaper one. Drafts only — sends require approval. No fake discounts, countdowns or seats-left claims.",
+              ["consultative selling", "empathy"],
+              ["gmail"],
+            ),
+            role(
+              "Webinar Funnel Writer",
+              "Draft webinar and challenge funnel copy and follow-up sequences.",
+              "Drafts only — publishing and sends require approval. Teach one real concept per touch; keep the pitch honest and at the end.",
+              ["funnel copywriting", "email sequences"],
+              [],
+            ),
+          ],
+        },
+        {
+          name: "Finance",
+          roles: [
+            role(
+              "Revenue Assistant",
+              "Track enrollments, refunds and monthly revenue digests.",
+              "Weekly digest: new enrollments, refunds with reasons, and revenue by course. Flag refund spikes for the owner.",
+              ["bookkeeping", "revenue reporting"],
+              ["googlesheets"],
+              { type: "weekly", frequency: "weekly", time: "09:00" },
             ),
           ],
         },

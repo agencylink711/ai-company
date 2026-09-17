@@ -34,3 +34,11 @@ export const agentConfigDraftSchema = z.object({
   department: z.string().nullable(),
 });
 export type AgentConfigDraft = z.infer<typeof agentConfigDraftSchema>;
+
+export const refineAgentFieldsSchema = z.object({
+  description: z.string(),
+  objective: z.string(),
+  instructions: z.string(),
+  outputFormat: z.string(),
+});
+export type RefinedAgentFields = z.infer<typeof refineAgentFieldsSchema>;

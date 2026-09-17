@@ -22,9 +22,150 @@
     }
   },
   "landing": {
-    "tagline": "Stellen Sie ein komplettes Team aus KI-Mitarbeitern für Ihr Ein-Personen-Unternehmen ein: Vorstand, Manager und Fachabteilungen — ab dem ersten Tag.",
-    "getStarted": "Loslegen",
-    "openDashboard": "Dashboard öffnen"
+    "ctaBuild": "Meine KI-Firma gründen",
+    "nav": {
+      "howItWorks": "So funktioniert es",
+      "features": "Funktionen",
+      "templates": "Vorlagen",
+      "pricing": "Preise",
+      "faq": "FAQ",
+      "signIn": "Anmelden",
+      "openDashboard": "Dashboard öffnen",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen"
+    },
+    "hero": {
+      "badge": "Jetzt in der öffentlichen Beta",
+      "title": "Stellen Sie ab Tag eins ein komplettes KI-Team ein",
+      "subtitle": "ACR interviewt Sie zu Ihrem Unternehmen, entwirft und besetzt dann eine komplette KI-Firma, mit Vorstand, Managern und Spezialisten, in Minuten einsatzbereit.",
+      "ctaSecondary": "So funktioniert es",
+      "note": "Kostenlos starten. Keine Kreditkarte erforderlich."
+    },
+    "preview": {
+      "ariaLabel": "Vorschau des ACR-Dashboards mit Übersicht des KI-Teams",
+      "orgName": "Acme Inc.",
+      "navDashboard": "Dashboard",
+      "navAgents": "Agents",
+      "navRuns": "Runs",
+      "navIntegrations": "Integrationen",
+      "navApprovals": "Freigaben",
+      "headline": "Betriebsübersicht",
+      "subline": "Ihr KI-Team auf einen Blick",
+      "chatCta": "Mit Agent chatten",
+      "statAgents": "Aktive Agents",
+      "statRuns": "Runs heute",
+      "statApprovals": "Freigaben offen",
+      "ceo": "CEO",
+      "executive": "Vorstand",
+      "marketer": "Content-Marketer",
+      "marketing": "Marketing",
+      "analyst": "Datenanalyst",
+      "analytics": "Analytik",
+      "rep": "Vertriebler",
+      "sales": "Vertrieb",
+      "statusActive": "Aktiv",
+      "statusRunning": "Läuft",
+      "statusWaiting": "Freigabe nötig"
+    },
+    "stats": {
+      "templates": "10+",
+      "templatesLabel": "Fertige Unternehmensvorlagen",
+      "integrations": "15+",
+      "integrationsLabel": "Geschäfts-Tool-Integrationen",
+      "setup": "2 Min.",
+      "setupLabel": "Vom Interview zum eingestellten Team"
+    },
+    "howItWorks": {
+      "title": "Ihre KI-Firma in drei Schritten",
+      "subtitle": "Von einem fünfminütigen Gespräch zur vollständig besetzten Organisation.",
+      "s1t": "Erzählen Sie von Ihrem Unternehmen",
+      "s1d": "Ein kurzes KI-gestütztes Interview erfasst, was Ihr Unternehmen tut, Ihre Ziele und wie Sie arbeiten.",
+      "s2t": "Die KI entwirft Ihr Organigramm",
+      "s2d": "ACR erstellt eine maßgeschneiderte Struktur mit Vorstand, Abteilungen und Rollen, jeweils mit eigenen Zielen und Anweisungen.",
+      "s3t": "Team einstellen und loslegen",
+      "s3d": "Stellen Sie das ganze Team ein oder wählen Sie einzelne Agents. Chatten Sie, delegieren Sie Arbeit und verfolgen Sie Runs in Echtzeit."
+    },
+    "features": {
+      "titlePre": "Alles, was ein ",
+      "titleCompound": "Ein-Personen",
+      "titlePost": "-Unternehmen braucht",
+      "subtitle": "Ein komplettes Team, ohne die Lohnkosten.",
+      "f1t": "Maßgeschneiderte Organigramme",
+      "f1d": "Jedes Team wird für Ihr tatsächliches Geschäft entworfen, keine generischen Standardabteilungen.",
+      "f2t": "Unternehmensvorlagen",
+      "f2d": "Schnell starten mit über 10 erprobten Organisationen, von Agenturen bis Analytik-Firmen, und frei anpassen.",
+      "f3t": "Mit jedem Agent chatten",
+      "f3d": "Direkte Gespräche mit jedem Mitarbeiter Ihres Organigramms. Anweisungen geben, Berichte anfordern, Ideen entwickeln.",
+      "f4t": "Run-Historie",
+      "f4d": "Jeder Agent-Run wird mit vollständiger Ausgabe protokolliert, Sie wissen immer, was Ihr Team tut.",
+      "f5t": "Tool-Integrationen",
+      "f5d": "Gmail, Slack, Notion und mehr über sicheres OAuth verbinden, damit Agents mit Ihren echten Tools arbeiten.",
+      "f6t": "Mehrere Vorhaben",
+      "f6d": "Führen Sie mehrere Organisationen parallel und wechseln Sie mit einem Klick dazwischen."
+    },
+    "templates": {
+      "title": "Starten Sie mit einer erprobten Firma",
+      "subtitle": "Nicht bei einem leeren Blatt anfangen. Wählen Sie eine fertige Organisation und passen Sie sie an.",
+      "use": "Vorlage verwenden",
+      "departmentsCount": "{count, plural, one {# Abteilung} other {# Abteilungen}}"
+    },
+    "pricing": {
+      "title": "Einfache Preise, die mit Ihnen wachsen",
+      "subtitle": "Kostenlos starten, upgraden, wenn Ihr Team wächst.",
+      "betaPill": "Zahlungen kommen bald. Während der Beta ist alles kostenlos.",
+      "popular": "Beliebteste Wahl",
+      "starterName": "Starter",
+      "starterPrice": "0 $",
+      "starterF1": "1 KI-Organisation",
+      "starterF2": "Bis zu 5 Agents",
+      "starterF3": "Monatliches Credit-Kontingent",
+      "proName": "Pro",
+      "proPrice": "29 $",
+      "perMonth": "/Monat",
+      "proBetaPrice": "0 $ während der Beta, danach 29 $/Monat",
+      "proF1": "Unbegrenzte Organisationen",
+      "proF2": "Unbegrenzte Agents",
+      "proF3": "Großes monatliches Credit-Kontingent",
+      "proF4": "Alle Tool-Integrationen",
+      "agencyName": "Agentur",
+      "agencyPrice": "Individuell",
+      "agencyF1": "Kundenorganisationen in Mengen",
+      "agencyF2": "Priority-Support",
+      "agencyF3": "Eigene Vorlagen & Onboarding",
+      "ctaSales": "Vertrieb kontaktieren"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "q1": "Was genau ist ACR?",
+      "a1": "ACR baut und besetzt eine komplette KI-Firma rund um Ihr Geschäft. Ein kurzes Interview erfasst, was Sie tun, ACR entwirft das Organigramm und KI-Agents werden in jede Rolle eingestellt. Sie führen das Team per Chat und geben wichtige Aktionen selbst frei.",
+      "q2": "Brauche ich technische Kenntnisse?",
+      "a2": "Nein. Wenn Sie Ihr Geschäft in einem Gespräch beschreiben können, können Sie eine KI-Firma führen. ACR übernimmt die Einrichtung, und Agents stellen Ihnen Fragen in natürlicher Sprache, wenn sie Richtung brauchen.",
+      "q3": "Was sind Credits?",
+      "a3": "Credits verbrauchen Agents bei der Arbeit. Jeder Plan enthält ein monatliches Kontingent, und größere Workloads verbrauchen mehr. Sie sehen die Nutzung immer, bevor Sie sie ausgeben.",
+      "q4": "Können Agents meine Geschäftstools nutzen?",
+      "a4": "Ja. Agents verbinden sich über sicheres OAuth mit Gmail, Slack, Notion und weiteren Tools. Sie entscheiden, welche Tools verbunden werden, und können den Zugriff jederzeit widerrufen.",
+      "q5": "Kann ich mehrere Firmen führen?",
+      "a5": "Ja. Führen Sie mehrere Organisationen parallel, jede mit ihrem eigenen Agent-Team, und wechseln Sie mit einem Klick dazwischen."
+    },
+    "finalCta": {
+      "title": "Ihre KI-Firma ist nur ein Interview entfernt",
+      "subtitle": "Beantworten Sie heute fünf Fragen, und morgen arbeitet ein komplettes Team für Sie."
+    },
+    "footer": {
+      "desc": "ACR baut und führt KI-Firmen für Gründer.",
+      "product": "Produkt",
+      "productHowItWorks": "So funktioniert es",
+      "productFeatures": "Funktionen",
+      "productTemplates": "Vorlagen",
+      "productPricing": "Preise",
+      "productFaq": "FAQ",
+      "resources": "Ressourcen",
+      "resourceTemplates": "Vorlagen",
+      "resourceFaq": "FAQ",
+      "contact": "Kontakt",
+      "rights": "© 2026 ACR. Alle Rechte vorbehalten.",
+      "beta": "Öffentliche Beta"
+    }
   },
   "dashboard": {
     "title": "Dashboard",
@@ -58,7 +199,8 @@
       "settings": "Einstellungen",
       "profile": "Profil",
       "companies": "Unternehmen",
-      "organisation": "Organisation"
+      "organisation": "Organisation",
+      "skills": "Fähigkeiten"
     },
     "agents": "Agents",
     "credits": "Guthaben",
@@ -180,7 +322,22 @@
     "noSkills": "Noch keine Skills.",
     "addSkillPlaceholder": "Skill aus dem Katalog hinzufügen…",
     "customSkillPlaceholder": "Oder eigenen Skill eingeben…",
-    "addSkill": "Hinzufügen"
+    "addSkill": "Hinzufügen",
+    "searchSkills": "Fähigkeiten suchen…",
+    "noSkillsFound": "Keine Fähigkeiten gefunden.",
+    "searchTools": "Tools suchen…",
+    "noToolsFound": "Keine Tools gefunden.",
+    "skillsUsage": "Fähigkeiten: {used}/{limit} in deinem Tarif",
+    "toolsUsage": "Tools: {used}/{limit} in deinem Tarif",
+    "skillsLimitReached": "Fähigkeits-Limit deines Tarifs erreicht.",
+    "toolsLimitReached": "Tool-Limit deines Tarifs erreicht.",
+    "aiAssistTitle": "KI-Assistent",
+    "aiAssistHint": "Beschreibe, was verbessert werden soll — die KI schreibt Beschreibung, Ziel, Anweisungen und Ausgabeformat neu. Vor dem Speichern prüfen.",
+    "aiAssistPlaceholder": "z. B. Fokus auf wöchentliche Investor-Updates im formellen Ton",
+    "aiAssistButton": "Mit KI verbessern",
+    "aiAssistApplying": "Wird verbessert…",
+    "failedAiAssist": "KI-Assistent fehlgeschlagen. Erneut versuchen.",
+    "browseSkillsCatalog": "Gesamten Fähigkeitenkatalog ansehen"
   },
   "runs": {
     "title": "Ausführungen",
@@ -231,8 +388,11 @@
       "linkedin": "Beiträge veröffentlichen und Ihre Präsenz verwalten.",
       "mailchimp": "E-Mail-Kampagnen und Zielgruppen verwalten.",
       "stripe": "Zahlungen, Kunden und Umsätze einsehen.",
-      "github": "Repos, Issues und Pull Requests verwalten."
-    }
+      "github": "Repos, Issues und Pull Requests verwalten.",
+      "browserbase": "Durchsuche das Web und lies Seiten für Recherche-Aufgaben."
+    },
+    "serverManagedActive": "Für alle Agents aktiv — serverseitig verwaltet, keine Verbindung nötig.",
+    "serverManagedMissing": "Wartet auf den serverseitigen BROWSERBASE_API_KEY — bitte deinen Admin, ihn in .env.local zu setzen."
   },
   "templates": {
     "pickCompanyType": "Wählen Sie Ihren Unternehmenstyp",
@@ -288,7 +448,11 @@
     "orgNameRequired": "Bitte einen Firmennamen eingeben.",
     "parentAgentNotFound": "Übergeordneter Agent in dieser Organisation nicht gefunden.",
     "departmentNameRequired": "Bitte einen Abteilungsnamen eingeben.",
-    "orgNotFound": "Organisation nicht gefunden."
+    "orgNotFound": "Organisation nicht gefunden.",
+    "toolLimitReached": "Du hast das Limit von {limit} Tools im Tarif {plan} erreicht. Upgrade oder entferne ein Tool.",
+    "skillLimitReached": "Du hast das Limit von {limit} Fähigkeiten im Tarif {plan} erreicht. Upgrade oder entferne eine Fähigkeit.",
+    "browserbaseActive": "Web-Recherche ist bereits für alle Agents aktiv.",
+    "browserbaseNeedsKey": "Web-Recherche benötigt einen serverseitigen Browserbase-API-Key. Füge BROWSERBASE_API_KEY in .env.local hinzu und starte neu."
   },
   "companies": {
     "title": "Unternehmen",
@@ -319,5 +483,14 @@
     "noAgents": "Noch keine Agenten – stellen Sie Ihr erstes Teammitglied ein.",
     "applyCompanyTemplate": "Unternehmensvorlage anwenden",
     "emptyOrgHint": "Noch keine Agenten. Wenden Sie eine vollständige Organisationsvorlage an – das KI-Interview passt sie in einem Durchgang an dieses Unternehmen an."
+  },
+  "skills": {
+    "title": "Fähigkeitenkatalog",
+    "subtitle": "Expertise für jeden KI-Mitarbeiter. Fähigkeiten werden in den Systemprompt des Agents injiziert — wähle sie im Editor aus oder tippe eigene.",
+    "searchPlaceholder": "Fähigkeiten suchen…",
+    "skillCount": "{count, plural, =1 {1 Fähigkeit} other {# Fähigkeiten}}",
+    "noResults": "Keine Fähigkeiten entsprechen deiner Suche.",
+    "perAgentLimits": "Limits pro Agent in deinem Tarif ({plan}): {skills} Fähigkeiten · {tools} Tools",
+    "planSuperuser": "Superuser"
   }
 }

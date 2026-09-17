@@ -2,7 +2,7 @@ import "server-only";
 
 import { desc, eq } from "drizzle-orm";
 import { generateText, stepCountIs, type ToolSet } from "ai";
-import { google } from "@ai-sdk/google";
+import { google, GEMINI_MODEL } from "@/lib/gemini";
 import { db } from "@/db";
 import {
   agentConfigs,
@@ -36,7 +36,7 @@ function buildSystemPrompt(
     `Always write your output in ${localeNames[locale]}.`,
     "This is a scheduled autonomous run — the owner is not watching live. Produce the complete deliverable; do not ask questions.",
     hasTools
-      ? "You have connected tools available. Read-only tools (list, search, fetch) execute immediately. Tools that send, publish, or modify anything require owner approval — the run pauses until the owner decides. Never claim to have used a tool you did not actually call."
+      ? "You have connected tools available. Read-only tools (list, search, fetch, web_research) execute immediately. Tools that send, publish, or modify anything require owner approval — the run pauses until the owner decides. Never claim to have used a tool you did not actually call."
       : "You have no external tools connected — work from your own knowledge. Never claim to have read email, browsed the web, or used any tool.",
   ]
     .filter(Boolean)
@@ -138,7 +138,7 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
   try {
     const locale = await getUserLocale(run.userId);
     const result = await generateText({
-      model: google("gemini-3.6-flash"),
+      model: google(GEMINI_MODEL),
       system: buildSystemPrompt(agent, hasTools, locale),
       prompt: [
         `Execute your scheduled task now (${genStartedAt.toISOString()}, timezone ${run.timeZone ?? "UTC"}).`,
@@ -148,8 +148,26 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
     });
 
     const completedAt = new Date();
+    // Log web_research usage as explicit tool steps with the generation window.
+    const researchCount = result.steps.reduce(
+      (n, s) => n + s.toolCalls.filter((c) => c.toolName === "web_research").length,
+      0,
+    );
+    const researchSteps: RunStep[] =
+      researchCount > 0
+        ? [
+            {
+              name: `tool:web_research ×${researchCount}`,
+              type: "tool",
+              status: "completed",
+              startedAt: genStartedAt.toISOString(),
+              completedAt: completedAt.toISOString(),
+            },
+          ]
+        : [];
     const finalSteps: RunStep[] = [
       ...steps,
+      ...researchSteps,
       {
         name: "generate",
         type: "llm",
@@ -281,20 +299,64 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
   };
 
   if (approval.status === "rejected") {
-    return resume({
-      status: "failed",
-      steps: [
-        ...run.steps,
-        {
-          name: `approval:${(approval.payload as { toolSlug?: string } | null)?.toolSlug ?? "tool"}`,
-          type: "tool",
-          status: "failed",
-          startedAt: run.startedAt?.toISOString() ?? new Date().toISOString(),
-          completedAt: new Date().toISOString(),
-          error: "Owner rejected the tool request",
-        },
-      ],
-    });
+    // A rejection is not fatal when the run already accomplished work: let the
+    // agent finish its deliverable without the denied tool instead of failing.
+    const deniedSlug =
+      (approval.payload as { toolSlug?: string } | null)?.toolSlug ?? "tool";
+    const denialStartedAt = new Date();
+    try {
+      const locale = await getUserLocale(run.userId);
+      const result = await generateText({
+        model: google(GEMINI_MODEL),
+        system: buildSystemPrompt(agent, false, locale),
+        prompt: [
+          `You were paused because executing ${deniedSlug} required owner approval, and the owner REJECTED it.`,
+          run.output?.markdown
+            ? `Progress recorded before the pause:\n${run.output.markdown}`
+            : "",
+          "Do not attempt that action again and do not ask again. Produce the best complete deliverable you can without it, noting clearly where information or an action is missing because approval was denied.",
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+      });
+      return resume({
+        status: "completed",
+        steps: [
+          ...run.steps,
+          {
+            name: `approval:${deniedSlug}`,
+            type: "tool",
+            status: "failed",
+            startedAt: denialStartedAt.toISOString(),
+            completedAt: new Date().toISOString(),
+            error: "Owner rejected the tool request",
+          },
+          {
+            name: "generate",
+            type: "llm",
+            status: "completed",
+            startedAt: denialStartedAt.toISOString(),
+            completedAt: new Date().toISOString(),
+          },
+        ],
+        output: { markdown: result.text },
+      });
+    } catch {
+      return resume({
+        status: "failed",
+        steps: [
+          ...run.steps,
+          {
+            name: `approval:${deniedSlug}`,
+            type: "tool",
+            status: "failed",
+            startedAt: denialStartedAt.toISOString(),
+            completedAt: new Date().toISOString(),
+            error: "Owner rejected the tool request",
+          },
+        ],
+      });
+    }
   }
 
   const payload = approval.payload as
@@ -341,17 +403,54 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
     });
   }
 
+  // Re-supply tools so the agent can continue its task: read-only tools run
+  // immediately, and further gated tools pause the run again (each new approval
+  // re-enters resumeRun). Without this, a run needing a second gated tool
+  // (e.g. check email, then send the reply) could never finish its job.
+  const executedTools: { toolSlug: string; result: unknown }[] = [
+    { toolSlug: payload.toolSlug, result: toolResult },
+  ];
+  const toolSteps: RunStep[] = [
+    {
+      name: `tool:${payload.toolSlug}`,
+      type: "tool",
+      status: "completed",
+      startedAt: toolStartedAt,
+      completedAt: new Date().toISOString(),
+    },
+  ];
+
   const resumeStartedAt = new Date();
   try {
     const locale = await getUserLocale(run.userId);
+    let tools: ToolSet = {};
+    try {
+      tools = await buildAgentTools(agent, runId);
+    } catch {
+      tools = {};
+    }
+    const hasTools = Object.keys(tools).length > 0;
+    const executedSummary = [
+      ...run.steps
+        .filter((s) => s.type === "tool" && s.status === "completed" && s.name.startsWith("tool:"))
+        .map((s) => `- ${s.name.slice(5)}: succeeded`),
+      ...executedTools.map((t) => `- ${t.toolSlug}: succeeded`),
+    ].join("\n");
     const result = await generateText({
-      model: google("gemini-3.6-flash"),
-      system: buildSystemPrompt(agent, false, locale),
+      model: google(GEMINI_MODEL),
+      system: buildSystemPrompt(agent, hasTools, locale),
       prompt: [
         `You were paused while executing ${payload.toolSlug}. The owner approved it and it executed successfully.`,
-        `Tool result: ${JSON.stringify(toolResult).slice(0, 10000)}`,
+        `Tools executed so far this run:\n${executedSummary}`,
+        `Result of ${payload.toolSlug}: ${JSON.stringify(toolResult).slice(0, 10000)}`,
         "Continue your scheduled task and produce the complete deliverable in the agreed output format.",
-      ].join("\n\n"),
+        hasTools
+          ? "Read-only tools execute immediately. If you need another owner-gated tool, call it — the run will pause for approval again and you will be resumed afterwards."
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+      ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
     });
 
     await db.insert(creditLedger).values({
@@ -370,37 +469,50 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
 
     return resume({
       status: "completed",
-      steps: [
-        ...run.steps,
-        {
-          name: `tool:${payload.toolSlug}`,
-          type: "tool",
-          status: "completed",
-          startedAt: toolStartedAt,
-          completedAt: resumeStartedAt.toISOString(),
-        },
-        {
-          name: "generate",
-          type: "llm",
-          status: "completed",
-          startedAt: resumeStartedAt.toISOString(),
-          completedAt: new Date().toISOString(),
-        },
-      ],
+      steps: [...run.steps, ...toolSteps, {
+        name: "generate",
+        type: "llm",
+        status: "completed",
+        startedAt: resumeStartedAt.toISOString(),
+        completedAt: new Date().toISOString(),
+      }],
       output: { markdown: result.text },
     });
   } catch (e) {
+    const unwrapped = unwrapError(e);
+    if (unwrapped instanceof ApprovalRequiredError) {
+      // The agent requested a further gated tool: pause again. The next owner
+      // decision re-enters resumeRun, which will execute the newly approved
+      // tool and continue the loop. This is not a terminal state, so the
+      // schedule is not chained here.
+      const pausedAt = new Date();
+      await db
+        .update(agentRuns)
+        .set({
+          status: "awaiting_approval",
+          steps: [
+            ...run.steps,
+            ...toolSteps,
+            {
+              name: `approval:${unwrapped.toolSlug}`,
+              type: "tool",
+              status: "pending",
+              startedAt: pausedAt.toISOString(),
+            },
+          ],
+          output: {
+            markdown: `Paused pending owner approval of ${unwrapped.toolSlug}. Tools executed so far: ${executedTools.map((t) => t.toolSlug).join(", ")}.`,
+          },
+        })
+        .where(eq(agentRuns.id, runId));
+      return { status: "awaiting_approval" };
+    }
+
     return resume({
       status: "failed",
       steps: [
         ...run.steps,
-        {
-          name: `tool:${payload.toolSlug}`,
-          type: "tool",
-          status: "completed",
-          startedAt: toolStartedAt,
-          completedAt: resumeStartedAt.toISOString(),
-        },
+        ...toolSteps,
         {
           name: "generate",
           type: "llm",

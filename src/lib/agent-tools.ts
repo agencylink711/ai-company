@@ -2,9 +2,16 @@ import "server-only";
 
 import { and, eq } from "drizzle-orm";
 import { jsonSchema, tool, type ToolSet } from "ai";
+import { z } from "zod";
 import { db } from "@/db";
 import { agentConfigs, agentRuns, approvals, toolConnections } from "@/db/schema";
 import { executeTool, getComposio } from "@/lib/composio";
+import {
+  executeWebResearch,
+  isBrowserbaseConfigured,
+} from "@/lib/web-research";
+
+const WEB_RESEARCH_SLUG = "browserbase";
 
 const READ_ONLY_PATTERN = /\b(GET|LIST|FETCH|SEARCH|FIND|RETRIEVE)\b/;
 const MAX_TOOLS_PER_RUN = 40;
@@ -26,15 +33,41 @@ async function listAgentRawTools(
   if (toolkits.length === 0) return [];
 
   const composio = getComposio();
-  return composio.tools.getRawComposioTools({
-    toolkits,
-    important: true,
-    limit: MAX_TOOLS_PER_RUN,
-  });
+  // Fetch per toolkit: a single combined getRawComposioTools call fills its
+  // limit with the first (alphabetically favored) toolkits and can starve
+  // later ones (e.g. Telegram) down to zero tools.
+  const perToolkit = Math.max(3, Math.ceil(MAX_TOOLS_PER_RUN / toolkits.length));
+  const results = await Promise.all(
+    toolkits.map((toolkit) =>
+      composio.tools.getRawComposioTools({
+        toolkits: [toolkit],
+        important: true,
+        limit: perToolkit,
+      }),
+    ),
+  );
+  return results.flat().slice(0, MAX_TOOLS_PER_RUN);
 }
 
 export function requiresApproval(toolSlug: string): boolean {
   return !READ_ONLY_PATTERN.test(toolSlug);
+}
+
+/** Web research is org-level (one server API key), always read-only. */
+function webResearchTool(): ToolSet[string] {
+  return tool({
+    description:
+      "Research the web. Pass a `query` alone to get structured search results; pass a `url` to read a specific page (`extract: 'text'` returns the page as clean markdown text, 'links' returns its links, 'structured' returns title/meta/headings/paragraphs).",
+    inputSchema: z.object({
+      query: z
+        .string()
+        .describe("Search query or the research goal (used with search; also used to guide extraction when reading a url)"),
+      url: z.string().url().optional().describe("A specific page to read. Omit to run a web search instead."),
+      extract: z.enum(["text", "links", "structured"]).optional().describe("How to extract the page content (only used with url). Defaults to text."),
+    }),
+    execute: async ({ url, query, extract }) =>
+      executeWebResearch({ url, query, extract }),
+  });
 }
 
 export class ApprovalRequiredError extends Error {
@@ -68,6 +101,9 @@ export async function buildAgentTools(
   const rawTools = await listAgentRawTools(agent);
 
   const tools: ToolSet = {};
+  if (agent.tools.includes(WEB_RESEARCH_SLUG) && isBrowserbaseConfigured()) {
+    tools.web_research = webResearchTool();
+  }
   for (const raw of rawTools) {
     if (!raw.slug || tools[raw.slug]) continue;
     const toolSlug = raw.slug;

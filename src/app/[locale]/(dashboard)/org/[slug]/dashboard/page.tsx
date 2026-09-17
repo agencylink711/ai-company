@@ -8,7 +8,7 @@ import { getOrgDashboardData } from "@/lib/dashboard-service";
 import { requireOrgBySlug } from "@/lib/org-service";
 
 const STATUS_STYLES: Record<string, string> = {
-  completed: "bg-green-100 text-green-700",
+  completed: "bg-primary/10 text-primary",
   failed: "bg-red-100 text-red-700",
   running: "bg-blue-100 text-blue-700",
   scheduled: "bg-amber-100 text-amber-700",

@@ -1,34 +1,37 @@
-import Link from "next/link";
-import { Show, SignInButton, UserButton } from "@clerk/nextjs";
+import "./landing.css";
+import { SiteHeader } from "@/components/landing/site-header";
+import { Hero } from "@/components/landing/hero";
+import { Features, HowItWorks, StatsBand } from "@/components/landing/sections";
+import { Pricing, TemplateShowcase } from "@/components/landing/showcase";
+import { Faq } from "@/components/landing/faq";
+import { FinalCta, SiteFooter } from "@/components/landing/cta-footer";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+
+const NAV_ITEMS = (t: (key: string) => string) => [
+  { href: "#how-it-works", label: t("howItWorks") },
+  { href: "#features", label: t("features") },
+  { href: "#templates", label: t("templates") },
+  { href: "#pricing", label: t("pricing") },
+  { href: "#faq", label: t("faq") },
+];
 
 export default function Home() {
-  const t = useTranslations("landing");
+  const t = useTranslations("landing.nav");
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-8">
-      <main className="flex w-full max-w-2xl flex-col items-center gap-6 text-center">
-        <h1 className="text-4xl font-semibold tracking-tight">
-          ACR — AI Company Runner
-        </h1>
-        <p className="text-lg text-muted-foreground">{t("tagline")}</p>
-        <div className="flex gap-4">
-          <Show when="signed-out">
-            <SignInButton mode="modal" forceRedirectUrl="/dashboard">
-              <Button size="lg">{t("getStarted")}</Button>
-            </SignInButton>
-          </Show>
-          <Show when="signed-in">
-            <Button size="lg" asChild>
-              <Link href="/dashboard">{t("openDashboard")}</Link>
-            </Button>
-          </Show>
-        </div>
+    <div className="landing min-h-svh">
+      <SiteHeader items={NAV_ITEMS(t)} />
+      <main>
+        <Hero />
+        <StatsBand />
+        <HowItWorks />
+        <Features />
+        <TemplateShowcase />
+        <Pricing />
+        <Faq />
+        <FinalCta />
       </main>
-      <div className="fixed top-4 right-4">
-        <UserButton />
-      </div>
+      <SiteFooter />
     </div>
   );
 }

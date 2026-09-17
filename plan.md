@@ -194,6 +194,32 @@ A full-stack SaaS platform where users can create personalized AI agents using n
 - **Phase 4 ✅** — Agents grid, chat, runs, single-agent creation wizard with clarifying questions. Avatars: DiceBear `personas` (human-illustrated).
 - **Phase 5 ✅ (mostly)** — Integrations catalog (15 connectors) with live Composio OAuth connect/disconnect via `@composio/core` **sessions API**; account IDs AES-256-GCM encrypted (`src/lib/crypto.ts`); graceful "finish/retry" state when OAuth isn't completed.
 
+### Done as of 2026-09-09
+
+- **Marketing landing page ✅** — full editorial-light redesign live at `/[locale]` (`src/components/landing/` + `src/app/[locale]/landing.css`, scoped under `.landing` so the dashboard theme is untouched). Ink/paper palette, single green accent `#17604A`, Fraunces display font (`--font-fraunces` via `next/font`), component-built dashboard preview with initials avatars. All CTAs wired: "Build my AI company" = Clerk sign-in modal → `/dashboard` (signed-in), "Use template" → `/templates`, language picker works signed-out (cookie fallback). Fully translated en/fr/es/de in the `landing` i18n namespace. Design rules: no em-dashes in landing copy, one accent, no purple gradients.
+- **Org templates enriched ✅** — all 10 `SEED_TEMPLATES` now sector-complete (Executive first, then sector depts, Sales/Finance/Support where the business needs them; 4–7 depts each). Reseeded via idempotent upsert (`npm run db:seed`).
+- **Multi-round approval loop ✅** — `resumeRun` re-enters with tools supplied: a run can request several gated tools across multiple approval rounds; a rejected tool lets the agent finish its deliverable without it (no longer fails the run).
+- **Gemini resilience ✅** — `src/lib/gemini.ts` is the single model source of truth (`GEMINI_MODEL`) with transport-level retry (429/503 etc., exponential backoff + `retry-after` honor). ALL 6 `google()` call sites route through it. Never import `@ai-sdk/google` directly in feature code.
+
+### Done as of 2026-09-11
+
+- **Composio toolkit starvation fix ✅ (critical)** — `listAgentRawTools` (src/lib/agent-tools.ts) fetched all toolkits in ONE `getRawComposioTools` call with `limit: 40`; Composio fills the limit toolkit-by-toolkit (Gmail 24 + Google Drive 16 = 40) and later toolkits got **zero tools** — Telegram/Slack were silently missing from chat even when connected and assigned (agent truthfully said "I don't have Telegram tools"). Fix: per-toolkit fetch with even split (`ceil(40/toolkits)`, min 3), flattened + sliced to the cap. Verified live: 5 toolkits now yield `{GMAIL:8, SLACK:8, TELEGRAM:2, GOOGLEDRIVE:8, GOOGLESHEETS:8}` incl. `TELEGRAM_SEND_MESSAGE`.
+- **Telegram end-to-end verified ✅** — Clara (agent) prepared `TELEGRAM_SEND_MESSAGE` with user chat ID, approval card approved, message delivered to the Kugelpuls Assistant DM. User's Telegram chat ID: `8314667120` (from @userinfobot/idbot). Privacy mode disabled for the bot via BotFather (`/setprivacy`).
+- **Chat drawer widened ✅** — `sm:max-w-lg` → `sm:max-w-xl lg:max-w-2xl` (src/components/agents/chat-drawer.tsx), matches the agent edit sheet.
+- **Telegram outreach ops (in progress)** — joined "Euro Jackpot lottery EU" group (chat ID `-1002206860015`, 82 members, tolerates app promos); bot add to the group NOT yet effective (verified via `TELEGRAM_GET_CHAT` → "chat not found", `getUpdates` empty). Retry add with exact `@kugelpuls_bot` in Group Info → Members → person+; if the group restricts adding, ask an admin. Candidate groups via Telegram's in-app search only — web search (Bing/DDG/tgstat) is a dead end for this niche (site: ignored, captcha, paywall).
+
+### Done as of 2026-09-10
+
+- **Browserbase web research ✅ (Phase 7)** — `src/lib/web-research.ts`: one custom AI SDK tool `web_research` (Zod: `{query, url?, extract?: text|links|structured}`) added to chat + scheduled runs when an agent's `tools` contains `browserbase`. Query-only → `bb.search.web`; url+text → `bb.fetchAPI` markdown; links/structured → playwright-core CDP session (always torn down in `finally`). Robots.txt respected, 45s timeout, 12k-char truncation; scheduled runs log `tool:web_research ×N` steps. Env-gated: `BROWSERBASE_API_KEY` (+ optional `BROWSERBASE_PROJECT_ID`); "Web Research" card in Integrations is server-managed (no OAuth) and shows active/hint accordingly.
+- **Skills system ✅** — `SKILL_CATALOG` grown to 88 skills in 10 categories (`src/lib/skills-catalog.ts`). Plan limits per agent: free 6 skills / 2 tools, pro 12 / 5, business 25 / 10, superuser ∞ — enforced **server-side** in `createAgent` + `updateAgent` (agents/actions.ts). Searchable combobox pickers (cmdk Command + Popover) for skills & tools in the agent edit sheet. New browseable catalog page `/skills` with search + plan-limit display (sidebar entry "Skills", 4 locales).
+- **AI assist in agent editor ✅** — `refineAgentFields` server action: short prompt → Gemini rewrites description/objective/instructions/output-format for review before save. Edit sheet widened to `max-w-2xl`, two-column layout.
+- **Template-to-existing-org hardened ✅** — `hireTeam` with `orgSlug` now: upserts `departments` rows from the tailored chart (pins preserved) and, on re-apply, **archives the previous team + deletes its scheduled runs** instead of duplicating agents.
+- **Org-switcher routing fix ✅** — sidebar now uses `@/i18n/navigation` (`usePathname`/`useRouter`): `next/navigation` returns locale-prefixed paths (`/en/org/runkilo`) which broke org detection, nav highlighting, and made every org nav click route to the first-created org. One-line import fix with wide blast radius.
+- **Composio pagination fix ✅** — `resolveConnectedAccountId` filters `session.toolkits({ toolkits: [slug] })`; the unfiltered call is paginated and could not see Telegram (Gmail/Slack happened to be on page 1). Telegram connect now syncs.
+- **Dashboard brand alignment ✅** — shadcn light theme tokens now use the landing palette: background `#FAF9F6`, ink `#14161A`, hairline `#E8E4DD`, primary green `#17604A` (Connect buttons, focus rings, sidebar active follow automatically), Fraunces for `h1`. Generic green/emerald status badges migrated to `bg-primary/10 text-primary` (agent cards, run list, org pages, onboarding chart, integrations).
+- **Agent card menu UX ✅** — 3-dots menu moved into a solid green boxed button (matches Chat), same menu contents.
+- **Live integrations** — Gmail, Slack (OAuth), Telegram (bot token via BotFather) connected and synced.
+
 ### Deviations from original plan
 
 - LLM is **Gemini `gemini-3.6-flash`** everywhere (Vercel AI SDK, not OpenAI Agents SDK) — 2.5 is unavailable to new accounts.
@@ -202,8 +228,8 @@ A full-stack SaaS platform where users can create personalized AI agents using n
 
 ### Remaining (next sessions)
 
-1. **Agent tool execution** — agents actually call connected Composio tools; sends/publishes must create `approvals` rows and pause runs (`awaiting_approval`).
-2. **Phase 7** — Browserbase web research tool.
-3. **Phase 8** — Inngest cron/background scheduling for agent runs.
-4. **Stripe billing** (credit packs/plans) — schema (`credit_ledger`) already in place.
+1. **Telegram group onboarding** — finish adding `@kugelpuls_bot` to Euro Jackpot lottery EU (`-1002206860015`); verify with `TELEGRAM_GET_CHAT`; then extend Clara's Telegram toolset beyond `important:true` (only SEND_MESSAGE + GET_CHAT_MEMBER today — add GET_CHAT_HISTORY, SEND_PHOTO/POLL) and set a posting persona (answer questions genuinely, no broadcast ads; German market: mind §31a GlüStV advertising limits).
+2. **Chat approval persistence** — log chat approve/deny decisions to the `approvals` table + dashboard inbox (currently in-stream only, lost on reload).
+3. **Stripe billing** (plans/credits/webhooks → writes `users.plan` consumed by the skill/tool limits) — schema (`credit_ledger`) already in place; needs a Stripe test-mode account + keys.
+4. **Browserbase live verification** — code built and env-gated; first real run needs `BROWSERBASE_API_KEY` set (placeholder in `.env.local`).
 5. **Production deploy** (Vercel + env vars).

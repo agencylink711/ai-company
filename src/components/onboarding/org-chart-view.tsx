@@ -30,7 +30,7 @@ export function OrgChartView({ org }: { org: TailoredOrg }) {
                   <p className="flex items-center gap-2 text-sm font-medium">
                     {r.title}
                     {r.title.toLowerCase().includes("compliance") && (
-                      <ShieldCheck className="size-4 text-emerald-600" />
+                      <ShieldCheck className="size-4 text-primary" />
                     )}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">{r.objective}</p>
@@ -47,9 +47,9 @@ export function OrgChartView({ org }: { org: TailoredOrg }) {
           </div>
         ))}
         {org.complianceNotes && org.complianceNotes.length > 0 && (
-          <div className="rounded-md border border-emerald-600/30 bg-emerald-500/5 p-3">
+          <div className="rounded-md border border-primary/30 bg-primary/5 p-3">
             <p className="flex items-center gap-2 text-sm font-medium">
-              <ShieldCheck className="size-4 text-emerald-600" /> {t("complianceNotes")}
+              <ShieldCheck className="size-4 text-primary" /> {t("complianceNotes")}
             </p>
             <ul className="mt-1 list-inside list-disc text-xs text-muted-foreground">
               {org.complianceNotes.map((n) => (

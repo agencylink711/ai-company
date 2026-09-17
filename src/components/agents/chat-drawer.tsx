@@ -132,7 +132,7 @@ function ChatBody({ agent, onClose }: { agent: AgentConfig; onClose: () => void 
 
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()} >
-      <SheetContent className="flex w-full flex-col gap-0 sm:max-w-lg">
+      <SheetContent className="flex w-full flex-col gap-0 sm:max-w-xl lg:max-w-2xl">
         <SheetHeader className="flex-row items-center gap-3 border-b">
           <AgentAvatar agentId={agent.agentId} name={agent.name} className="size-9" />
           <div className="min-w-0">

@@ -18,7 +18,7 @@ const STATUS_STYLE: Record<string, string> = {
   scheduled: "bg-slate-500/10 text-slate-600",
   queued: "bg-sky-500/10 text-sky-600",
   running: "bg-blue-500/10 text-blue-600",
-  completed: "bg-emerald-500/10 text-emerald-600",
+  completed: "bg-primary/10 text-primary",
   failed: "bg-destructive/10 text-destructive",
   awaiting_approval: "bg-amber-500/10 text-amber-600",
 };
@@ -93,7 +93,7 @@ function RunCard({ run }: { run: RunRowView }) {
                   <span
                     className={
                       step.status === "completed"
-                        ? "text-emerald-600"
+                        ? "text-primary"
                         : step.status === "failed"
                           ? "text-destructive"
                           : "text-blue-600"
