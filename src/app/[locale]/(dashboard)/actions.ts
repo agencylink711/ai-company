@@ -76,14 +76,19 @@ export async function decideApproval(
     .where(eq(approvals.id, approvalId));
 
   if (row.approval.runId) {
-    try {
-      await inngest.send({
-        name: "approval/decided",
-        data: { runId: row.approval.runId },
-      });
-    } catch {
-      // Local dev without the Inngest dev server: resume directly.
+    if (!process.env.INNGEST_EVENT_KEY) {
+      // No Inngest configured (e.g. Vercel Cron path) — resume in-process.
       await resumeRun(row.approval.runId).catch(() => undefined);
+    } else {
+      try {
+        await inngest.send({
+          name: "approval/decided",
+          data: { runId: row.approval.runId },
+        });
+      } catch {
+        // Local dev without the Inngest dev server: resume directly.
+        await resumeRun(row.approval.runId).catch(() => undefined);
+      }
     }
   }
 

@@ -1,4 +1,69 @@
-# ACR Deployment Runbook (Railway + Neon + Resend + Cloudflare)
+# ACR Deployment Runbook (Railway or Vercel + Neon + Resend + Cloudflare)
+
+Two supported paths — pick one:
+
+| | **Option A: Railway** | **Option B: Vercel starter** ⭐ |
+|---|---|---|
+| App hosting | Railway (Dockerfile) | Vercel (native Next.js, zero config) |
+| Scheduled runs | Inngest dev server (2nd service) | Inngest Cloud (free tier, no extra service) or Vercel Cron |
+| Starter cost | ~$5/mo (Railway usage) | **$0** (see caveats) |
+| Best for | Full control, always-on server | Fastest launch, no server management |
+
+The **Vercel starter plan** is the recommended first deployment: your existing
+Vercel account + Neon (free) + Inngest Cloud (free tier) + Resend (free tier) +
+Cloudflare DNS = production at $0/month.
+
+**Starter-plan caveats (read before choosing):**
+- Vercel **Hobby** is non-commercial. Fine for demoing/prototyping; for paying
+  customers you must move to Vercel **Pro** ($20/mo) — it's a plan switch, not a
+  migration.
+- Vercel Cron on Hobby only allows **once-per-day** schedules. The 5-minute sweep
+  needs either Inngest Cloud (free tier covers it, recommended) or Pro.
+- Neon free tier scales compute to zero — first request after idle has ~500ms
+  cold start.
+- Resend free tier: 100 emails/day, 3,000/month (approval notifications only —
+  plenty to start).
+
+---
+
+## Option B — Vercel starter plan
+
+Architecture (no servers, no containers):
+
+```
+Cloudflare DNS ──▶ Vercel (Next.js) ──▶ Neon Postgres (pooled URL)
+                        │  \──▶ Inngest Cloud  (scheduled sweeps + approval resumes)
+                        └─────▶ Clerk / Gemini / Composio / Browserbase / Resend
+```
+
+### Steps
+
+1. **Import the repo**: Vercel dashboard → Add New → Project → import from GitHub.
+   Vercel auto-detects Next.js (no Dockerfile needed; `vercel.json` only adds an
+   optional cron).
+2. **Env vars** (Project → Settings → Environment Variables): the same table as
+   §1 below, except Railway-specific notes. Inngest keys come from Inngest Cloud
+   (step 4), not a dev server.
+3. **Inngest Cloud** (replaces the dev server):
+   - Sign up at inngest.com (free tier) → create app → get **Event Key** +
+     **Signing Key** → set `INNGEST_EVENT_KEY` / `INNGEST_SIGNING_KEY` on Vercel.
+   - Inngest dashboard → Apps → add app with URL `https://yourdomain.com/api/inngest`
+     (the SDK route already exists; verify via the dashboard's health check).
+   - The three functions (`scheduled-run-sweep` cron, `agent-schedule-updated`,
+     `approval-decided`) appear and start running — no other changes.
+4. **Alternative, Inngest-free**: Vercel Cron drives the sweep via
+   `GET /api/cron/sweep` (in `vercel.json`, secret-gated with `CRON_SECRET`,
+   which Vercel sends as a Bearer token automatically). Note Hobby's
+   once-per-day limit; approval resumes then happen in-process at decision time
+   (handled automatically when `INNGEST_EVENT_KEY` is unset).
+5. **Database**: use the **pooled** Neon connection string (`-pooler` host) —
+   serverless creates many short-lived connections.
+6. **Cloudflare / Resend / Clerk**: identical to §4–§6 below.
+7. **Redeploy** after setting `NEXT_PUBLIC_APP_URL` to the final domain.
+
+---
+
+## Option A — Railway
 
 Target architecture:
 
@@ -22,7 +87,7 @@ Cloudflare DNS ───▶ │ Railway: acr-web (Dockerfile) │──▶ Neon 
 
 ## 1. Environment variables
 
-Set these on the **acr-web** service in Railway (Variables tab). Values marked ⚠ must be the *production* variants, not the local dev ones.
+Set these on the web service (Railway: Variables tab / Vercel: Settings → Environment Variables). Values marked ⚠ must be the *production* variants, not the local dev ones.
 
 | Variable | Required | Notes |
 |---|---|---|
@@ -35,8 +100,9 @@ Set these on the **acr-web** service in Railway (Variables tab). Values marked �
 | `NEXT_PUBLIC_APP_URL` | ✅ | `https://yourdomain.com` (used in emails; set as build-time variable too) |
 | `RESEND_API_KEY` | ✅ (email) | From the Resend dashboard |
 | `EMAIL_FROM` | ✅ (email) | e.g. `ACR <noreply@yourdomain.com>` — domain must be verified in Resend first |
-| `INNGEST_EVENT_KEY` | ✅ (runs) | From the Inngest dev server UI |
-| `INNGEST_SIGNING_KEY` | ✅ (runs) | From the Inngest dev server UI |
+| `INNGEST_EVENT_KEY` | Option A/B-Inngest | From the Inngest dev server or Inngest Cloud. Unset = cron path with in-process approval resumes |
+| `INNGEST_SIGNING_KEY` | Option A/B-Inngest | Pairs with the event key |
+| `CRON_SECRET` | only if using `/api/cron/sweep` | Any random string; Vercel Cron sends it as a Bearer token automatically |
 | `BROWSERBASE_API_KEY` | optional | Enables the `web_research` tool |
 | `BROWSERBASE_PROJECT_ID` | optional | With Browserbase key |
 | `STRIPE_SECRET_KEY` | when billing | Not yet used |

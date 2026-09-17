@@ -156,8 +156,12 @@ async function getOrCreateDefaultOrg(userId: string, ownerName: string | null) {
   return inserted[0];
 }
 
-/** Ask Inngest to create the next scheduled run; falls back to a direct insert in dev without Inngest. */
+/** Ask Inngest to create the next scheduled run; falls back to a direct insert without Inngest. */
 async function triggerNextRun(agentId: string) {
+  if (!process.env.INNGEST_EVENT_KEY) {
+    await ensureNextRun(agentId).catch(() => undefined);
+    return;
+  }
   try {
     await inngest.send({ name: "agent/schedule.updated", data: { agentId } });
   } catch {
