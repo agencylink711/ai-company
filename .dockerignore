@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+.next
+screenshots
+graphify-out
+docs
+*.md
+.env*
+!.env.example
+Dockerfile
+.dockerignore
+opencode.json
+AGENTS.md
+plan.md

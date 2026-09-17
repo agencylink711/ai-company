@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  output: "standalone",
+  outputFileTracingIncludes: {
+    "/*": ["./messages/**/*.json"],
+  },
 };
 
 export default withNextIntl(nextConfig);
