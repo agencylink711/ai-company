@@ -13,7 +13,7 @@ export function buildLlmsTxt(t: T): string {
 
   return `# ACR (AI Company Runner)
 
-> ${t("landing.hero.title")}. ${t("landing.hero.subtitle")} ${t("meta.description")}
+> ${t("landing.hero.title")}. ${t("meta.description")}
 
 Product site: ${SITE_URL}${localePath("en")} (also in French, Spanish, German: ${otherLocales})
 
