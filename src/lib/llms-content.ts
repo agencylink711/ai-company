@@ -1,0 +1,97 @@
+import { SKILL_CATEGORIES, SKILL_CATALOG } from "@/lib/skills-catalog";
+import { SITE_LOCALES, SITE_URL, localePath } from "@/lib/site-url";
+
+type T = (key: string) => string;
+
+/** Markdown index for LLMs (llmstxt.org convention) — served at /llms.txt */
+export function buildLlmsTxt(t: T): string {
+  const skills = SKILL_CATALOG.length;
+  const categories = SKILL_CATEGORIES.length;
+  const otherLocales = SITE_LOCALES.filter((l) => l !== "en")
+    .map((l) => `${SITE_URL}${localePath(l)}`)
+    .join(" | ");
+
+  return `# ACR (AI Company Runner)
+
+> ${t("landing.hero.title")}. ${t("landing.hero.subtitle")} ${t("meta.description")}
+
+Product site: ${SITE_URL}${localePath("en")} (also in French, Spanish, German: ${otherLocales})
+
+ACR interviews a business owner about their company, then generates and staffs a complete team of AI employees: an org chart with a board, managers, and specialists who chat, use business tools (Gmail, Slack, Telegram, Notion and more), and run scheduled background jobs with owner approvals.
+
+## Pages
+
+- [Landing page](${SITE_URL}${localePath("en")})
+- [Skills catalog](${SITE_URL}${localePath("en", "skills")}) — ${skills} ready-made skills across ${categories} categories
+- [Full site content for LLMs](${SITE_URL}/llms-full.txt)
+- [Sitemap](${SITE_URL}/sitemap.xml)
+
+## Pricing
+
+- Starter: $0/month
+- Pro: $29/month
+- Agency: custom pricing
+
+## FAQ
+
+- ${t("landing.faq.q1")}
+- ${t("landing.faq.q2")}
+- ${t("landing.faq.q3")}
+- ${t("landing.faq.q4")}
+- ${t("landing.faq.q5")}
+
+Full answers: ${SITE_URL}/llms-full.txt
+`;
+}
+
+/** Complete markdown content for LLMs — served at /llms-full.txt */
+export function buildLlmsFullTxt(t: T): string {
+  const skills = SKILL_CATALOG.length;
+  const categories = SKILL_CATEGORIES.join(", ");
+  const how = (n: number) => `${t(`landing.howItWorks.s${n}t`)}: ${t(`landing.howItWorks.s${n}d`)}`;
+  const feat = (n: number) => `- ${t(`landing.features.f${n}t`)}: ${t(`landing.features.f${n}d`)}`;
+
+  return `# ACR (AI Company Runner) — full content
+
+## What it is
+
+${t("landing.hero.title")}. ${t("landing.hero.subtitle")}
+
+${t("meta.description")}
+
+Product site: ${SITE_URL}${localePath("en")} (also available in /fr, /es, /de)
+
+## How it works
+
+1. ${how(1)}
+2. ${how(2)}
+3. ${how(3)}
+
+## Features
+
+${feat(1)}
+${feat(2)}
+${feat(3)}
+${feat(4)}
+${feat(5)}
+${feat(6)}
+
+## Templates
+
+${t("landing.templates.title")}. ${t("landing.templates.subtitle")}
+
+## Pricing
+
+- Starter: $0/month
+- Pro: $29/month
+- Agency: custom pricing
+
+## Skills catalog
+
+${skills} ready-made skills in ${SKILL_CATEGORIES.length} categories (${categories}). Skills are injected into an agent's system prompt and give it specialized expertise. Browse: ${SITE_URL}${localePath("en", "skills")}
+
+## FAQ
+
+${Array.from({ length: 5 }, (_, i) => `### ${t(`landing.faq.q${i + 1}`)}\n\n${t(`landing.faq.a${i + 1}`)}`).join("\n\n")}
+`;
+}
