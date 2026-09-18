@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "ACR: Hire a full team of AI employees on day one",
+    "description": "ACR interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes."
+  },
   "common": {
     "approve": "Approve",
     "reject": "Reject",

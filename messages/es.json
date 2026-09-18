@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "ACR: Contrata un equipo completo de empleados de IA desde el primer día",
+    "description": "ACR te entrevista sobre tu negocio y luego diseña y contrata una empresa de IA completa, con consejo, directivos y especialistas, listos para trabajar en minutos."
+  },
   "common": {
     "approve": "Aprobar",
     "reject": "Rechazar",

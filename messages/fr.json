@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "ACR : Embauchez une équipe complète d'employés IA dès le premier jour",
+    "description": "ACR vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes."
+  },
   "common": {
     "approve": "Approuver",
     "reject": "Rejeter",

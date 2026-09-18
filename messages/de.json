@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "ACR: Stellen Sie ein komplettes Team aus KI-Mitarbeitern ab Tag eins ein",
+    "description": "ACR interviewt Sie zu Ihrem Unternehmen, entwirft und besetzt dann eine komplette KI-Firma, mit Vorstand, Managern und Spezialisten, in Minuten einsatzbereit."
+  },
   "common": {
     "approve": "Genehmigen",
     "reject": "Ablehnen",
