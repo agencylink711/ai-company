@@ -175,3 +175,8 @@ npm run db:seed                # org_templates
 - `ENCRYPTION_KEY` must stay constant across restarts — losing it invalidates stored connected-account IDs.
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
+
+## Launch log (2026-09-18)
+
+- Inngest Cloud sync completed: app `acr`, 3 functions live (scheduled-run-sweep, agent-schedule-updated, approval-decided).
+- Git integration connected in Vercel; this commit tests push-to-deploy.
