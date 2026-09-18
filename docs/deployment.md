@@ -180,3 +180,7 @@ npm run db:seed                # org_templates
 
 - Inngest Cloud sync completed: app `acr`, 3 functions live (scheduled-run-sweep, agent-schedule-updated, approval-decided).
 - Git integration connected in Vercel; this commit tests push-to-deploy.
+- Signing key rotated (old deleted, new verified via signed probe); `INNGEST_SIGNING_KEY_FALLBACK` still holds the dead old key — harmless.
+- Custom domain live: https://www.runkilo.com canonical, apex 308→www (Cloudflare DNS-only CNAMEs `@`+`www` → `dd959f8957245371.vercel-dns-017.com`); `NEXT_PUBLIC_APP_URL=https://www.runkilo.com` in Vercel (Production+Preview).
+- Clerk production instance fully configured: Google OAuth custom credentials (Google Cloud project `runkilo`, OAuth client "Clerk RunKilo", redirect `https://clerk.runkilo.com/v1/oauth_callback`; Google-wide 2SV/MFA was mandatory for Console access); domain verified via Clerk "Configure automatically" Cloudflare Domain Connect — 5/5 records (clerk, accounts, clkmail, 2× DKIM); SSL was "Issuing" at close. `pk_live_`/`sk_live_` swapped into Vercel env vars (delete+recreate — editing an existing write-only Secret silently no-ops on Save) and redeployed green.
+- Remaining: Resend domain verify + `RESEND_API_KEY`/`EMAIL_FROM` (§5) → smoke test §8 → post-launch: quiet Inngest key rotation, Google Search Console + Bing registration, optional `INNGEST_SIGNING_KEY_FALLBACK` cleanup in Vercel.
