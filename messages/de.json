@@ -495,6 +495,9 @@
     "skillCount": "{count, plural, =1 {1 Fähigkeit} other {# Fähigkeiten}}",
     "noResults": "Keine Fähigkeiten entsprechen deiner Suche.",
     "perAgentLimits": "Limits pro Agent in deinem Tarif ({plan}): {skills} Fähigkeiten · {tools} Tools",
-    "planSuperuser": "Superuser"
+    "planSuperuser": "Superuser",
+    "meta": {
+      "description": "Entdecken Sie den ACR-Skills-Katalog: 88 fertige Skills in 10 Kategorien, von Vertriebsakquise bis Finanzanalyse, fuer jeden KI-Mitarbeiter."
+    }
   }
 }

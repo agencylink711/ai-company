@@ -5,7 +5,8 @@ import { Features, HowItWorks, StatsBand } from "@/components/landing/sections";
 import { Pricing, TemplateShowcase } from "@/components/landing/showcase";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta, SiteFooter } from "@/components/landing/cta-footer";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { LandingJsonLd } from "@/components/landing/landing-jsonld";
 
 const NAV_ITEMS = (t: (key: string) => string) => [
   { href: "#how-it-works", label: t("howItWorks") },
@@ -17,6 +18,7 @@ const NAV_ITEMS = (t: (key: string) => string) => [
 
 export default function Home() {
   const t = useTranslations("landing.nav");
+  const locale = useLocale();
 
   return (
     <div className="landing min-h-svh">
@@ -32,6 +34,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <SiteFooter />
+      <LandingJsonLd locale={locale} />
     </div>
   );
 }

@@ -495,6 +495,9 @@
     "skillCount": "{count, plural, =1 {1 compétence} other {# compétences}}",
     "noResults": "Aucune compétence ne correspond à votre recherche.",
     "perAgentLimits": "Limites par agent selon votre plan ({plan}) : {skills} compétences · {tools} outils",
-    "planSuperuser": "superutilisateur"
+    "planSuperuser": "superutilisateur",
+    "meta": {
+      "description": "Parcourez le catalogue de competences ACR : 88 competences pretes a l'emploi dans 10 categories, de la prospection commerciale a l'analyse financiere, a confier a n'importe quel employe IA."
+    }
   }
 }

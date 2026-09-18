@@ -1,4 +1,5 @@
 import { currentUser } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { UserButton } from "@clerk/nextjs";
 import { UserDetailProvider } from "@/context/user-detail-context";
@@ -8,6 +9,10 @@ import { Toaster } from "@/components/ui/sonner";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
 import { countActiveAgents } from "@/lib/agents-service";
 import { listOrgsForUser } from "@/lib/org-service";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const user = await getOrCreateDashboardUser();

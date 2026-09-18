@@ -495,6 +495,9 @@
     "skillCount": "{count, plural, =1 {1 skill} other {# skills}}",
     "noResults": "No skills match your search.",
     "perAgentLimits": "Per-agent limits on your plan ({plan}): {skills} skills · {tools} tools",
-    "planSuperuser": "superuser"
+    "planSuperuser": "superuser",
+    "meta": {
+      "description": "Browse the ACR skills catalog: 88 ready-made skills across 10 categories, from sales outreach to financial analysis, that you can give to any AI employee."
+    }
   }
 }

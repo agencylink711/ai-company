@@ -1,0 +1,66 @@
+import { getTranslations } from "next-intl/server";
+import { SITE_URL, localePath } from "@/lib/site-url";
+
+const FAQ_COUNT = 5;
+const PLANS = [
+  { name: "Starter", price: "0" },
+  { name: "Pro", price: "29" },
+];
+
+/**
+ * Server-rendered JSON-LD: WebApplication (with plan offers) + FAQPage
+ * from the localized landing copy. Consumed by search engines; invisible.
+ */
+export async function LandingJsonLd({ locale }: { locale: string }) {
+  const faq = await getTranslations({ locale, namespace: "landing.faq" });
+  const meta = await getTranslations({ locale, namespace: "meta" });
+
+  const faqEntries = Array.from({ length: FAQ_COUNT }, (_, i) => ({
+    "@type": "Question",
+    name: faq(`q${i + 1}`),
+    acceptedAnswer: { "@type": "Answer", text: faq(`a${i + 1}`) },
+  }));
+
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL + localePath(locale),
+        name: "ACR",
+        inLanguage: locale,
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${SITE_URL}/#app`,
+        name: "ACR",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: SITE_URL + localePath(locale),
+        description: meta("description"),
+        inLanguage: locale,
+        offers: PLANS.map((p) => ({
+          "@type": "Offer",
+          name: p.name,
+          price: p.price,
+          priceCurrency: "USD",
+          url: SITE_URL + localePath(locale),
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}${localePath(locale)}#faq`,
+        inLanguage: locale,
+        mainEntity: faqEntries,
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+    />
+  );
+}
