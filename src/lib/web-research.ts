@@ -1,7 +1,6 @@
 import "server-only";
 
 import Browserbase from "@browserbasehq/sdk";
-import { chromium } from "playwright-core";
 
 /**
  * Browserbase-backed web research for agents.
@@ -100,6 +99,7 @@ async function browseExtract(
 ): Promise<string> {
   const client = getBrowserbase();
   const session = await client.sessions.create({ projectId: process.env.BROWSERBASE_PROJECT_ID });
+  const { chromium } = await import("playwright-core");
   let browser: import("playwright-core").Browser | null = null;
   let pageRef: import("playwright-core").Page | null = null;
   try {

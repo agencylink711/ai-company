@@ -7,9 +7,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
-  output: "standalone",
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   outputFileTracingIncludes: {
-    "/*": ["./messages/**/*.json"],
+    "/*": ["./messages/**/*.json", "node_modules/playwright-core/**"],
   },
 };
 
