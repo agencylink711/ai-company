@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 graphify-out/
+
+# local screenshots (may contain secrets from dashboard pages)
+screenshots/
