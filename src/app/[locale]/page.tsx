@@ -5,7 +5,8 @@ import { Features, HowItWorks, StatsBand } from "@/components/landing/sections";
 import { Pricing, TemplateShowcase } from "@/components/landing/showcase";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta, SiteFooter } from "@/components/landing/cta-footer";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { LandingJsonLd } from "@/components/landing/landing-jsonld";
 
 const NAV_ITEMS = (t: (key: string) => string) => [
@@ -16,9 +17,18 @@ const NAV_ITEMS = (t: (key: string) => string) => [
   { href: "#faq", label: t("faq") },
 ];
 
-export default function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <HomeContent locale={locale} />;
+}
+
+function HomeContent({ locale }: { locale: string }) {
   const t = useTranslations("landing.nav");
-  const locale = useLocale();
 
   return (
     <div className="landing min-h-svh">

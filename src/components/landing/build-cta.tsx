@@ -1,3 +1,5 @@
+"use client";
+
 import { Show, SignInButton } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
