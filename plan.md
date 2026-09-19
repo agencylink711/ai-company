@@ -208,6 +208,10 @@ A full-stack SaaS platform where users can create personalized AI agents using n
 - **Chat drawer widened ✅** — `sm:max-w-lg` → `sm:max-w-xl lg:max-w-2xl` (src/components/agents/chat-drawer.tsx), matches the agent edit sheet.
 - **Telegram outreach ops (in progress)** — joined "Euro Jackpot lottery EU" group (chat ID `-1002206860015`, 82 members, tolerates app promos); bot add to the group NOT yet effective (verified via `TELEGRAM_GET_CHAT` → "chat not found", `getUpdates` empty). Retry add with exact `@kugelpuls_bot` in Group Info → Members → person+; if the group restricts adding, ask an admin. Candidate groups via Telegram's in-app search only — web search (Bing/DDG/tgstat) is a dead end for this niche (site: ignored, captcha, paywall).
 
+### Done as of 2026-09-19
+
+- **Prod sign-in identity fix ✅** — first production Clerk login fell back to `FALLBACK_USER` (Free/200/no orgs) because the new prod Clerk ID hit the existing users row's unique email (dev/prod share one Neon DB). Fixed: `UPDATE users SET "clerkId" = '<prod clerk id>'` + Vercel `DATABASE_URL` (Production) reset to the same Neon URL + redeploy. All state restored (2 orgs, 22 agents, 5 Composio connections, superuser ∞). Full write-up in AGENTS.md Status.
+
 ### Done as of 2026-09-18
 
 - **Production launch ✅ (except Resend + smoke test)** — Vercel deploy fixes (Hobby cron removal, conditional standalone, lazy playwright-core); Inngest Cloud sync + signing-key rotation; SEO 100/100 + GEO (`llms.txt`, 16 AI crawlers allowed); custom domain **https://www.runkilo.com** live; Clerk production instance fully configured (Google OAuth custom credentials, 5/5 DNS records via Clerk↔Cloudflare Domain Connect, live keys deployed). Details in `docs/deployment.md` launch log + AGENTS.md Status.

@@ -176,6 +176,11 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-19)
+
+- **Sign-in identity fix**: first prod Clerk sign-in fell back to `FALLBACK_USER` (Free/200/no companies) — new prod Clerk ID collided with the existing users row's unique email on the shared Neon DB. Fixed by swapping `users."clerkId"` to the prod ID (`user_3JXSM8BsfWl2NCs70fn6TIB9MfM`) and resetting Vercel `DATABASE_URL` (Production) to that Neon URL + redeploy. All user data preserved; backup taken first. Note: dev/prod now share one DB and the row belongs to prod Clerk — localhost sign-in for this email falls back (harmless). Vercel Secrets are write-only; Preview `DATABASE_URL` must be re-added via dashboard (CLI needs a non-main branch).
+- Remaining: Resend domain verify + `RESEND_API_KEY`/`EMAIL_FROM` (§5) → smoke test §8 → post-launch: quiet Inngest key rotation, Google Search Console + Bing registration, optional `INNGEST_SIGNING_KEY_FALLBACK` cleanup in Vercel.
+
 ## Launch log (2026-09-18)
 
 - Inngest Cloud sync completed: app `acr`, 3 functions live (scheduled-run-sweep, agent-schedule-updated, approval-decided).
