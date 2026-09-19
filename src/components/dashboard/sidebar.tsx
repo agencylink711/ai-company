@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import {
+  BarChart3,
   Bot,
   Building2,
   CreditCard,
@@ -44,7 +45,7 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
     return activeSlug ? `/org/${activeSlug}${path}` : "/dashboard";
   }
 
-  const NAV = [
+  const BASE_NAV = [
     { href: "/dashboard", labelKey: "nav.companies", icon: Building2, kind: "global" },
     { href: "", labelKey: "nav.organisation", icon: Network, kind: "org" },
     { href: "/agents", labelKey: "nav.agents", icon: Bot, kind: "org" },
@@ -55,6 +56,13 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
     { href: "/settings", labelKey: "nav.settings", icon: Settings, kind: "global" },
     { href: "/profile", labelKey: "nav.profile", icon: User, kind: "global" },
   ] as const;
+
+  const NAV = user.isSuperuser
+    ? [
+        ...BASE_NAV,
+        { href: "/admin/analytics", labelKey: "nav.analytics", icon: BarChart3, kind: "global" as const },
+      ]
+    : BASE_NAV;
 
   function switchOrg(slug: string) {
     router.push(`/org/${slug}${section}`);

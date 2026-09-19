@@ -259,6 +259,23 @@ export const departments = pgTable(
   (t) => [uniqueIndex("departments_org_name_uq").on(t.orgId, t.name)],
 );
 
+export const pageviews = pgTable(
+  "pageviews",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    path: varchar({ length: 500 }).notNull(),
+    locale: varchar({ length: 5 }),
+    referrer: varchar({ length: 500 }),
+    sessionId: varchar({ length: 64 }),
+    device: varchar({ length: 20 }),
+    createdAt: timestamp().notNull().defaultNow(),
+  },
+  (t) => [
+    index("pageviews_created_idx").on(t.createdAt),
+    index("pageviews_session_idx").on(t.sessionId),
+  ],
+);
+
 export type Department = typeof departments.$inferSelect;
 
 export type User = typeof users.$inferSelect;

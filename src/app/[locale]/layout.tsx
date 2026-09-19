@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, JetBrains_Mono, Fraunces } from "next/font/google";
+import { Geist, Fraunces } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ClerkProvider } from "@clerk/nextjs";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -7,10 +7,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import { SITE_LOCALES, SITE_URL, localePath } from "@/lib/site-url";
+import { PageTracker } from "@/components/analytics/page-tracker";
+import { GaScript } from "@/components/analytics/ga-script";
 import { cn } from "@/lib/utils";
 import "../globals.css";
-
-const jetbrainsMono = JetBrains_Mono({subsets:['latin'],variable:'--font-mono'});
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -19,11 +19,6 @@ const fraunces = Fraunces({
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -84,10 +79,12 @@ export default async function LocaleLayout({
     <ClerkProvider>
       <html
         lang={locale}
-        className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, jetbrainsMono.variable, fraunces.variable, "font-mono")}
+        className={cn("h-full", "antialiased", geistSans.variable, fraunces.variable, "font-mono")}
       >
         <body className="min-h-full flex flex-col">
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
+          <PageTracker locale={locale} />
+          <GaScript />
         </body>
       </html>
     </ClerkProvider>

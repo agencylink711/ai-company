@@ -1,6 +1,7 @@
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { JetBrains_Mono } from "next/font/google";
 import { UserButton } from "@clerk/nextjs";
 import { UserDetailProvider } from "@/context/user-detail-context";
 import { Sidebar } from "@/components/dashboard/sidebar";
@@ -9,6 +10,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
 import { countActiveAgents } from "@/lib/agents-service";
 import { listOrgsForUser } from "@/lib/org-service";
+import { cn } from "@/lib/utils";
+
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -24,7 +28,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
 
   return (
     <UserDetailProvider user={user} agentCount={agentCount}>
-      <div className="flex min-h-screen">
+      <div className={cn("flex min-h-screen font-mono", jetbrainsMono.variable)}>
         <Sidebar orgs={orgs.map((o) => ({ slug: o.slug, name: o.name }))} />
         <div className="flex flex-1 flex-col">
           <header className="flex items-center justify-end gap-4 border-b px-6 py-3">
