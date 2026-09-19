@@ -13,7 +13,7 @@ export function Hero() {
             <span className="lp-dot" aria-hidden="true" />
             {t("badge")}
           </span>
-          <h1 id="hero-h1" className="lp-reveal d1">
+          <h1 id="hero-h1" className="lp-rise-soft">
             {t("title")}
           </h1>
           <p className="lp-sub lp-reveal d2">{t("subtitle")}</p>

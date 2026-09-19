@@ -922,6 +922,16 @@
   transform: translateY(14px);
   animation: lp-rise 0.7s var(--lp-ease) forwards;
 }
+/* transform-only variant: paints immediately (LCP-safe), still feels animated */
+.landing .lp-rise-soft {
+  transform: translateY(14px);
+  animation: lp-rise-soft 0.5s var(--lp-ease) forwards;
+}
+@keyframes lp-rise-soft {
+  to {
+    transform: none;
+  }
+}
 .landing .lp-reveal.d1 {
   animation-delay: 0.08s;
 }
