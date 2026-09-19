@@ -211,6 +211,7 @@ A full-stack SaaS platform where users can create personalized AI agents using n
 ### Done as of 2026-09-19
 
 - **Prod sign-in identity fix ✅** — first production Clerk login fell back to `FALLBACK_USER` (Free/200/no orgs) because the new prod Clerk ID hit the existing users row's unique email (dev/prod share one Neon DB). Fixed: `UPDATE users SET "clerkId" = '<prod clerk id>'` + Vercel `DATABASE_URL` (Production) reset to the same Neon URL + redeploy. All state restored (2 orgs, 22 agents, 5 Composio connections, superuser ∞). Full write-up in AGENTS.md Status.
+- **SEO/GEO + analytics ✅** — landing statically prerendered per locale (edge-cached, `x-vercel-cache: HIT`); fonts 4→2 on landing; first-party analytics (`pageviews` table + `/admin/analytics` superuser dashboard); GSC + Bing webmaster clients (env-gated); GA4 env-gated; IndexNow key file + 10 URLs submitted. Details in AGENTS.md Status + `docs/webmaster-analytics.md`.
 
 ### Done as of 2026-09-18
 

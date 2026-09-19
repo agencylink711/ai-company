@@ -176,6 +176,14 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-19, part 2 — SEO/analytics session)
+
+- Landing statically prerendered per locale (was dynamic: server-side Clerk `<Show>` in `BuildCta` — now `"use client"`; note `<SignedOut>` doesn't exist in this Clerk version, `<Show>` works client-side). Edge-cached: `x-vercel-cache: HIT`, HTML 1212→682ms throttled, LCP render delay 1432→824ms.
+- Fonts: Geist_Mono removed (unused), JetBrains_Mono scoped to dashboard layout (landing preloads 2→2 woff2, dashboard mono re-anchored via `font-mono` on the dashboard div).
+- First-party analytics live: `pageviews` table + `/api/analytics/track` + `/admin/analytics` (superuser-only). Verified end-to-end with a test beacon.
+- GSC/Bing webmaster cards + GA4 built, env-gated, unconfigured until the user adds keys (docs/webmaster-analytics.md).
+- IndexNow: key file live at `/f254b45f92fd1dfa46ec282a2de09606.txt`; 10 launch URLs submitted to api.indexnow.org (HTTP 202) — reaches Bing/Yandex/Seznam/Naver without any account.
+
 ## Launch log (2026-09-19)
 
 - **Sign-in identity fix**: first prod Clerk sign-in fell back to `FALLBACK_USER` (Free/200/no companies) — new prod Clerk ID collided with the existing users row's unique email on the shared Neon DB. Fixed by swapping `users."clerkId"` to the prod ID (`user_3JXSM8BsfWl2NCs70fn6TIB9MfM`) and resetting Vercel `DATABASE_URL` (Production) to that Neon URL + redeploy. All user data preserved; backup taken first. Note: dev/prod now share one DB and the row belongs to prod Clerk — localhost sign-in for this email falls back (harmless). Vercel Secrets are write-only; Preview `DATABASE_URL` must be re-added via dashboard (CLI needs a non-main branch).
