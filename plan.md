@@ -251,4 +251,15 @@ A full-stack SaaS platform where users can create personalized AI agents using n
 4. **Stripe billing** (plans/credits/webhooks → writes `users.plan` consumed by the skill/tool limits) — implementation plan ready in `docs/billing.md`; needs a Stripe test-mode account + keys.
 5. **Browserbase live verification** — code built and env-gated; first real run needs `BROWSERBASE_API_KEY` set (placeholder in `.env.local`).
 6. **Analytics follow-ups (optional)** — analytics retention/cleanup job for `pageviews`; per-tenant analytics later (today's build is instance-level, superuser-only); GA4 needs `NEXT_PUBLIC_GA_MEASUREMENT_ID` set to activate.
-7. **Vercel Pro upgrade** — switch when revenue starts (Hobby is non-commercial; plan switch, not migration).
+7. ~~**Vercel Pro upgrade**~~ — switch when revenue starts (Hobby is non-commercial; plan switch, not migration).
+
+### GA4 decision (2026-09-20)
+
+User accepted recommendation to **skip GA4** for now — first-party `/admin/analytics` (+ GSC/Bing cards) covers launch needs; GA4 would add cookie/consent surface (GDPR-relevant for the German market) with no launch-blocking benefit. To activate later if wanted: set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel + redeploy (`GaScript` component is already env-gated and wired).
+
+### Next session (2026-09-21): Stripe billing
+
+- Plan ready in `docs/billing.md`; skill available (`.opencode/skill/stripe-billing/`).
+- Needs: Stripe test-mode account + keys (user creates account, then CLI handles the rest); plans/credits/webhooks → writes `users.plan` consumed by the existing skill/tool limits.
+- Preconditions 1–5 (Resend, smoke, GSC/Bing, Preview env vars, brand) all ✅ — nothing blocking.
+- CDP-attach browser method available if any OAuth/dashboard steps are needed (see AGENTS.md Status).

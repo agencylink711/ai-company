@@ -176,6 +176,12 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-20, part 6 — session close)
+
+- **GA4: skipped by user decision** (2026-09-20) — first-party analytics + GSC/Bing cards suffice; GA4 adds a cookie/consent surface with no launch-blocking value. Revisit if paid campaigns start: set `NEXT_PUBLIC_GA_MEASUREMENT_ID` + redeploy.
+- Launch steps 1–4 complete. Cleanup backlog: quiet Inngest signing-key rotation; delete the orphaned first GSC SA key (id `27a39f31661863187c10a6bbf26fd54accf230b1`, its JSON was never persisted); optional `INNGEST_SIGNING_KEY_FALLBACK` removal in Vercel; Preview env var duplicates in the Vercel dashboard? (API-created vars only target Preview — no duplicates).
+- Next session: **Stripe billing** (docs/billing.md; user brings test-mode keys).
+
 ## Launch log (2026-09-20, part 5 — Preview env vars done via Vercel API)
 
 - All 8 vars (`DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `GSC_SERVICE_ACCOUNT_EMAIL`, `GSC_PRIVATE_KEY`, `GSC_SITE_URL`, `BING_WEBMASTER_API_KEY`, `BING_SITE_URL`) now exist for the **Preview** target — verified via the env list API.
