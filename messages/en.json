@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "ACR: Hire a full team of AI employees on day one",
-    "description": "ACR interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes."
+    "title": "RunKilo: Hire a full team of AI employees on day one",
+    "description": "RunKilo interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes."
   },
   "common": {
     "approve": "Approve",
@@ -41,12 +41,12 @@
     "hero": {
       "badge": "Now in public beta",
       "title": "Hire a full team of AI employees on day one",
-      "subtitle": "ACR interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes.",
+      "subtitle": "RunKilo interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes.",
       "ctaSecondary": "See how it works",
       "note": "Free to start. No credit card required."
     },
     "preview": {
-      "ariaLabel": "Preview of the ACR dashboard showing an AI team overview",
+      "ariaLabel": "Preview of the RunKilo dashboard showing an AI team overview",
       "orgName": "Acme Inc.",
       "navDashboard": "Dashboard",
       "navAgents": "Agents",
@@ -85,14 +85,15 @@
       "s1t": "Tell us about your business",
       "s1d": "A short AI-guided interview captures what your company does, your goals, and how you like to work.",
       "s2t": "AI designs your org chart",
-      "s2d": "ACR drafts a tailored structure with a board, departments, and roles, each with its own objectives and instructions.",
+      "s2d": "RunKilo drafts a tailored structure with a board, departments, and roles, each with its own objectives and instructions.",
       "s3t": "Hire your team and go",
       "s3d": "Hire the whole team or pick individual agents. Chat with them, delegate work, and watch runs in real time."
     },
     "features": {
-      "titlePre": "Everything a ",
-      "titleCompound": "one-person",
-      "titlePost": " company needs",
+      "titlePre": "Everything ",
+      "titleCompound": "an enterprise",
+      "titleCompound2": "and a one-person company",
+      "titlePost": " needs",
       "subtitle": "A full team, without the payroll.",
       "f1t": "Tailored org charts",
       "f1d": "Every team is designed around your actual business, not generic departments from a textbook.",
@@ -140,10 +141,10 @@
     },
     "faq": {
       "title": "Frequently asked questions",
-      "q1": "What exactly is ACR?",
-      "a1": "ACR builds and staffs a complete AI company around your business. A short interview captures what you do, ACR designs the org chart, and AI agents are hired into every role. You manage the team through chat and approve important actions yourself.",
+      "q1": "What exactly is RunKilo?",
+      "a1": "RunKilo builds and staffs a complete AI company around your business. A short interview captures what you do, RunKilo designs the org chart, and AI agents are hired into every role. You manage the team through chat and approve important actions yourself.",
       "q2": "Do I need technical skills?",
-      "a2": "No. If you can describe your business in a conversation, you can run an AI company. ACR handles the setup, and agents ask you plain-language questions whenever they need direction.",
+      "a2": "No. If you can describe your business in a conversation, you can run an AI company. RunKilo handles the setup, and agents ask you plain-language questions whenever they need direction.",
       "q3": "What are credits?",
       "a3": "Credits are what agents consume when they work. Every plan includes a monthly allowance, and heavier workloads use more credits. You can always see usage before you spend it.",
       "q4": "Can agents use my business tools?",
@@ -156,7 +157,7 @@
       "subtitle": "Answer five questions today and have a full team working for you tomorrow."
     },
     "footer": {
-      "desc": "ACR builds and runs AI companies for founders.",
+      "desc": "RunKilo builds and runs AI companies for founders.",
       "product": "Product",
       "productHowItWorks": "How it works",
       "productFeatures": "Features",
@@ -167,7 +168,7 @@
       "resourceTemplates": "Templates",
       "resourceFaq": "FAQ",
       "contact": "Contact",
-      "rights": "© 2026 ACR. All rights reserved.",
+      "rights": "© 2026 RunKilo. All rights reserved.",
       "beta": "Public beta"
     }
   },
@@ -498,7 +499,7 @@
     "perAgentLimits": "Per-agent limits on your plan ({plan}): {skills} skills · {tools} tools",
     "planSuperuser": "superuser",
     "meta": {
-      "description": "Browse the ACR skills catalog: 88 ready-made skills across 10 categories, from sales outreach to financial analysis, that you can give to any AI employee."
+      "description": "Browse the RunKilo skills catalog: 88 ready-made skills across 10 categories, from sales outreach to financial analysis, that you can give to any AI employee."
     }
   }
 }

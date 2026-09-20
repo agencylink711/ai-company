@@ -132,7 +132,8 @@ export function Features() {
         <div className="lp-section-head">
           <h2 id="feat-h2">
             {t("titlePre")}
-            <span className="lp-nowrap">{t("titleCompound")}</span>
+            <span className="lp-nowrap">{t("titleCompound")}</span>{" "}
+            <span className="lp-nowrap">{t("titleCompound2")}</span>
             {t("titlePost")}
           </h2>
           <p className="lp-sub">{t("subtitle")}</p>

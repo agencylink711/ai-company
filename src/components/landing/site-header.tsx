@@ -16,7 +16,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   return (
     <header className="lp-header">
       <div className="lp-wrap lp-header-inner">
-        <a className="lp-logo" href="#" title="ACR, AI Company Runner">
+        <a className="lp-logo" href="#" title="RunKilo, AI Company Runner">
           <span className="lp-logo-mark" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 21V6l6-3v18" />
@@ -26,7 +26,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
             </svg>
           </span>
           <span className="lp-logo-word">
-            <b>ACR</b>
+            <b>RunKilo</b>
             <span>AI Company Runner</span>
           </span>
         </a>

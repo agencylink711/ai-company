@@ -37,7 +37,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: {
       default: t("title"),
-      template: "%s | ACR",
+      template: "%s | RunKilo",
     },
     description: t("description"),
     alternates: {
@@ -46,7 +46,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: "ACR",
+      siteName: "RunKilo",
       url: SITE_URL + localePath(locale),
       locale,
       title: t("title"),

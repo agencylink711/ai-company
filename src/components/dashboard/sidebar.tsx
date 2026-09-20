@@ -72,7 +72,7 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
     <aside className="flex w-64 shrink-0 flex-col border-r bg-card">
       <div className="flex items-center gap-2 border-b px-5 py-4">
         <CreditCard className="size-5 text-primary" />
-        <span className="font-semibold tracking-tight">ACR</span>
+        <span className="font-semibold tracking-tight">RunKilo</span>
         <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground capitalize">
           {user.isSuperuser
             ? t("plan.superuser")

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "ACR : Embauchez une équipe complète d'employés IA dès le premier jour",
-    "description": "ACR vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes."
+    "title": "RunKilo : Embauchez une équipe complète d'employés IA dès le premier jour",
+    "description": "RunKilo vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes."
   },
   "common": {
     "approve": "Approuver",
@@ -41,12 +41,12 @@
     "hero": {
       "badge": "Bêta publique",
       "title": "Engagez une équipe complète d'employés IA dès le premier jour",
-      "subtitle": "ACR vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes.",
+      "subtitle": "RunKilo vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes.",
       "ctaSecondary": "Voir comment ça marche",
       "note": "Gratuit pour commencer. Sans carte bancaire."
     },
     "preview": {
-      "ariaLabel": "Aperçu du tableau de bord ACR montrant une vue d'équipe IA",
+      "ariaLabel": "Aperçu du tableau de bord RunKilo montrant une vue d'équipe IA",
       "orgName": "Acme Inc.",
       "navDashboard": "Tableau de bord",
       "navAgents": "Agents",
@@ -85,13 +85,14 @@
       "s1t": "Parlez-nous de votre entreprise",
       "s1d": "Un court entretien guidé par l'IA capture ce que fait votre entreprise, vos objectifs et votre façon de travailler.",
       "s2t": "L'IA conçoit votre organigramme",
-      "s2d": "ACR propose une structure sur mesure avec un conseil, des départements et des rôles, chacun avec ses objectifs et ses instructions.",
+      "s2d": "RunKilo propose une structure sur mesure avec un conseil, des départements et des rôles, chacun avec ses objectifs et ses instructions.",
       "s3t": "Recrutez votre équipe et lancez-vous",
       "s3d": "Recrutez toute l'équipe ou choisissez des agents. Discutez avec eux, déléguez et suivez les exécutions en temps réel."
     },
     "features": {
-      "titlePre": "Tout ce dont une entreprise ",
-      "titleCompound": "unipersonnelle",
+      "titlePre": "Tout ce dont ",
+      "titleCompound": "une entreprise",
+      "titleCompound2": "et une société unipersonnelle",
       "titlePost": " a besoin",
       "subtitle": "Une équipe complète, sans la masse salariale.",
       "f1t": "Organigrammes sur mesure",
@@ -140,10 +141,10 @@
     },
     "faq": {
       "title": "Questions fréquentes",
-      "q1": "Qu'est-ce qu'ACR exactement ?",
-      "a1": "ACR construit et recrute une entreprise IA complète autour de votre activité. Un court entretien capture ce que vous faites, ACR conçoit l'organigramme et des agents IA sont recrutés dans chaque rôle. Vous pilotez l'équipe par le chat et approuvez vous-même les actions importantes.",
+      "q1": "Qu'est-ce que RunKilo exactement ?",
+      "a1": "RunKilo construit et recrute une entreprise IA complète autour de votre activité. Un court entretien capture ce que vous faites, RunKilo conçoit l'organigramme et des agents IA sont recrutés dans chaque rôle. Vous pilotez l'équipe par le chat et approuvez vous-même les actions importantes.",
       "q2": "Faut-il des compétences techniques ?",
-      "a2": "Non. Si vous pouvez décrire votre activité dans une conversation, vous pouvez diriger une entreprise IA. ACR s'occupe de la configuration, et les agents vous posent des questions en langage naturel dès qu'ils ont besoin de directives.",
+      "a2": "Non. Si vous pouvez décrire votre activité dans une conversation, vous pouvez diriger une entreprise IA. RunKilo s'occupe de la configuration, et les agents vous posent des questions en langage naturel dès qu'ils ont besoin de directives.",
       "q3": "Que sont les crédits ?",
       "a3": "Les crédits sont ce que les agents consomment quand ils travaillent. Chaque formule inclut un quota mensuel, et les charges plus lourdes consomment plus de crédits. Vous voyez toujours l'usage avant de dépenser.",
       "q4": "Les agents peuvent-ils utiliser mes outils ?",
@@ -156,7 +157,7 @@
       "subtitle": "Répondez à cinq questions aujourd'hui, et demain une équipe complète travaille pour vous."
     },
     "footer": {
-      "desc": "ACR construit et pilote des entreprises IA pour les fondateurs.",
+      "desc": "RunKilo construit et pilote des entreprises IA pour les fondateurs.",
       "product": "Produit",
       "productHowItWorks": "Comment ça marche",
       "productFeatures": "Fonctionnalités",
@@ -167,7 +168,7 @@
       "resourceTemplates": "Modèles",
       "resourceFaq": "FAQ",
       "contact": "Contact",
-      "rights": "© 2026 ACR. Tous droits réservés.",
+      "rights": "© 2026 RunKilo. Tous droits réservés.",
       "beta": "Bêta publique"
     }
   },
@@ -498,7 +499,7 @@
     "perAgentLimits": "Limites par agent selon votre plan ({plan}) : {skills} compétences · {tools} outils",
     "planSuperuser": "superutilisateur",
     "meta": {
-      "description": "Parcourez le catalogue de competences ACR : 88 competences pretes a l'emploi dans 10 categories, de la prospection commerciale a l'analyse financiere, a confier a n'importe quel employe IA."
+      "description": "Parcourez le catalogue de competences RunKilo : 88 competences pretes a l'emploi dans 10 categories, de la prospection commerciale a l'analyse financiere, a confier a n'importe quel employe IA."
     }
   }
 }

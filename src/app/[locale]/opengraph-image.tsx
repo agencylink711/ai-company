@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 
-export const alt = "ACR: AI Company Runner";
+export const alt = "RunKilo: AI Company Runner";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -12,7 +12,7 @@ export default async function OpenGraphImage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  const title = t("title").replace(/^ACR[:\s]*/, "");
+  const title = t("title").replace(/^RunKilo[:\s]*/, "");
 
   return new ImageResponse(
     (
@@ -45,7 +45,7 @@ export default async function OpenGraphImage({
           >
             A
           </div>
-          <div style={{ fontSize: 32, color: "#14161A", fontWeight: 600 }}>ACR</div>
+          <div style={{ fontSize: 32, color: "#14161A", fontWeight: 600 }}>RunKilo</div>
         </div>
         <div
           style={{

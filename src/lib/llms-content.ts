@@ -11,13 +11,13 @@ export function buildLlmsTxt(t: T): string {
     .map((l) => `${SITE_URL}${localePath(l)}`)
     .join(" | ");
 
-  return `# ACR (AI Company Runner)
+  return `# RunKilo (AI Company Runner)
 
 > ${t("landing.hero.title")}. ${t("meta.description")}
 
 Product site: ${SITE_URL}${localePath("en")} (also in French, Spanish, German: ${otherLocales})
 
-ACR interviews a business owner about their company, then generates and staffs a complete team of AI employees: an org chart with a board, managers, and specialists who chat, use business tools (Gmail, Slack, Telegram, Notion and more), and run scheduled background jobs with owner approvals.
+RunKilo interviews a business owner about their company, then generates and staffs a complete team of AI employees: an org chart with a board, managers, and specialists who chat, use business tools (Gmail, Slack, Telegram, Notion and more), and run scheduled background jobs with owner approvals.
 
 ## Pages
 
@@ -51,7 +51,7 @@ export function buildLlmsFullTxt(t: T): string {
   const how = (n: number) => `${t(`landing.howItWorks.s${n}t`)}: ${t(`landing.howItWorks.s${n}d`)}`;
   const feat = (n: number) => `- ${t(`landing.features.f${n}t`)}: ${t(`landing.features.f${n}d`)}`;
 
-  return `# ACR (AI Company Runner) — full content
+  return `# RunKilo (AI Company Runner) — full content
 
 ## What it is
 

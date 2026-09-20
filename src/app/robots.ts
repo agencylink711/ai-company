@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-url";
 
 /**
- * AI crawlers explicitly allowed so ACR content can be retrieved, cited, and
+ * AI crawlers explicitly allowed so RunKilo content can be retrieved, cited, and
  * quoted by AI search engines and assistants (ChatGPT Search, Claude, Gemini,
  * Perplexity, ...) and by coding agents that fetch site content.
  */

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "ACR: Stellen Sie ein komplettes Team aus KI-Mitarbeitern ab Tag eins ein",
-    "description": "ACR interviewt Sie zu Ihrem Unternehmen, entwirft und besetzt dann eine komplette KI-Firma, mit Vorstand, Managern und Spezialisten, in Minuten einsatzbereit."
+    "title": "RunKilo: Stellen Sie ein komplettes Team aus KI-Mitarbeitern ab Tag eins ein",
+    "description": "RunKilo interviewt Sie zu Ihrem Unternehmen, entwirft und besetzt dann eine komplette KI-Firma, mit Vorstand, Managern und Spezialisten, in Minuten einsatzbereit."
   },
   "common": {
     "approve": "Genehmigen",
@@ -41,12 +41,12 @@
     "hero": {
       "badge": "Jetzt in der öffentlichen Beta",
       "title": "Stellen Sie ab Tag eins ein komplettes KI-Team ein",
-      "subtitle": "ACR interviewt Sie zu Ihrem Unternehmen, entwirft und besetzt dann eine komplette KI-Firma, mit Vorstand, Managern und Spezialisten, in Minuten einsatzbereit.",
+      "subtitle": "RunKilo interviewt Sie zu Ihrem Unternehmen, entwirft und besetzt dann eine komplette KI-Firma, mit Vorstand, Managern und Spezialisten, in Minuten einsatzbereit.",
       "ctaSecondary": "So funktioniert es",
       "note": "Kostenlos starten. Keine Kreditkarte erforderlich."
     },
     "preview": {
-      "ariaLabel": "Vorschau des ACR-Dashboards mit Übersicht des KI-Teams",
+      "ariaLabel": "Vorschau des RunKilo-Dashboards mit Übersicht des KI-Teams",
       "orgName": "Acme Inc.",
       "navDashboard": "Dashboard",
       "navAgents": "Agents",
@@ -85,14 +85,15 @@
       "s1t": "Erzählen Sie von Ihrem Unternehmen",
       "s1d": "Ein kurzes KI-gestütztes Interview erfasst, was Ihr Unternehmen tut, Ihre Ziele und wie Sie arbeiten.",
       "s2t": "Die KI entwirft Ihr Organigramm",
-      "s2d": "ACR erstellt eine maßgeschneiderte Struktur mit Vorstand, Abteilungen und Rollen, jeweils mit eigenen Zielen und Anweisungen.",
+      "s2d": "RunKilo erstellt eine maßgeschneiderte Struktur mit Vorstand, Abteilungen und Rollen, jeweils mit eigenen Zielen und Anweisungen.",
       "s3t": "Team einstellen und loslegen",
       "s3d": "Stellen Sie das ganze Team ein oder wählen Sie einzelne Agents. Chatten Sie, delegieren Sie Arbeit und verfolgen Sie Runs in Echtzeit."
     },
     "features": {
-      "titlePre": "Alles, was ein ",
-      "titleCompound": "Ein-Personen",
-      "titlePost": "-Unternehmen braucht",
+      "titlePre": "Alles, was ",
+      "titleCompound": "ein Unternehmen",
+      "titleCompound2": "und ein Ein-Personen-Unternehmen",
+      "titlePost": " braucht",
       "subtitle": "Ein komplettes Team, ohne die Lohnkosten.",
       "f1t": "Maßgeschneiderte Organigramme",
       "f1d": "Jedes Team wird für Ihr tatsächliches Geschäft entworfen, keine generischen Standardabteilungen.",
@@ -140,10 +141,10 @@
     },
     "faq": {
       "title": "Häufige Fragen",
-      "q1": "Was genau ist ACR?",
-      "a1": "ACR baut und besetzt eine komplette KI-Firma rund um Ihr Geschäft. Ein kurzes Interview erfasst, was Sie tun, ACR entwirft das Organigramm und KI-Agents werden in jede Rolle eingestellt. Sie führen das Team per Chat und geben wichtige Aktionen selbst frei.",
+      "q1": "Was genau ist RunKilo?",
+      "a1": "RunKilo baut und besetzt eine komplette KI-Firma rund um Ihr Geschäft. Ein kurzes Interview erfasst, was Sie tun, RunKilo entwirft das Organigramm und KI-Agents werden in jede Rolle eingestellt. Sie führen das Team per Chat und geben wichtige Aktionen selbst frei.",
       "q2": "Brauche ich technische Kenntnisse?",
-      "a2": "Nein. Wenn Sie Ihr Geschäft in einem Gespräch beschreiben können, können Sie eine KI-Firma führen. ACR übernimmt die Einrichtung, und Agents stellen Ihnen Fragen in natürlicher Sprache, wenn sie Richtung brauchen.",
+      "a2": "Nein. Wenn Sie Ihr Geschäft in einem Gespräch beschreiben können, können Sie eine KI-Firma führen. RunKilo übernimmt die Einrichtung, und Agents stellen Ihnen Fragen in natürlicher Sprache, wenn sie Richtung brauchen.",
       "q3": "Was sind Credits?",
       "a3": "Credits verbrauchen Agents bei der Arbeit. Jeder Plan enthält ein monatliches Kontingent, und größere Workloads verbrauchen mehr. Sie sehen die Nutzung immer, bevor Sie sie ausgeben.",
       "q4": "Können Agents meine Geschäftstools nutzen?",
@@ -156,7 +157,7 @@
       "subtitle": "Beantworten Sie heute fünf Fragen, und morgen arbeitet ein komplettes Team für Sie."
     },
     "footer": {
-      "desc": "ACR baut und führt KI-Firmen für Gründer.",
+      "desc": "RunKilo baut und führt KI-Firmen für Gründer.",
       "product": "Produkt",
       "productHowItWorks": "So funktioniert es",
       "productFeatures": "Funktionen",
@@ -167,7 +168,7 @@
       "resourceTemplates": "Vorlagen",
       "resourceFaq": "FAQ",
       "contact": "Kontakt",
-      "rights": "© 2026 ACR. Alle Rechte vorbehalten.",
+      "rights": "© 2026 RunKilo. Alle Rechte vorbehalten.",
       "beta": "Öffentliche Beta"
     }
   },
@@ -498,7 +499,7 @@
     "perAgentLimits": "Limits pro Agent in deinem Tarif ({plan}): {skills} Fähigkeiten · {tools} Tools",
     "planSuperuser": "Superuser",
     "meta": {
-      "description": "Entdecken Sie den ACR-Skills-Katalog: 88 fertige Skills in 10 Kategorien, von Vertriebsakquise bis Finanzanalyse, fuer jeden KI-Mitarbeiter."
+      "description": "Entdecken Sie den RunKilo-Skills-Katalog: 88 fertige Skills in 10 Kategorien, von Vertriebsakquise bis Finanzanalyse, fuer jeden KI-Mitarbeiter."
     }
   }
 }
