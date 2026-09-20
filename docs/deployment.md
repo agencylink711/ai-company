@@ -176,6 +176,13 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-20, part 2 — smoke test §8 via CDP-attached browser)
+
+- Full §8 checklist **PASSED on prod** (https://www.runkilo.com), driven by Playwright attached to the user's real Brave over CDP (see AGENTS.md Status for the recipe; scripts in `scripts/smoke/`): landing ×4 locales (200, edge HIT, localized h1s) → Google sign-in → dashboard (both orgs, superuser ∞, Analytics entry) → new org "Launch Test" via templates + AI interview (Accounting & Finance template, 5 depts, 7 agents hired) → agent chat with Clara → `TELEGRAM_SEND_MESSAGE` approval gate → inline Approve → tool "— done" (real Telegram DM delivered) → approval email from Resend `RunKilo <no-reply@runkilo.com>` **delivered** to owner Gmail → integrations show 5 Active toolkits (gmail/slack/telegram/googledrive/googlesheets) → Runs page shows today's 06:00+07:00 UTC completed runs (Inngest sweep working on prod) → org switcher, /skills, ops dashboard, /admin/analytics all render.
+- Composio connection path on prod verified by execution (Telegram tool ran through the shared DB's active `toolConnections`); Gmail's Connect OAuth itself wasn't re-exercised (already Active — same mechanics as the Telegram execution).
+- Minor observation: the model issued two identical approval requests in one chat (2 emails, 2 DMs; one approvals row left `pending`). Not a blocker; revisit if it recurs.
+- Smoke-test artifacts: `scripts/smoke/*.mjs` + `screenshots/smoke/` (git-ignored). Throwaway "Launch Test" org to be deleted from DB after the session (schedules would fire daily otherwise).
+
 ## Launch log (2026-09-20, part 1 — Resend)
 
 - Domain `runkilo.com` added in Resend; DNS **auto-configured via Resend's Cloudflare OAuth flow** ("Auto configure" button — same pattern as Clerk's Domain Connect, preferred over manual record entry). Records created, all DNS-only: `rsend` + `send` CNAMEs → `forge.rmta.net` (SPF/bounce) + `resend._domainkey` TXT (DKIM). No `_dmarc` apex record — auto-configure skips it and verification doesn't require it. Cloudflare's "email cannot reach @runkilo.com" notice is a generic MX suggestion — ignored (sending-only use case).
