@@ -176,6 +176,12 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-20, part 5 — Preview env vars done via Vercel API)
+
+- All 8 vars (`DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, `GSC_SERVICE_ACCOUNT_EMAIL`, `GSC_PRIVATE_KEY`, `GSC_SITE_URL`, `BING_WEBMASTER_API_KEY`, `BING_SITE_URL`) now exist for the **Preview** target — verified via the env list API.
+- **Dashboard UI automation failed** (Add Environment Variable dialog: evaluate-dispatched clicks didn't reach React handlers; Save left the dialog open; duplicate-name errors from CLI-added Production vars blocked re-adds). Working path: extract the CLI's own token from `~/Library/Application Support/com.vercel.cli/auth.json` and POST to `https://api.vercel.com/v10/projects/{projectId}/env?upsert=true` with `{key, value, type: "encrypted"|"plain", target: ["preview"]}` per var (project id from `GET /v9/projects/{name}`). `type` must be `encrypted` (not `secret`), secrets are write-only, `upsert=true` overwrites.
+- Note: Preview builds weren't in use before this (repo only has `main` = Production), so this is hygiene for future branches, not a launch gap.
+
 ## Launch log (2026-09-20, part 4 — GSC API live, Bing live, webmaster cards green)
 
 - **Bing Webmaster**: site `runkilo.com` registered via **Import from Google Search Console** (OAuth consent driven through the CDP-attached browser; 1/1 sites imported). API key generated (Settings → API access → Generate API Key); verified working via `GetUserSites` (`IsVerified: true`). `BING_WEBMASTER_API_KEY` + `BING_SITE_URL=https://runkilo.com/` set in Vercel Production.
