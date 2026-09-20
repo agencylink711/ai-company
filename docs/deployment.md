@@ -176,6 +176,15 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-20, part 4 — GSC API live, Bing live, webmaster cards green)
+
+- **Bing Webmaster**: site `runkilo.com` registered via **Import from Google Search Console** (OAuth consent driven through the CDP-attached browser; 1/1 sites imported). API key generated (Settings → API access → Generate API Key); verified working via `GetUserSites` (`IsVerified: true`). `BING_WEBMASTER_API_KEY` + `BING_SITE_URL=https://runkilo.com/` set in Vercel Production.
+- **GSC service account**: `gsc-readonly@runkilo.iam.gserviceaccount.com` created in project `runkilo` (fully automated via CDP-attached browser; note: **wrong Google account pitfall** — console.developers.google.com defaulted to pete4aws@gmail.com which lacks 2SV; must switch account / use `authuser=1`). JSON key download initially never landed in ~/Downloads (Brave) — worked after `Browser.setDownloadBehavior` over CDP to a controlled tmp dir; a second key was created this way (first key exists but its JSON was never persisted — harmless, can be deleted in console). SA added as GSC user with **Restricted** permission (via Users and permissions → row ⋮ menu).
+- **Search Console API had to be enabled** for the project (console → API library → Enable) — otherwise the JWT exchange works but the data API returns 403 "has not been used in project".
+- **`GSC_SITE_URL` gotcha**: for a **domain property** it must be `sc-domain:runkilo.com` (the URL form `https://www.runkilo.com/` only fits URL-prefix properties). CLI `vercel env add` fails if the var already exists — `vercel env rm` then re-add (values are write-only, no edit).
+- Result: both cards on `/admin/analytics` render live data sections — GSC "Top queries, last 28 days — 0 clicks / 0 impressions" (correct for a fresh property), Bing awaiting first data. Full end-to-end auth chain (JWT RS256 → token → data API) verified.
+- Still pending: Preview env vars via Vercel dashboard (`DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, optionally `GSC_*`/`BING_*`).
+
 ## Launch log (2026-09-20, part 3 — GSC verified + sitemap; rebrand shipped; Bing + GCP service account pending user)
 
 - **Google Search Console**: domain property `sc-domain:runkilo.com` created and **verified** — automated end-to-end via the CDP-attached browser (GSC → Add property → Domain → runkilo.com → START VERIFICATION → Cloudflare Domain Connect consent popup → Authorize; TXT `google-site-verification=cMnflhkM_Dy4nD86-mDjL5OH7wWzaWUwMG141VmIxmE` confirmed live via `dig`). Sitemap `https://www.runkilo.com/sitemap.xml` submitted (initial "Couldn't fetch" status is normal; Google retries within ~a day).
