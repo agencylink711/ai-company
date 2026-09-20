@@ -176,6 +176,13 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-20, part 1 — Resend)
+
+- Domain `runkilo.com` added in Resend; DNS **auto-configured via Resend's Cloudflare OAuth flow** ("Auto configure" button — same pattern as Clerk's Domain Connect, preferred over manual record entry). Records created, all DNS-only: `rsend` + `send` CNAMEs → `forge.rmta.net` (SPF/bounce) + `resend._domainkey` TXT (DKIM). No `_dmarc` apex record — auto-configure skips it and verification doesn't require it. Cloudflare's "email cannot reach @runkilo.com" notice is a generic MX suggestion — ignored (sending-only use case).
+- "Enable Receiving" left OFF (inbound parse webhooks — not needed for notify-only; would add MX records changing mail routing).
+- Verified green same morning. `RESEND_API_KEY` + `EMAIL_FROM` (`RunKilo <no-reply@runkilo.com>`) set in Vercel **Production** via CLI and redeployed green (50s), aliased to www.runkilo.com.
+- **CLI gotcha**: `vercel env add X preview` fails when piped a value — the CLI reads the whole stdin as the value ("Value contains newlines") and then prompts "Git branch?" interactively; `main` is rejected ("Cannot set Production Branch for a Preview Environment Variable"). Preview vars must be added via the **dashboard** — batched with the Preview `DATABASE_URL` re-add during the GSC/Bing session (step 3).
+
 ## Launch log (2026-09-19, part 2 — SEO/analytics session)
 
 - Landing statically prerendered per locale (was dynamic: server-side Clerk `<Show>` in `BuildCta` — now `"use client"`; note `<SignedOut>` doesn't exist in this Clerk version, `<Show>` works client-side). Edge-cached: `x-vercel-cache: HIT`, HTML 1212→682ms throttled, LCP render delay 1432→824ms.
@@ -187,7 +194,7 @@ npm run db:seed                # org_templates
 ## Launch log (2026-09-19)
 
 - **Sign-in identity fix**: first prod Clerk sign-in fell back to `FALLBACK_USER` (Free/200/no companies) — new prod Clerk ID collided with the existing users row's unique email on the shared Neon DB. Fixed by swapping `users."clerkId"` to the prod ID (`user_3JXSM8BsfWl2NCs70fn6TIB9MfM`) and resetting Vercel `DATABASE_URL` (Production) to that Neon URL + redeploy. All user data preserved; backup taken first. Note: dev/prod now share one DB and the row belongs to prod Clerk — localhost sign-in for this email falls back (harmless). Vercel Secrets are write-only; Preview `DATABASE_URL` must be re-added via dashboard (CLI needs a non-main branch).
-- Remaining: Resend domain verify + `RESEND_API_KEY`/`EMAIL_FROM` (§5) → smoke test §8 → post-launch: quiet Inngest key rotation, Google Search Console + Bing registration, optional `INNGEST_SIGNING_KEY_FALLBACK` cleanup in Vercel.
+- Remaining: smoke test §8 → GSC + Bing registration → post-launch: quiet Inngest key rotation, optional `INNGEST_SIGNING_KEY_FALLBACK` cleanup in Vercel, Preview env vars (`DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`) via dashboard. (Resend done 2026-09-20 — see launch log part 1.)
 
 ## Launch log (2026-09-18)
 
@@ -196,4 +203,4 @@ npm run db:seed                # org_templates
 - Signing key rotated (old deleted, new verified via signed probe); `INNGEST_SIGNING_KEY_FALLBACK` still holds the dead old key — harmless.
 - Custom domain live: https://www.runkilo.com canonical, apex 308→www (Cloudflare DNS-only CNAMEs `@`+`www` → `dd959f8957245371.vercel-dns-017.com`); `NEXT_PUBLIC_APP_URL=https://www.runkilo.com` in Vercel (Production+Preview).
 - Clerk production instance fully configured: Google OAuth custom credentials (Google Cloud project `runkilo`, OAuth client "Clerk RunKilo", redirect `https://clerk.runkilo.com/v1/oauth_callback`; Google-wide 2SV/MFA was mandatory for Console access); domain verified via Clerk "Configure automatically" Cloudflare Domain Connect — 5/5 records (clerk, accounts, clkmail, 2× DKIM); SSL was "Issuing" at close. `pk_live_`/`sk_live_` swapped into Vercel env vars (delete+recreate — editing an existing write-only Secret silently no-ops on Save) and redeployed green.
-- Remaining: Resend domain verify + `RESEND_API_KEY`/`EMAIL_FROM` (§5) → smoke test §8 → post-launch: quiet Inngest key rotation, Google Search Console + Bing registration, optional `INNGEST_SIGNING_KEY_FALLBACK` cleanup in Vercel.
+- Remaining: smoke test §8 → GSC + Bing registration → post-launch: quiet Inngest key rotation, optional `INNGEST_SIGNING_KEY_FALLBACK` cleanup in Vercel, Preview env vars (`DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM`) via dashboard. (Resend done 2026-09-20 — see launch log part 1.)
