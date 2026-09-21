@@ -4,7 +4,8 @@ import { SITE_URL, localePath } from "@/lib/site-url";
 const FAQ_COUNT = 5;
 const PLANS = [
   { name: "Starter", price: "0" },
-  { name: "Pro", price: "29" },
+  { name: "Pro", price: "79" },
+  { name: "Scale", price: "249" },
 ];
 
 /**
@@ -44,7 +45,7 @@ export async function LandingJsonLd({ locale }: { locale: string }) {
           "@type": "Offer",
           name: p.name,
           price: p.price,
-          priceCurrency: "USD",
+          priceCurrency: "EUR",
           url: SITE_URL + localePath(locale),
         })),
       },
