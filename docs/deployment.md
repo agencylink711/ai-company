@@ -176,6 +176,19 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-21, part 7 — quiet Inngest signing-key rotation DONE)
+
+- **Stripe billing deferred by user decision** — build it when approaching the first customers. Agreed decisions recorded in `docs/billing.md` (test mode is free; Pro-only checkout at $29/mo, grant 20 agent + 1,000 usage credits; one Stripe login can serve multiple sites via multiple accounts).
+- **Quiet Inngest signing-key rotation complete** (fully automated via the CDP-attached browser; no screenshots, key values captured via the UI's Copy button → clipboard → protected temp file → Vercel API, temp files shredded after use):
+  1. Inngest Cloud → RunKilo org / Production env → Manage → Signing key page (`/env/production/manage/signing-key`). UI notes: the env-level "Keys" sidebar item is **Event key**; signing key is a separate "Signing key" item. Reveal/Copy are aria-labeled icon buttons (`:has-text()` misses them — use `getByLabel`).
+  2. Copied current key → clicked **Create new signing key** (new key appears inactive with its own Reveal/Copy/Delete) → copied new key.
+  3. Vercel via REST API (`v10/projects/{id}/env?upsert=true`, token from the CLI auth.json): `INNGEST_SIGNING_KEY` = new key, `INNGEST_SIGNING_KEY_FALLBACK` = previous key, both `target: ["production","preview"]`. Gotcha: the old vars existed as **two single-target entries** (production-only + preview-only), so `upsert` 400s with "already exists for the target preview" — delete each entry by **env id** (`DELETE /v9/projects/{id}/env/{envId}?envId={envId}`), then add fresh. This also replaced the dead-key fallback with the still-valid previous key (real rotation grace window) and removed the stale preview-only fallback entry.
+  4. Redeployed (`vercel --prod`), then verified with `scripts/smoke/inngest-handshake-probe.mjs`: signature scheme is `HMAC-SHA256(key_with_prefix_stripped, body + ts)` (prefix regex `^signkey-[\w]+-`), sent as header `x-inngest-signature: t=<sec>&s=<hex>` (query params are NOT accepted by the current SDK — the old probe's query-param method no longer works). Results: new key 200 + `authentication_succeeded` + 3 functions, previous key 200 via fallback, bogus 401.
+  5. Clicked **Rotate key** → confirm popover (No/Rotate) → old key permanently deleted; UI now shows the 21/09 key as "Current key".
+  6. Post-rotation sweep verified: run queued 19:34:34 local → **Completed** 19:35:00; failure rate 0.00% over 1d.
+- Remaining Inngest hygiene: delete the `INNGEST_SIGNING_KEY_FALLBACK` vars in Vercel after a few healthy days (the key it holds is now deleted on Inngest's side but still validates locally). Scripts kept: `inngest-rotate.mjs`, `inngest-handshake-probe.mjs`, `inngest-runs-list.mjs`.
+- Next: GSC SA key cleanup (orphaned id `27a39f31…`) and/or Browserbase activation.
+
 ## Launch log (2026-09-20, part 6 — session close)
 
 - **GA4: skipped by user decision** (2026-09-20) — first-party analytics + GSC/Bing cards suffice; GA4 adds a cookie/consent surface with no launch-blocking value. Revisit if paid campaigns start: set `NEXT_PUBLIC_GA_MEASUREMENT_ID` + redeploy.

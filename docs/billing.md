@@ -1,8 +1,20 @@
 # ACR Billing Implementation Plan (Stripe)
 
-Blocked on: a Stripe account + **test-mode** keys (`STRIPE_SECRET_KEY` with `sk_test_...`,
-`STRIPE_WEBHOOK_SECRET`). Everything below can start the moment they exist. The
-`credit_ledger` schema and free-tier plan limits (skills-catalog) are already live.
+Deferred 2026-09-21 by user decision: build billing when approaching the first
+customers. Agreed decisions so far (test mode is free — Stripe only charges per
+transaction, so the whole build can be done in test mode, going live later is a
+key swap only):
+
+- Checkout **only for Pro** at **$29/month** (matches landing copy Starter/Pro/Agency).
+  `business` (= Agency on landing) stays a manual/sales upgrade.
+- Pro grant: **20 agent credits + 1,000 usage credits** per month (free: 3 + 200).
+- User uses one Stripe login (agencylink711@gmail.com) for multiple websites via
+  multiple Stripe accounts (Gmail `+` aliases for the per-account email).
+
+Blocked on: nothing for test mode — a Stripe account + test-mode keys
+(`STRIPE_SECRET_KEY` with `sk_test_...`, `STRIPE_WEBHOOK_SECRET`). Everything below
+can start the moment they exist. The `credit_ledger` schema and free-tier plan
+limits (skills-catalog) are already live.
 
 Rules (from `.opencode/skill/stripe-billing/SKILL.md`):
 
