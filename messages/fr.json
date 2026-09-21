@@ -144,7 +144,21 @@
       "agencyF1": "Configuration complète dans votre organisation",
       "agencyF2": "Adaptation à vos systèmes existants",
       "agencyF3": "Interlocuteur dédié & modèles personnalisés",
-      "ctaSales": "Contacter l'équipe"
+      "ctaSales": "Contacter l'équipe",
+      "concTitle": "Concierge pour les entreprises qui veulent du clé en main",
+      "concSubtitle": "Notre équipe construit, ajuste et fait tourner votre entreprise IA. Vous choisissez un forfait, nous travaillons.",
+      "pkg1Name": "Kickstart",
+      "pkg1Price": "à partir de 1 900 €",
+      "pkg1Note": "une fois",
+      "pkg1Desc": "Nous construisons votre entreprise IA pour vous : organisation, agents, connexions d'outils et premiers workflows, prête en quelques jours.",
+      "pkg2Name": "Concierge Managed",
+      "pkg2Price": "à partir de 990 €",
+      "pkg2Note": "/mois",
+      "pkg2Desc": "Un interlocuteur dédié ajuste votre équipe : réglages mensuels, nouveaux workflows et support prioritaire.",
+      "pkg3Name": "Concierge Enterprise",
+      "pkg3Price": "à partir de 2 900 €",
+      "pkg3Note": "/mois",
+      "pkg3Desc": "Intégration profonde à vos systèmes existants, modèles d'organisation personnalisés, journées de configuration avec vos équipes et SLA."
     },
     "faq": {
       "title": "Questions fréquentes",

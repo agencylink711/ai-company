@@ -144,7 +144,21 @@
       "agencyF1": "Fertige Einrichtung in Ihrer Organisation",
       "agencyF2": "Anpassung an Ihre bestehenden Systeme",
       "agencyF3": "Fester Ansprechpartner & eigene Vorlagen",
-      "ctaSales": "Vertrieb kontaktieren"
+      "ctaSales": "Vertrieb kontaktieren",
+      "concTitle": "Concierge für Unternehmen, die sich alles abnehmen lassen",
+      "concSubtitle": "Unser Team baut, stimmt ab und betreibt Ihre KI-Firma. Sie wählen ein Paket, wir arbeiten.",
+      "pkg1Name": "Kickstart",
+      "pkg1Price": "ab 1.900 €",
+      "pkg1Note": "einmalig",
+      "pkg1Desc": "Wir bauen Ihre KI-Firma fertig auf: Organisation, Agents, Tool-Verbindungen und erste Workflows, startklar in Tagen.",
+      "pkg2Name": "Concierge Managed",
+      "pkg2Price": "ab 990 €",
+      "pkg2Note": "/Monat",
+      "pkg2Desc": "Ein fester Ansprechpartner hält Ihr Team auf Stand: monatliche Anpassungen, neue Workflows und Priority-Support.",
+      "pkg3Name": "Concierge Enterprise",
+      "pkg3Price": "ab 2.900 €",
+      "pkg3Note": "/Monat",
+      "pkg3Desc": "Tiefe Integration in Ihre bestehenden Systeme, eigene Organisationsvorlagen, Setup-Tage mit Ihrem Team und SLA."
     },
     "faq": {
       "title": "Häufige Fragen",

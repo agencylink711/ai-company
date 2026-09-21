@@ -31,7 +31,7 @@ RunKilo interviews a business owner about their company, then generates and staf
 - Starter: €0/month
 - Pro: €79/month
 - Scale: €249/month
-- Concierge: custom pricing
+- Concierge: custom pricing (packages: Kickstart one-time from €1,900; Concierge Managed from €990/month; Concierge Enterprise from €2,900/month)
 
 ## FAQ
 
@@ -86,7 +86,7 @@ ${t("landing.templates.title")}. ${t("landing.templates.subtitle")}
 - Starter: €0/month
 - Pro: €79/month
 - Scale: €249/month
-- Concierge: custom pricing
+- Concierge: custom pricing (packages: Kickstart one-time from €1,900; Concierge Managed from €990/month; Concierge Enterprise from €2,900/month)
 
 ## Skills catalog
 
