@@ -28,9 +28,10 @@ RunKilo interviews a business owner about their company, then generates and staf
 
 ## Pricing
 
-- Starter: $0/month
-- Pro: $29/month
-- Agency: custom pricing
+- Starter: €0/month
+- Pro: €79/month
+- Scale: €249/month
+- Concierge: custom pricing
 
 ## FAQ
 
@@ -82,9 +83,10 @@ ${t("landing.templates.title")}. ${t("landing.templates.subtitle")}
 
 ## Pricing
 
-- Starter: $0/month
-- Pro: $29/month
-- Agency: custom pricing
+- Starter: €0/month
+- Pro: €79/month
+- Scale: €249/month
+- Concierge: custom pricing
 
 ## Skills catalog
 

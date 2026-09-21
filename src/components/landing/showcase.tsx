@@ -95,6 +95,22 @@ export function Pricing() {
           </div>
 
           <div className="lp-price-card">
+            <h3>{t("scaleName")}</h3>
+            <p className="lp-price-line">
+              <b>{t("scalePrice")}</b>
+              <small> {t("perMonth")}</small>
+            </p>
+            <p className="lp-beta-price">{t("scaleBetaPrice")}</p>
+            <ul className="lp-price-feats">
+              <li><CheckIcon />{t("scaleF1")}</li>
+              <li><CheckIcon />{t("scaleF2")}</li>
+              <li><CheckIcon />{t("scaleF3")}</li>
+              <li><CheckIcon />{t("scaleF4")}</li>
+            </ul>
+            <BuildCta className="lp-btn lp-btn-quiet" />
+          </div>
+
+          <div className="lp-price-card">
             <h3>{t("agencyName")}</h3>
             <p className="lp-price-line">
               <b>{t("agencyPrice")}</b>
@@ -105,7 +121,7 @@ export function Pricing() {
               <li><CheckIcon />{t("agencyF2")}</li>
               <li><CheckIcon />{t("agencyF3")}</li>
             </ul>
-            <a className="lp-btn lp-btn-quiet" href="mailto:hello@acr.dev">
+            <a className="lp-btn lp-btn-quiet" href="mailto:hello@runkilo.com">
               {t("ctaSales")}
             </a>
           </div>

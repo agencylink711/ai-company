@@ -714,9 +714,14 @@
 }
 .landing .lp-price-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
   align-items: stretch;
+}
+@media (max-width: 1240px) {
+  .landing .lp-price-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 .landing .lp-price-card {
   display: flex;
@@ -790,7 +795,7 @@
 .landing .lp-price-card .lp-btn {
   width: 100%;
 }
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .landing .lp-price-grid {
     grid-template-columns: 1fr;
     max-width: 440px;

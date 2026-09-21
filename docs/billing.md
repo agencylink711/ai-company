@@ -5,16 +5,32 @@ customers. Agreed decisions so far (test mode is free — Stripe only charges pe
 transaction, so the whole build can be done in test mode, going live later is a
 key swap only):
 
-- Checkout **only for Pro** at **$29/month** (matches landing copy Starter/Pro/Agency).
-  `business` (= Agency on landing) stays a manual/sales upgrade.
-- Pro grant: **20 agent credits + 1,000 usage credits** per month (free: 3 + 200).
-- User uses one Stripe login (agencylink711@gmail.com) for multiple websites via
-  multiple Stripe accounts (Gmail `+` aliases for the per-account email).
+- **Pricing rework 2026-09-21 (user decision after competitor research)** — EUR,
+  competitor anchor points: Sintra $49–97/mo, Lindy $29.99/$99.99/$199.99 tiers,
+  Relevance AI/Artisan/11x custom-only. New lineup (landing copy updated in all
+  4 locales, keys `scaleName/Price/BetaPrice/F1-4` added):
+  - **Starter €0**: 1 org, 5 agents, 3 agent + 200 usage credits/mo (unchanged).
+  - **Pro €79/mo** (checkout): unlimited orgs/agents, 25 agent + 2,500 usage
+    credits/mo, all integrations.
+  - **Scale €249/mo** (checkout): everything in Pro, 75 agent + 10,000 usage
+    credits/mo, priority support, early access. New plan key `scale` needs
+    entries in `src/lib/skills-catalog.ts` limits (suggest 18 skills / 8 tools,
+  between pro 12/5 and business 25/10).
+  - **Concierge** (custom, from ~€500/mo, "Contact sales" → mailto:hello@runkilo.com —
+    inbox not yet configured; set up Cloudflare Email Routing before go-live):
+    done-for-you setup, adaptation to existing systems, dedicated account
+    manager, custom templates. `business` plan stays its internal name.
+  - **Kickstart one-time packages** (€490 basic / €1,490 premium) — done-for-you
+    onboarding services, sold manually for now; checkout-ready later. Not a DB plan.
+  - Beta: everything €0 (beta pill unchanged); test-mode checkout grants real plans.
+- Stripe account: `agencylink711+stripe-runkilo@gmail.com` (sandbox created);
+  KugelPuls will get `agencylink711+stripe-kugelpuls@gmail.com` — one Gmail login,
+  two separate Stripe accounts (per legal entity).
 
-Blocked on: nothing for test mode — a Stripe account + test-mode keys
-(`STRIPE_SECRET_KEY` with `sk_test_...`, `STRIPE_WEBHOOK_SECRET`). Everything below
-can start the moment they exist. The `credit_ledger` schema and free-tier plan
-limits (skills-catalog) are already live.
+Blocked on: nothing for test mode — the test-mode secret key goes into
+`.env.local` as `STRIPE_SECRET_KEY` (user copies it themselves; also set in
+Vercel Production + Preview when going live or for prod test checkout). The
+`credit_ledger` schema and free-tier plan limits (skills-catalog) are already live.
 
 Rules (from `.opencode/skill/stripe-billing/SKILL.md`):
 

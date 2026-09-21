@@ -178,7 +178,7 @@ npm run db:seed                # org_templates
 
 ## Launch log (2026-09-21, part 7 — quiet Inngest signing-key rotation DONE)
 
-- **Stripe billing deferred by user decision** — build it when approaching the first customers. Agreed decisions recorded in `docs/billing.md` (test mode is free; Pro-only checkout at $29/mo, grant 20 agent + 1,000 usage credits; one Stripe login can serve multiple sites via multiple accounts).
+- **Stripe billing deferred by user decision** — build it when approaching the first customers. Agreed decisions recorded in `docs/billing.md` (reworked 2026-09-21 after competitor research: Pro €79/mo + Scale €249/mo checkout, Concierge custom, Kickstart one-time packages, EUR).
 - **Quiet Inngest signing-key rotation complete** (fully automated via the CDP-attached browser; no screenshots, key values captured via the UI's Copy button → clipboard → protected temp file → Vercel API, temp files shredded after use):
   1. Inngest Cloud → RunKilo org / Production env → Manage → Signing key page (`/env/production/manage/signing-key`). UI notes: the env-level "Keys" sidebar item is **Event key**; signing key is a separate "Signing key" item. Reveal/Copy are aria-labeled icon buttons (`:has-text()` misses them — use `getByLabel`).
   2. Copied current key → clicked **Create new signing key** (new key appears inactive with its own Reveal/Copy/Delete) → copied new key.
