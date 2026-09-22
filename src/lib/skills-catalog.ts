@@ -134,12 +134,14 @@ export const SKILL_CATEGORIES = [
 export const PLAN_SKILL_LIMIT: Record<string, number> = {
   free: 6,
   pro: 12,
+  scale: 18,
   business: 25,
 };
 
 export const PLAN_TOOL_LIMIT: Record<string, number> = {
   free: 2,
   pro: 5,
+  scale: 8,
   business: 10,
 };
 

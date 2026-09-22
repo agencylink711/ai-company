@@ -65,6 +65,13 @@ export const users = pgTable("users", {
   locale: varchar({ length: 5 }).notNull().default("en"),
   agentCredits: integer().notNull().default(3),
   usageCredits: integer().notNull().default(200),
+  stripeCustomerId: varchar({ length: 255 }),
+  createdAt: timestamp().notNull().defaultNow(),
+});
+
+/** Processed Stripe webhook event IDs — dedupe/idempotency for /api/webhooks/stripe. */
+export const stripeEvents = pgTable("stripe_events", {
+  id: varchar({ length: 255 }).primaryKey(),
   createdAt: timestamp().notNull().defaultNow(),
 });
 
@@ -287,3 +294,4 @@ export type ToolConnection = typeof toolConnections.$inferSelect;
 export type Task = typeof tasks.$inferSelect;
 export type Approval = typeof approvals.$inferSelect;
 export type CreditLedgerEntry = typeof creditLedger.$inferSelect;
+export type StripeEvent = typeof stripeEvents.$inferSelect;

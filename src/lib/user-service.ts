@@ -14,6 +14,7 @@ export type DashboardUser = {
   isSuperuser: boolean;
   agentCredits: number;
   usageCredits: number;
+  stripeCustomerId: string | null;
 };
 
 const SUPERUSER_EMAILS = new Set(["agencylink711@gmail.com"]);
@@ -27,6 +28,7 @@ const FALLBACK_USER: DashboardUser = {
   isSuperuser: false,
   agentCredits: 3,
   usageCredits: 200,
+  stripeCustomerId: null,
 };
 
 /** Like getOrCreateDashboardUser but throws when signed out / no email — for server actions that must persist. */
