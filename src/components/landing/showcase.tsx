@@ -53,15 +53,6 @@ export function Pricing() {
           <h2 id="price-h2">{t("title")}</h2>
           <p className="lp-sub">{t("subtitle")}</p>
         </div>
-        <div className="lp-beta-pill">
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 8v4M12 16h.01" />
-            </svg>
-            {t("betaPill")}
-          </span>
-        </div>
         <div className="lp-price-grid">
           <div className="lp-price-card">
             <h3>{t("starterName")}</h3>
@@ -84,7 +75,7 @@ export function Pricing() {
               <b>{t("proPrice")}</b>
               <small> {t("perMonth")}</small>
             </p>
-            <p className="lp-beta-price">{t("proBetaPrice")}</p>
+            <p className="lp-beta-price" aria-hidden="true" />
             <ul className="lp-price-feats">
               <li><CheckIcon />{t("proF1")}</li>
               <li><CheckIcon />{t("proF2")}</li>
@@ -100,7 +91,7 @@ export function Pricing() {
               <b>{t("scalePrice")}</b>
               <small> {t("perMonth")}</small>
             </p>
-            <p className="lp-beta-price">{t("scaleBetaPrice")}</p>
+            <p className="lp-beta-price" aria-hidden="true" />
             <ul className="lp-price-feats">
               <li><CheckIcon />{t("scaleF1")}</li>
               <li><CheckIcon />{t("scaleF2")}</li>
