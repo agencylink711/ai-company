@@ -203,6 +203,33 @@ npm run db:seed                # org_templates
   - Test residue on the superuser row: balances 103/12700 + test ledger rows
     (harmless — superuser ignores credits); plan back to free via the cancel test.
 
+### Part 8 addendum (same day, later): GO-LIVE DONE
+
+- User completed **live account activation** (Einzelunternehmen; business details
+  incl. IdNr./Steuernummer entered by the user; bank + identity steps theirs).
+  Sandbox products/prices/tax/billing settings copied to live via Stripe's
+  "Choose what to copy" flow (all four options).
+- Dedicated restricted live key `rk_live_…` created ("RunKilo Vercel backend",
+  *Full access – except sensitive operations*; new API-keys flow requires email
+  verification before reveal). Stored in Vercel only (+ `.env.local` as
+  `STRIPE_LIVE_SECRET_KEY`, git-ignored); local dev keeps `sk_test`.
+- Live prices (product IDs unchanged): Pro `price_1UIRp4AKF6tErreKfqd2DaAN`,
+  Scale `price_1UIRp3AKF6tErreKZqNLCLAE`, `tax_code` carried over.
+  `src/lib/billing.ts` price IDs became **env-overridable**
+  (`STRIPE_PRICE_ID_PRO`/`STRIPE_PRICE_ID_SCALE`, test defaults) so one codebase
+  serves both modes. Live webhook endpoint `we_1UISBKAKF6tErreK9lnG74la`.
+- Vercel swap via REST (delete+re-add, Production+Preview): `STRIPE_SECRET_KEY`,
+  `STRIPE_WEBHOOK_SECRET`, both price IDs → live values. Deploy green.
+- Verification without charge: live `cs_live_…` checkout session created with the
+  Pro price then expired immediately (proves key scope + price + Managed
+  Payments/tax). Not exercised live: a real paid checkout → webhook grant
+  (handler identical to the fully verified test-mode path — check delivery logs
+  after the first real payment). Gotchas hit: the user's first pasted key was
+  truncated (missing 2 chars → "Invalid API Key"); the new dashboard's
+  "Create a secret key" flow fills a modal — don't target the header search
+  input; restricted-key creation requires email verification clicked from the
+  same browser.
+
 ## Launch log (2026-09-21, part 7 — quiet Inngest signing-key rotation DONE)
 
 - **Stripe billing deferred by user decision** — build it when approaching the first customers. Agreed decisions recorded in `docs/billing.md` (reworked 2026-09-21 after competitor research: Pro €79/mo + Scale €249/mo checkout, Concierge custom, Kickstart one-time packages, EUR).

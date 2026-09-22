@@ -1,7 +1,8 @@
 # ACR Billing Implementation Plan (Stripe)
 
 **BUILT & VERIFIED 2026-09-22 (test mode)** — see "Built (2026-09-22)" below and
-the deployment.md part 8 launch log. Go-live later = key swap + live products/prices.
+the deployment.md part 8 launch log. **GO-LIVE DONE same day — see "Live mode
+(2026-09-22)" at the bottom.**
 
 Deferred 2026-09-21 by user decision: build billing when approaching the first
 customers. Agreed decisions so far (test mode is free — Stripe only charges per
@@ -112,14 +113,48 @@ Rules (from `.opencode/skill/stripe-billing/SKILL.md`):
   balances 103/12700 + test ledger rows (superuser ignores credits); plan
   reset to free by the cancel test.
 
-## Go-live checklist (when the first real customer arrives)
+## Live mode (2026-09-22) — go-live complete
 
-1. Swap `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` to live keys (Vercel
-   Production+Preview, delete+re-add — write-only Secrets).
-2. Create live products/prices (same names, EUR, monthly, tax_code!) + a live
-   webhook endpoint for `https://www.runkilo.com/api/webhooks/stripe`; paste the
-   new Price IDs into `src/lib/billing.ts` and deploy.
-3. Optionally enable Stripe Tax / VAT handling for the German market before go-live.
+- **Live account activated**: user completed Stripe activation (Einzelunternehmen,
+  business details incl. tax IDs, bank, identity). Sandbox products/prices/tax/
+  billing settings were copied to live via Stripe's "Choose what to copy" flow
+  (all four options kept).
+- **Live secret key**: dedicated restricted key `rk_live_…` ("RunKilo Vercel
+  backend", template *Full access – except sensitive operations* — cannot move
+  money out), created via the new API-keys flow (needs email verification, then
+  reveals the key once). Stored only in Vercel + `.env.local`
+  (`STRIPE_LIVE_SECRET_KEY`, git-ignored) — local dev still runs `sk_test`.
+- **Live prices** (copied from sandbox; product IDs unchanged):
+  Pro `price_1UIRp4AKF6tErreKfqd2DaAN` (€79/mo), Scale
+  `price_1UIRp3AKF6tErreKZqNLCLAE` (€249/mo); both products kept
+  `tax_code=txcd_10103001`. Wired via **env-overridable price IDs**:
+  `STRIPE_PRICE_ID_PRO` / `STRIPE_PRICE_ID_SCALE` in Vercel; `src/lib/billing.ts`
+  defaults to the test prices (so local dev stays test mode).
+- **Live webhook endpoint** `we_1UISBKAKF6tErreK9lnG74la` →
+  `https://www.runkilo.com/api/webhooks/stripe`, same 5 events; live `whsec`
+  in Vercel.
+- **Vercel swap** (delete+re-add, Production + Preview, via REST API):
+  `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_PRO`,
+  `STRIPE_PRICE_ID_SCALE` — all live values. Deploy `77t1oaqqt` green.
+- **No-charge verification**: a live Checkout Session (`cs_live_…`) was created
+  via API with the Pro price and expired immediately — proves live key scope,
+  price validity, and Managed Payments/tax acceptance without any charge. The
+  settings page renders on prod. **Not yet exercised in live: an actual paid
+  checkout → webhook grant** — the handler is identical to the verified
+  test-mode path; the first real payment is the live validation (check the
+  webhook endpoint's delivery logs after it).
+- Payout caveat: Stripe pays out to the user's bank after activation; first
+  payout takes a few days. Refunds/deposits behave per Stripe's standard rules.
+
+## Go-live checklist (COMPLETED 2026-09-22 — kept for reference)
+
+1. ~~Swap `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` to live keys~~ ✅
+2. ~~Create live products/prices + live webhook endpoint + price-ID swap~~ ✅
+   (sandbox copy flow + API; price IDs now env-overridable)
+3. Optionally enable Stripe Tax / VAT handling for the German market before
+   wide-scale sales (Managed Payments handles calculation; revisit VAT
+   registration thresholds as revenue grows — Kleinunternehmer rules apply
+   initially).
 
 ## Local webhook testing (dev)
 
