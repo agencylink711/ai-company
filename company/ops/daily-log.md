@@ -7,3 +7,9 @@
 - Beta-pricing messaging flipped on landing (a65d8b7)
 - company/ created: masterplan (md+pdf), org design, working files
 - Next: hire AI CEO + Compliance Officer + CS Lead, sales inbox (Email Routing), lead list
+
+## 2026-09-22 (Day 0 — afternoon session)
+- 3 agents hired on /runkilo: Alexander (AI CEO, Mon 08:00), Vera (Compliance, Fri 09:00), Nora (CS Lead, Wed 10:00) — org now 13 agents
+- hello@runkilo.com LIVE: Cloudflare Email Routing enabled (DNS locked: 3×MX + SPF + DKIM), destination agencylink711@gmail.com verified, rule hello@ → Gmail active
+- Verified via Cloudflare activity log ("Forwarded"); Gmail self-loop hides the copy for self-addressed tests — first external email confirms visually
+- Niches assumed as proposed (agencies, e-commerce, consultants) — pending founder confirmation before outreach starts

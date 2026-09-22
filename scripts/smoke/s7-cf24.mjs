@@ -1,0 +1,12 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("dash.cloudflare.com"));
+await page.bringToFront();
+await page.getByRole("button", { name: "Save" }).click({ timeout: 15000 });
+await page.waitForTimeout(8000);
+const body = await page.locator("body").innerText();
+const lines = body.split("\n").map(l => l.trim()).filter(l => l.length > 2 && l.length < 100);
+console.log("LINES:", [...new Set(lines)].filter(l => /hello|catch|rule|active|drop|send/i.test(l)).slice(0, 15).join("\n"));
+await page.screenshot({ path: "screenshots/smoke/s7-cf-saved.png", fullPage: true });
+await b.close();

@@ -1,0 +1,18 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("dash.cloudflare.com"));
+await page.bringToFront();
+const dest = page.getByPlaceholder("Search addresses...").first();
+console.log("DEST_COUNT:", await dest.count());
+await dest.click();
+await page.waitForTimeout(1000);
+await dest.fill("agencylink711@gmail.com");
+await page.waitForTimeout(2500);
+await page.screenshot({ path: "screenshots/smoke/s7-cf-destopt.png" });
+const opt = page.locator("text=agencylink711@gmail.com").last();
+console.log("OPT_COUNT:", await page.locator("text=agencylink711@gmail.com").count());
+await opt.click({ timeout: 10000 });
+await page.waitForTimeout(1500);
+await page.screenshot({ path: "screenshots/smoke/s7-cf-ready.png" });
+await b.close();

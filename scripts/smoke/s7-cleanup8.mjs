@@ -1,0 +1,12 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const gm = ctx.pages().find(p => p.url().includes("mail.google.com"));
+await gm.bringToFront();
+const discard = gm.locator("div[role='button']:has-text('Discard drafts')").first();
+console.log("DISCARD_COUNT:", await discard.count());
+await discard.click({ timeout: 10000 });
+await gm.waitForTimeout(3000);
+console.log("LEFT:", await gm.locator("tr:has-text('Phase 0: sales inbox test')").count());
+await gm.screenshot({ path: "screenshots/smoke/s7-cleaned5.png" });
+await b.close();

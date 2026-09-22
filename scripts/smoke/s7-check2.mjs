@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const gm = ctx.pages().find(p => p.url().includes("mail.google.com"));
+await gm.bringToFront();
+await gm.goto("https://mail.google.com/mail/u/1/#search/to%3Ahello%40runkilo.com", { waitUntil: "domcontentloaded", timeout: 60000 });
+await gm.waitForTimeout(6000);
+const body = await gm.locator("body").innerText();
+console.log("HAS_ROUTED:", body.includes("Company OS day 1"));
+const rows = await gm.locator("tr").evaluateAll(els => els.filter(e => /sales inbox test/.test(e.innerText||"")).map(e => e.innerText.replace(/\n/g," | ").slice(0,110)).slice(0,6));
+console.log("ROWS:", rows.join("\n"));
+await gm.screenshot({ path: "screenshots/smoke/s7-arrival2.png" });
+await b.close();

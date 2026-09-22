@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("dash.cloudflare.com"));
+await page.bringToFront();
+const input = page.locator("input[placeholder*='user@example.com']").first();
+await input.fill("agencylink711@gmail.com");
+await page.locator("button:has-text('Add address')").first().click();
+await page.waitForTimeout(6000);
+const body = await page.locator("body").innerText();
+const lines = body.split("\n").map(l => l.trim()).filter(l => l.length > 2 && l.length < 90);
+console.log("LINES:", [...new Set(lines)].slice(0, 30).join("\n"));
+await page.screenshot({ path: "screenshots/smoke/s7-cf-added.png" });
+await b.close();

@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("dash.cloudflare.com"));
+await page.bringToFront();
+await page.reload({ waitUntil: "load", timeout: 90000 });
+await page.waitForTimeout(15000);
+const body = await page.locator("body").innerText();
+console.log("BODY_SNIP:", body.slice(0, 1500).replace(/\n+/g, " | "));
+await page.screenshot({ path: "screenshots/smoke/s7-cf-rules2.png", fullPage: true });
+await b.close();

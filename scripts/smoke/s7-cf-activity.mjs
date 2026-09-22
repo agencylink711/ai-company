@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("dash.cloudflare.com"));
+await page.bringToFront();
+const zone = (page.url().match(/\/routing\/([a-f0-9]+)/) || [])[1] ?? "9637ee6ea4e67028ea05858b0bcfbfc0";
+await page.goto(`https://dash.cloudflare.com/3d7fd3b0d424c0f304806ed3aaba104b/email-service/routing/${zone}/activity-log`, { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.waitForTimeout(10000);
+const body = await page.locator("body").innerText();
+const rows = body.split("\n").map(l => l.trim()).filter(l => /sales inbox|test|routed|forward|drop|delivered|status/i.test(l));
+console.log("ACTIVITY:", [...new Set(rows)].slice(0, 20).join("\n"));
+await page.screenshot({ path: "screenshots/smoke/s7-activity.png", fullPage: true });
+await b.close();

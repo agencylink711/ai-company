@@ -1,0 +1,17 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("dash.cloudflare.com"));
+await page.bringToFront();
+const zone = (page.url().match(/\/routing\/([a-f0-9]+)/) || [])[1] ?? "9637ee6ea4e67028ea05858b0bcfbfc0";
+await page.goto(`https://dash.cloudflare.com/3d7fd3b0d424c0f304806ed3aaba104b/email-service/routing/${zone}/routing-rules`, { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.waitForTimeout(8000);
+const add = page.locator("button:has-text('Add a routing rule'), button:has-text('Create address'), a:has-text('Add a routing rule')").first();
+console.log("ADD_COUNT:", await add.count());
+await add.click({ timeout: 10000 }).catch(async () => { await page.locator("text=Add a routing rule").first().click({ force: true }); });
+await page.waitForTimeout(4000);
+const body = await page.locator("body").innerText();
+const lines = body.split("\n").map(l => l.trim()).filter(l => l.length > 2 && l.length < 100);
+console.log("LINES:", [...new Set(lines)].slice(0, 40).join("\n"));
+await page.screenshot({ path: "screenshots/smoke/s7-cf-rule.png", fullPage: true });
+await b.close();
