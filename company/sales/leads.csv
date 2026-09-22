@@ -1,0 +1,12 @@
+id,company,niche,sector_template,country,city,website,contact_name,contact_role,email,linkedin_url,source,source_url,personalized_hook,status,owner,last_touch,next_touch,notes
+1,ONE Agency,agency,agency,DE,Berlin,marketingagency.one,,,,,websearch-ddg,"https://marketingagency.one/de/ueber-uns.html",500+ campaigns in 38 countries - pitch multi-market client reporting,candidate,peter,,
+2,Contentkueche,agency,agency,DE,München,contentkueche.de,,,,,websearch-ddg,https://contentkueche.de,25 experts content marketing - pitch content ops,candidate,peter,,
+3,Two Palms,agency,agency,DE,München,twopalmsmedia.com,,,,,websearch-ddg,https://twopalmsmedia.com/de/,PR/social agency - pitch social scheduling + reports,candidate,peter,,
+4,NONSTOP CREATING,agency,agency,DE,München,nonstopcreating.com,,,,,websearch-ddg,https://www.nonstopcreating.com,TikTok/IG agency - pitch trend research + reporting,candidate,peter,,
+5,Communeer GmbH,agency,agency,DE,München,communeer.com,,,,,websearch-ddg,https://www.communeer.com,Lead gen/inbound since 2011 - pitch follow-up nurture,candidate,peter,,
+6,Contentity,agency,agency,DE,München,contentity.de,,,,,websearch-ddg,https://www.contentity.de,Content/newsroom agency - pitch newsroom ops,candidate,peter,,
+7,Beraterium,consulting,consulting,DE,,beraterium.de,,,,,websearch-ddg,https://www.beraterium.de,Risk mgmt for KMU/startups - pitch client research + reports,candidate,peter,,
+8,Webseitenliebe,consulting,consulting,DE,,webseitenliebe.de,,,,,websearch-ddg,https://www.webseitenliebe.de/website-beratung/,Website consulting for therapists/coaches - pitch follow-up + content,candidate,peter,,
+9,Recklies MP,consulting,consulting,DE,,reckliesmp.de,,,,,websearch-ddg,https://www.reckliesmp.de/business-erfolg/,Positioning coach - pitch back office,candidate,peter,,
+10,Christoph Malloth,consulting,consulting,DE,,christophmalloth.net,,,,,websearch-ddg,https://www.christophmalloth.net/solo-unternehmen,Marketing seminars for small companies - pitch ops support,candidate,peter,,
+,,,,,,,,,,,,,,,,

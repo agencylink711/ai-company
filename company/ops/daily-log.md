@@ -17,3 +17,5 @@
 - masterplan/ folder restructured: all plans in one place (masterplan.md, vector PDF, OpenDesign redesign renamed masterplan-opendesign.pdf, niches-and-sectors.md)
 - Full niches & sectors reference published (10 templates → status board; 3 active)
 - Lead sourcing started: 10 DE candidates in sales/leads-draft.md (6 agencies, 4 consultants) + e-com listicle sources
+- Lead-gen system built: leads.csv (19-column single source of truth, 10 seeded candidates), lead-generation-plan.md (Maps/Listicles/LinkedIn/Facebook+Ad Library/communities, weekly rhythm, quotas, UWG gates, open decisions)
+- pipeline.md slimmed to offers/positioning (CSV is the DB now)

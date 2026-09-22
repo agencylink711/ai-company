@@ -13,7 +13,8 @@ Nothing here is documentation of code — that belongs in `docs/` and `plan.md`.
 | `masterplan/` | **All plans live here.** See below | Quarterly |
 | `ops/daily-log.md` | Daily log: what was done, what moved, decisions | Daily |
 | `ops/weekly-review.md` | Weekly review: numbers, lessons, next-week targets | Every Monday |
-| `sales/pipeline.md` | Lead & deal tracker (CRM-lite) | Daily |
+| `sales/pipeline.md` | Offers & working context — the lead DB itself is `sales/leads.csv` | Daily |
+| `sales/leads.csv` | **Single source of truth: every company we touch** (schema in lead-generation-plan.md) | Daily |
 | `sales/leads-draft.md` | Sourced lead candidates (pre-outreach) | Ongoing |
 | `sales/outreach-playbook.md` | Outreach scripts & sequences (DE + EN) | As learned |
 | `marketing/content-calendar.md` | Content plan (SEO, LinkedIn, YouTube, PH) | Weekly |
@@ -30,6 +31,7 @@ Nothing here is documentation of code — that belongs in `docs/` and `plan.md`.
 | `masterplan.pdf` | Vector A4 investor PDF (generated from masterplan.md) |
 | `masterplan-opendesign.pdf` | OpenDesign redesign (visual board version) |
 | `niches-and-sectors.md` | Full niche/sector list, status board, sourcing plan |
+| `lead-generation-plan.md` | The lead-gen system: channels (Maps/LinkedIn/Facebook/communities), CSV schema, weekly rhythm, quotas, legal gates |
 
 ## Who runs what (the /runkilo AI company)
 
