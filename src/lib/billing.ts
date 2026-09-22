@@ -14,9 +14,13 @@ export type PlanDefinition = {
 
 /**
  * Server-side pricing constants — never trust client-computed amounts.
- * Price IDs were created in Stripe test mode (products `RunKilo Pro` /
- * `RunKilo Scale`, EUR, monthly). Going live = swap to live-mode price IDs.
+ * Price IDs are env-overridable so test mode (local dev, .env.local defaults)
+ * and live mode (Vercel env vars) share one codebase. Live-mode prices were
+ * created via the sandbox "copy to live account" flow (2026-09-22).
  */
+const TEST_PRICE_PRO = "price_1UIQKuAQrSybpArMVpKRYsjZ"; // €79/month
+const TEST_PRICE_SCALE = "price_1UIQKuAQrSybpArMSbKZlUmo"; // €249/month
+
 export const PLANS: Record<string, PlanDefinition> = {
   free: {
     key: "free",
@@ -28,14 +32,14 @@ export const PLANS: Record<string, PlanDefinition> = {
   pro: {
     key: "pro",
     name: "Pro",
-    priceId: "price_1UIQKuAQrSybpArMVpKRYsjZ", // €79/month
+    priceId: process.env.STRIPE_PRICE_ID_PRO ?? TEST_PRICE_PRO,
     monthlyAgentCredits: 25,
     monthlyUsageCredits: 2500,
   },
   scale: {
     key: "scale",
     name: "Scale",
-    priceId: "price_1UIQKuAQrSybpArMSbKZlUmo", // €249/month
+    priceId: process.env.STRIPE_PRICE_ID_SCALE ?? TEST_PRICE_SCALE,
     monthlyAgentCredits: 75,
     monthlyUsageCredits: 10000,
   },
