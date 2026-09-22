@@ -224,7 +224,8 @@
       "companies": "Entreprises",
       "organisation": "Organisation",
       "skills": "Compétences",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "orgSettings": "Paramètres de l'organisation"
     },
     "agents": "Agents",
     "credits": "Crédits",

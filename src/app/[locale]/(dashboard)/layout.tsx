@@ -8,6 +8,7 @@ import { Sidebar } from "@/components/dashboard/sidebar";
 import { LanguageSwitcher } from "@/components/dashboard/language-switcher";
 import { Toaster } from "@/components/ui/sonner";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
+import { getActiveOrg } from "@/lib/org-context";
 import { countActiveAgents } from "@/lib/agents-service";
 import { listOrgsForUser } from "@/lib/org-service";
 import { cn } from "@/lib/utils";
@@ -21,15 +22,19 @@ export const metadata: Metadata = {
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const user = await getOrCreateDashboardUser();
   const clerkUser = await currentUser();
-  const [agentCount, orgs] = await Promise.all([
+  const [agentCount, orgs, activeOrg] = await Promise.all([
     countActiveAgents(),
     listOrgsForUser(),
+    getActiveOrg(),
   ]);
 
   return (
     <UserDetailProvider user={user} agentCount={agentCount}>
       <div className={cn("flex min-h-screen font-mono", jetbrainsMono.variable)}>
-        <Sidebar orgs={orgs.map((o) => ({ slug: o.slug, name: o.name }))} />
+        <Sidebar
+          orgs={orgs.map((o) => ({ slug: o.slug, name: o.name }))}
+          activeSlug={activeOrg?.slug}
+        />
         <div className="flex flex-1 flex-col">
           <header className="flex items-center justify-end gap-4 border-b px-6 py-3">
             <LanguageSwitcher />

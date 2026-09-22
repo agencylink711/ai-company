@@ -139,7 +139,7 @@ export async function buildAgentTools(
           }).catch(() => undefined);
           throw new ApprovalRequiredError(row.id, toolSlug);
         }
-        return executeTool(agent.userId, toolSlug, args);
+        return executeTool(agent.userId, agent.orgId, toolSlug, args);
       },
     });
   }
@@ -190,7 +190,8 @@ export async function buildChatTools(
             return true;
           }
         : false,
-      execute: async (args) => executeTool(agent.userId, toolSlug, args),
+      execute: async (args) =>
+        executeTool(agent.userId, agent.orgId, toolSlug, args),
     });
   }
   return tools;

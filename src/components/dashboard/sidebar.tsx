@@ -29,7 +29,13 @@ const AGENT_LIMIT: Record<string, number> = { free: 5, pro: 25, business: 100 };
 
 export type SidebarOrg = { slug: string; name: string };
 
-export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
+export function Sidebar({
+  orgs,
+  activeSlug: activeSlugProp,
+}: {
+  orgs: SidebarOrg[];
+  activeSlug?: string;
+}) {
   const t = useTranslations("sidebar");
   const pathname = usePathname();
   const router = useRouter();
@@ -37,12 +43,19 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
   const agentLimit = AGENT_LIMIT[user.plan] ?? 5;
 
   const orgMatch = pathname.match(/^\/org\/([^/]+)/);
-  const activeSlug = orgMatch?.[1] ?? orgs[0]?.slug;
+  // URL wins on org pages; everywhere else the persisted active org applies
+  // (cookie synced on switch + on /org/[slug] mount).
+  const activeSlug = orgMatch?.[1] ?? activeSlugProp ?? orgs[0]?.slug;
   const section = orgMatch ? pathname.replace(/^\/org\/[^/]+/, "") : "";
 
   function navHref(kind: "org" | "global", path: string): string {
     if (kind === "global") return path;
     return activeSlug ? `/org/${activeSlug}${path}` : "/dashboard";
+  }
+
+  function switchOrg(slug: string) {
+    document.cookie = `acr_org=${slug}; path=/; max-age=31536000; samesite=lax`;
+    router.push(`/org/${slug}${section}`);
   }
 
   const BASE_NAV = [
@@ -54,6 +67,8 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
     { href: "/skills", labelKey: "nav.skills", icon: Sparkles, kind: "global" },
     { href: "/templates", labelKey: "nav.templates", icon: Building2, kind: "global" },
     { href: "/settings", labelKey: "nav.settings", icon: Settings, kind: "global" },
+    { href: "/org-settings", labelKey: "nav.orgSettings", icon: Building2, kind: "org" },
+    { href: "/analytics", labelKey: "nav.analytics", icon: BarChart3, kind: "org" },
     { href: "/profile", labelKey: "nav.profile", icon: User, kind: "global" },
   ] as const;
 
@@ -63,10 +78,6 @@ export function Sidebar({ orgs }: { orgs: SidebarOrg[] }) {
         { href: "/admin/analytics", labelKey: "nav.analytics", icon: BarChart3, kind: "global" as const },
       ]
     : BASE_NAV;
-
-  function switchOrg(slug: string) {
-    router.push(`/org/${slug}${section}`);
-  }
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r bg-card">

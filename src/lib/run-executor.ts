@@ -382,7 +382,12 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
   const toolStartedAt = new Date().toISOString();
   let toolResult: unknown;
   try {
-    toolResult = await executeTool(run.userId, payload.toolSlug, payload.args ?? {});
+    toolResult = await executeTool(
+      run.userId,
+      agent?.orgId ?? null,
+      payload.toolSlug,
+      payload.args ?? {},
+    );
   } catch (e) {
     return resume({
       status: "failed",

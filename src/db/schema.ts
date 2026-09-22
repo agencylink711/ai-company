@@ -179,16 +179,24 @@ export const toolConnections = pgTable(
     userId: uuid()
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
+    /** Org this connection is scoped to. NULL = legacy row shared across all orgs. */
+    orgId: uuid().references(() => orgs.id, { onDelete: "cascade" }),
     toolSlug: varchar({ length: 100 }).notNull(),
     composioConnectedAccountId: varchar({ length: 500 }),
     status: varchar({ length: 20 }).notNull().default("active"),
     createdAt: timestamp().notNull().defaultNow(),
   },
   (t) => [
+    // Two partial unique indexes: org-scoped rows (orgId NOT NULL) and legacy
+    // shared rows (orgId NULL) each dedupe per user+tool among active rows.
+    uniqueIndex("tool_connections_org_tool_active_uq")
+      .on(t.userId, t.orgId, t.toolSlug)
+      .where(sql`${t.status} = 'active' AND ${t.orgId} IS NOT NULL`),
     uniqueIndex("tool_connections_user_tool_active_uq")
       .on(t.userId, t.toolSlug)
-      .where(sql`${t.status} = 'active'`),
+      .where(sql`${t.status} = 'active' AND ${t.orgId} IS NULL`),
     index("tool_connections_user_id_idx").on(t.userId),
+    index("tool_connections_org_id_idx").on(t.orgId),
   ],
 );
 
