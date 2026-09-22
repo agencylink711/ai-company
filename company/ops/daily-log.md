@@ -19,3 +19,4 @@
 - Lead sourcing started: 10 DE candidates in sales/leads-draft.md (6 agencies, 4 consultants) + e-com listicle sources
 - Lead-gen system built: leads.csv (19-column single source of truth, 10 seeded candidates), lead-generation-plan.md (Maps/Listicles/LinkedIn/Facebook+Ad Library/communities, weekly rhythm, quotas, UWG gates, open decisions)
 - pipeline.md slimmed to offers/positioning (CSV is the DB now)
+- Backend glitches fixed: active-org cookie (sidebar switcher no longer falls back to first org on global pages); per-org integrations (tool_connections.orgId + per-org Composio profiles; 5 legacy connections stay shared with migration banner); real profile page; per-org analytics (runs/success rate/approvals/top agents) + organisation settings (rename) under /org/[slug]

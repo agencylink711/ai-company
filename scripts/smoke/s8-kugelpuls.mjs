@@ -1,0 +1,20 @@
+import { chromium } from "playwright-core";
+const b = await chromium.connectOverCDP("http://localhost:9222", { timeout: 120000 });
+const ctx = b.contexts()[0];
+const page = ctx.pages().find(p => p.url().includes("runkilo.com"));
+await page.bringToFront();
+await page.goto("https://www.runkilo.com/en/org/kugelpuls", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.waitForTimeout(5000);
+await page.goto("https://www.runkilo.com/en/integrations", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.waitForTimeout(5000);
+const body = await page.locator("body").innerText();
+console.log("KUGELPULS_HEADER:", body.includes("Integrations — Kugelpuls") ? "✓ Integrations — Kugelpuls" : "mismatch");
+const selText = await page.locator("[role='combobox']").first().innerText().catch(() => "?");
+console.log("SWITCHER:", selText.replace(/\n/g, " "));
+// org settings page
+await page.goto("https://www.runkilo.com/en/org/kugelpuls/org-settings", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.waitForTimeout(5000);
+const sbody = await page.locator("body").innerText();
+console.log("ORG_SETTINGS:", sbody.includes("Organisation settings") && sbody.includes("Details") ? "✓ renders" : "FAIL");
+await page.screenshot({ path: "screenshots/smoke/s8-final.png" });
+await b.close();
