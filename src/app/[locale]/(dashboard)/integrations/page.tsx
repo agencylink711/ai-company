@@ -24,7 +24,9 @@ export default async function IntegrationsPage() {
             : t("subtitle")}
         </p>
       </div>
-      <SharedLegacyBanner />
+      <Suspense>
+        <SharedLegacyBanner />
+      </Suspense>
       <Suspense>
         <IntegrationsCatalog configured={configured} />
       </Suspense>
@@ -37,31 +39,27 @@ async function SharedLegacyBanner() {
   const { toolConnections } = await import("@/db/schema");
   const { and, eq, isNull } = await import("drizzle-orm");
   const { requireUserRow } = await import("@/lib/user-service");
-  try {
-    const userRow = await requireUserRow();
-    const legacy = await db
-      .select({ id: toolConnections.id })
-      .from(toolConnections)
-      .where(
-        and(
-          eq(toolConnections.userId, userRow.id),
-          eq(toolConnections.status, "active"),
-          isNull(toolConnections.orgId),
-        ),
-      );
-    if (legacy.length === 0) return null;
-    return (
-      <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-        <p className="font-medium">Legacy shared connections ({legacy.length})</p>
-        <p className="mt-1">
-          Connections marked &ldquo;shared&rdquo; were created before
-          per-organisation scoping and stay usable in every organisation. To
-          scope a tool to this organisation only, connect it again here, then
-          disconnect the shared one.
-        </p>
-      </div>
+  const userRow = await requireUserRow();
+  const legacy = await db
+    .select({ id: toolConnections.id })
+    .from(toolConnections)
+    .where(
+      and(
+        eq(toolConnections.userId, userRow.id),
+        eq(toolConnections.status, "active"),
+        isNull(toolConnections.orgId),
+      ),
     );
-  } catch {
-    return null;
-  }
+  if (legacy.length === 0) return null;
+  return (
+    <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+      <p className="font-medium">Legacy shared connections ({legacy.length})</p>
+      <p className="mt-1">
+        Connections marked &ldquo;shared&rdquo; were created before
+        per-organisation scoping and stay usable in every organisation. To
+        scope a tool to this organisation only, connect it again here, then
+        disconnect the shared one.
+      </p>
+    </div>
+  );
 }
