@@ -280,3 +280,18 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
   fully verified; upgrade and cancel handlers verified via API subscription
   update/delete. Go-live remains: key swap + live products/prices + live webhook
   endpoint (docs/billing.md checklist).
+
+### Session close (2026-09-22, late evening): go-live DONE + company ops + per-org dashboard
+
+- **Stripe: built, E2E-verified in test mode AND live** (see the "DONE (2026-09-22)" section above + AGENTS.md Status). The go-live checklist is complete — no pending Stripe build work remains; first real payment = first live webhook validation.
+- **Company operations started** (`company/` Company OS): governance Board → AI CEO → departments; 13 agents on /runkilo; masterplan Zero→Hero + niches reference + lead-generation plan; 3 niches confirmed (agencies / e-com / consultants); `sales/leads.csv` canonical lead DB seeded with 10 DE candidates; hello@runkilo.com live via Cloudflare Email Routing.
+- **Per-org dashboard shipped** (user-reported glitches): active-org cookie `acr_org`; org-scoped integrations (`tool_connections.orgId` + per-org Composio profiles, legacy rows shared with banner); profile page; per-org analytics + organisation settings. Details in AGENTS.md Status item 3.
+
+### Next session (2026-09-23): first sales motion
+
+1. SDR research pass on the 10 leads in `company/sales/leads.csv`: site visits → personalized hooks → contact email from Impressum → 10 first-touch drafts (DE) → founder approval → send (LinkedIn-first for agencies/consultants; email for e-com where Impressum exists). Log all in leads.csv.
+2. Harvest e-com leads: Shopify listicles (onecommerce.de 100-shops, tante-e 50-shops) + **Meta Ad Library** (brands actively spending = warm signal). Target: 100+ rows in leads.csv.
+3. Demo assets: 3-min Loom DE/EN + one-pager PDF (needed as Day-7 value-drop touch).
+4. Alexander's first weekly board report Monday 08:00 (runs Mon) — verify it fires in Runs.
+5. Founder decisions queued: LinkedIn personal vs company posting; Sales Navigator defer (recommended); send-channel confirmation.
+6. Backlog when time remains: GSC SA key cleanup, INNGEST_SIGNING_KEY_FALLBACK removal, Browserbase activation.
