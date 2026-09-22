@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-## Niche positioning (pick 3 to start)
+## Niche positioning (CONFIRMED by founder 2026-09-22)
 - Agencies (1–10 ppl): "Your client reports, outreach and follow-ups run themselves."
 - E-commerce: "Support drafts, listings and promo ops — handled overnight."
 - Consultants/coaches: "Your back office: research, follow-up, content, admin."

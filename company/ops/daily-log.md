@@ -13,3 +13,7 @@
 - hello@runkilo.com LIVE: Cloudflare Email Routing enabled (DNS locked: 3×MX + SPF + DKIM), destination agencylink711@gmail.com verified, rule hello@ → Gmail active
 - Verified via Cloudflare activity log ("Forwarded"); Gmail self-loop hides the copy for self-addressed tests — first external email confirms visually
 - Niches assumed as proposed (agencies, e-commerce, consultants) — pending founder confirmation before outreach starts
+- NICHES CONFIRMED by founder: agencies (marketing/content), e-commerce, consultants/coaches. Outreach begins.
+- masterplan/ folder restructured: all plans in one place (masterplan.md, vector PDF, OpenDesign redesign renamed masterplan-opendesign.pdf, niches-and-sectors.md)
+- Full niches & sectors reference published (10 templates → status board; 3 active)
+- Lead sourcing started: 10 DE candidates in sales/leads-draft.md (6 agencies, 4 consultants) + e-com listicle sources

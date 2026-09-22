@@ -10,14 +10,26 @@ Nothing here is documentation of code — that belongs in `docs/` and `plan.md`.
 
 | Path | What it is | Updated |
 |---|---|---|
-| `masterplan.md` / `.pdf` | Zero→Hero master plan: 0 → 10,000 paying clients. Our guideline from day 1; PDF for investors/board | Quarterly |
+| `masterplan/` | **All plans live here.** See below | Quarterly |
 | `ops/daily-log.md` | Daily log: what was done, what moved, decisions | Daily |
 | `ops/weekly-review.md` | Weekly review: numbers, lessons, next-week targets | Every Monday |
 | `sales/pipeline.md` | Lead & deal tracker (CRM-lite) | Daily |
+| `sales/leads-draft.md` | Sourced lead candidates (pre-outreach) | Ongoing |
 | `sales/outreach-playbook.md` | Outreach scripts & sequences (DE + EN) | As learned |
 | `marketing/content-calendar.md` | Content plan (SEO, LinkedIn, YouTube, PH) | Weekly |
 | `finance/unit-economics.md` | Pricing, unit economics, cost model | Monthly |
 | `product/feedback-log.md` | Customer feedback → product decisions | Ongoing |
+| `org-design.md` | AI org chart + hire specs (Board → AI CEO → 13 agents) | When hiring |
+| `design/opendesign-prompt.md` | Handoff prompt for OpenDesign (brand system) | As needed |
+
+### `masterplan/` — the plans folder
+
+| File | What it is |
+|---|---|
+| `masterplan.md` | Zero→Hero master plan source of truth (0 → 10,000 paying clients) |
+| `masterplan.pdf` | Vector A4 investor PDF (generated from masterplan.md) |
+| `masterplan-opendesign.pdf` | OpenDesign redesign (visual board version) |
+| `niches-and-sectors.md` | Full niche/sector list, status board, sourcing plan |
 
 ## Who runs what (the /runkilo AI company)
 
