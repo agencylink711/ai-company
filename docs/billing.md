@@ -1,5 +1,8 @@
 # ACR Billing Implementation Plan (Stripe)
 
+**BUILT & VERIFIED 2026-09-22 (test mode)** — see "Built (2026-09-22)" below and
+the deployment.md part 8 launch log. Go-live later = key swap + live products/prices.
+
 Deferred 2026-09-21 by user decision: build billing when approaching the first
 customers. Agreed decisions so far (test mode is free — Stripe only charges per
 transaction, so the whole build can be done in test mode, going live later is a
@@ -61,7 +64,64 @@ Rules (from `.opencode/skill/stripe-billing/SKILL.md`):
    then swap to live keys, create live Prices, set the webhook endpoint in Railway
    (`https://yourdomain.com/api/webhooks/stripe`).
 
-## Local webhook testing
+## Built (2026-09-22) — what exists now
+
+- **Constants**: `src/lib/billing.ts` — plan map (free/pro/scale/business with
+  monthly agent/usage credit grants), `PRICE_TO_PLAN` reverse map, `getStripe()`
+  singleton (throws when `STRIPE_SECRET_KEY` missing), `CHECKOUTABLE_PLANS`.
+  Test-mode Price IDs baked in:
+  - Pro €79/mo → `price_1UIQKuAQrSybpArMVpKRYsjZ` (product `prod_VJ2PN8w6mpzZAs`)
+  - Scale €249/mo → `price_1UIQKuAQrSybpArMSbKZlUmo` (product `prod_VJ2PKqBA24PAxi`)
+  - Both products carry `tax_code=txcd_10103001` (SaaS business use) — **required**
+    because the account has Managed Payments enabled (checkout sessions fail
+    without it).
+- **Schema**: `users.stripeCustomerId` + `stripe_events` table (webhook event-ID
+  dedupe) — pushed 2026-09-22. `scale` added to skills-catalog limits (18 skills / 8 tools).
+- **Checkout**: `settings/actions.ts` — `startCheckout(plan)` server action
+  (creates/reuses Stripe customer, stores `stripeCustomerId`, Checkout Session
+  with `metadata[userId,planKey]` + `subscription_data.metadata`, success
+  `/settings?checkout=success`) and `startBillingPortal()` (Stripe customer
+  portal). Superusers bypass checkout by design (`startCheckout` returns early).
+- **UI**: `/settings` plan card — current plan + remaining credits, upgrade
+  buttons (Pro/Scale), manage-subscription portal button, success/cancel
+  banners, billing-not-configured fallback. Superusers see the unlimited state.
+- **Webhook**: `src/app/api/webhooks/stripe/route.ts` — signature verify,
+  event-ID claim in `stripe_events` (claim released on processing error so
+  Stripe retries), handles `checkout.session.completed` (grant),
+  `customer.subscription.updated` (grant only when plan actually changed),
+  `customer.subscription.deleted` (plan → free, balances kept, ledger row),
+  `invoice.payment_succeeded` (only `billing_reason=subscription_cycle` —
+  monthly refills; `subscription_create` skipped to avoid double grant).
+  Grants = plan switch + counter top-up + one `creditLedger` row
+  (`reason: 'subscription'`, metadata carries agent/usage split + source).
+- **Webhook endpoint** (test mode): `we_1UIQRuAQrSybpArMS1saBqQO` →
+  `https://www.runkilo.com/api/webhooks/stripe`, 5 events enabled.
+- **Env**: `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` in `.env.local`, Vercel
+  Production (CLI) and Preview (REST API) — set 2026-09-22.
+- **E2E verified on prod (test card 4242…)**: hosted checkout → redirect to
+  `/settings?checkout=success` → webhook → `users.plan=pro`, +25 agent/+2,500
+  usage, single `creditLedger` row (`source: checkout`); API price-swap to Scale
+  → plan=scale +75/+10,000 (`source: subscription_update`); cancel → plan=free,
+  balances kept, `subscription_ended` ledger row. No double grant from the
+  `subscription_create` invoice. Scripts: `scripts/smoke/s4-*.mjs`.
+- **Caveat**: the user account is superuser (checkout bypassed), so the hosted
+  checkout was driven by an API-created session carrying the same
+  `metadata[userId,planKey]` the server action sets — the webhook→DB path is
+  fully verified; the settings-button → action path is code-identical but was
+  not clicked with a non-superuser account. Test-mode residue on the user row:
+  balances 103/12700 + test ledger rows (superuser ignores credits); plan
+  reset to free by the cancel test.
+
+## Go-live checklist (when the first real customer arrives)
+
+1. Swap `STRIPE_SECRET_KEY`/`STRIPE_WEBHOOK_SECRET` to live keys (Vercel
+   Production+Preview, delete+re-add — write-only Secrets).
+2. Create live products/prices (same names, EUR, monthly, tax_code!) + a live
+   webhook endpoint for `https://www.runkilo.com/api/webhooks/stripe`; paste the
+   new Price IDs into `src/lib/billing.ts` and deploy.
+3. Optionally enable Stripe Tax / VAT handling for the German market before go-live.
+
+## Local webhook testing (dev)
 
 ```bash
 stripe listen --forward-to localhost:3000/api/webhooks/stripe

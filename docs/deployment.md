@@ -176,6 +176,33 @@ npm run db:seed                # org_templates
 - The **Composio toolkit starvation fix** (`listAgentRawTools` per-toolkit fetch) must not be reverted in prod.
 - After any `src/db/schema.ts` change in prod: run `npx drizzle-kit push --force` against prod `DATABASE_URL`, then redeploy.
 
+## Launch log (2026-09-22, part 8 — Stripe billing built & verified in test mode)
+
+- Full build per `docs/billing.md` (now contains the "Built (2026-09-22)" section
+  with every ID/env var and the go-live checklist). Highlights:
+  - `src/lib/billing.ts` constants (server-side only); test-mode Prices: Pro
+    `price_1UIQKuAQrSybpArMVpKRYsjZ` (€79/mo), Scale `price_1UIQKuAQrSybpArMSbKZlUmo`
+    (€249/mo). **Gotcha: Managed Payments is enabled on the account — products
+    need `tax_code` or checkout sessions 400** (set `txcd_10103001`, SaaS business use).
+  - Schema push: `users.stripeCustomerId` + `stripe_events` dedupe table; `scale`
+    plan limits added to skills-catalog (18 skills / 8 tools).
+  - `/settings` plan card + `startCheckout`/`startBillingPortal` server actions;
+    webhook route with signature verify + event-ID claim (released on failure so
+    Stripe retries) + grants via `creditLedger` (`reason: 'subscription'`).
+  - Webhook endpoint created via API (`we_1UIQRuAQrSybpArMS1saBqQO`); both env
+    vars set in Vercel Production (CLI) and Preview (REST API, token from
+    `~/Library/Application Support/com.vercel.cli/auth.json` — not `~/.vercel`).
+  - **E2E on prod with the test card** (CDP-attached Brave): hosted checkout →
+    success redirect → `plan=pro`, +25/+2,500, one ledger row; API upgrade →
+    `plan=scale` +75/+10,000; API cancel → `plan=free`, balances kept. The
+    `subscription_create` invoice correctly does not double-grant (only
+    `subscription_cycle` invoices refill monthly).
+  - Note: superuser bypasses checkout by design, so the hosted session was
+    created via API with the same `metadata[userId,planKey]` the action sets —
+    webhook→DB fully verified; button→action path is code-identical, unclicked.
+  - Test residue on the superuser row: balances 103/12700 + test ledger rows
+    (harmless — superuser ignores credits); plan back to free via the cancel test.
+
 ## Launch log (2026-09-21, part 7 — quiet Inngest signing-key rotation DONE)
 
 - **Stripe billing deferred by user decision** — build it when approaching the first customers. Agreed decisions recorded in `docs/billing.md` (reworked 2026-09-21 after competitor research: Pro €79/mo + Scale €249/mo checkout, Concierge custom, Kickstart one-time packages, EUR).

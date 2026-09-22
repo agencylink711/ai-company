@@ -257,10 +257,26 @@ A full-stack SaaS platform where users can create personalized AI agents using n
 
 User accepted recommendation to **skip GA4** for now — first-party `/admin/analytics` (+ GSC/Bing cards) covers launch needs; GA4 would add cookie/consent surface (GDPR-relevant for the German market) with no launch-blocking benefit. To activate later if wanted: set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel + redeploy (`GaScript` component is already env-gated and wired).
 
-### Next session (2026-09-22): Stripe billing build
+### Stripe billing build — DONE (2026-09-22)
+
+Executed per the checklist below; every item complete and verified end-to-end on
+prod in test mode. Full record: docs/billing.md "Built (2026-09-22)" +
+deployment.md part 8. Go-live checklist (live keys + live products/prices +
+live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
+
+<details><summary>Original 2026-09-22 plan (executed)</summary>
 
 - Preconditions: pricing rework done and live (Pro €79 / Scale €249 / Concierge packages with from-anchors, EUR); Stripe sandbox account exists (`agencylink711+stripe-runkilo@gmail.com`); docs/billing.md has the full plan + agreed decisions.
 - **User first step**: add `STRIPE_SECRET_KEY=sk_test_...` to `.env.local` (they copy it from the sandbox dashboard themselves; done when they say so).
 - Then (all via API, no dashboard clicking): ① `npm i stripe` + `src/lib/billing.ts` constants (Pro €79/mo → 25 agent + 2,500 usage; Scale €249/mo → 75 agent + 10,000 usage; server-side only, create Products + recurring Prices via API with the sk_test key); ② schema: `users.stripeCustomerId` + drizzle-kit push (AGENTS.md gotcha: restart dev / rm .next after push); add `scale` plan key to skills-catalog limits (suggest 18 skills / 8 tools); ③ checkout: `startCheckout(plan)` server action → Stripe Checkout Session (subscription) → success `/settings?checkout=success`; plan card UI on `/settings`; ④ webhook `/api/webhooks/stripe`: signature verify, dedupe by event ID, `checkout.session.completed` + `customer.subscription.updated/deleted`; create the webhook endpoint via API (`POST /v1/webhook_endpoints` → `https://www.runkilo.com/api/webhooks/stripe`), `whsec_` into .env.local + Vercel; ⑤ set `STRIPE_SECRET_KEY` in Vercel (Production + Preview, delete+re-add semantics, Vercel Secrets write-only); ⑥ end-to-end test checkout on prod (test card 4242 4242 4242 4242) via CDP-attached browser → verify `users.plan` flips + credits grant + ledger row; ⑦ docs + commit + push.
 - Backlog if time remains: delete orphaned first GSC SA key (id 27a39f31…) via CDP browser; Browserbase activation (needs user's `BROWSERBASE_API_KEY`); Cloudflare Email Routing for hello@runkilo.com before go-live.
 - CDP-attach browser method available (see AGENTS.md Status).
+
+</details>
+
+- Deviation from plan: the prod user account is superuser (checkout bypassed by
+  design), so the hosted checkout was driven by an API-created session carrying
+  the same `metadata[userId,planKey]` the server action sets — webhook→DB grant
+  fully verified; upgrade and cancel handlers verified via API subscription
+  update/delete. Go-live remains: key swap + live products/prices + live webhook
+  endpoint (docs/billing.md checklist).
