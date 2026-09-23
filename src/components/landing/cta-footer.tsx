@@ -21,12 +21,7 @@ function Logo() {
   return (
     <a className="lp-logo" href="#" title="RunKilo, AI Company Runner">
       <span className="lp-logo-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 21V6l6-3v18" />
-          <path d="M10 21V10l7 3v8" />
-          <path d="M2 21h20" />
-          <path d="M6.5 8.5h.01M6.5 12h.01M6.5 15.5h.01M13.5 15.5h.01M13.5 18h.01" />
-        </svg>
+        <img src="/brand/runkilo-icon-mark.png" alt="" width={18} height={18} />
       </span>
       <span className="lp-logo-word">
         <b>RunKilo</b>

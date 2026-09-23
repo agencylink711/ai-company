@@ -124,6 +124,12 @@
   color: #fff;
   flex-shrink: 0;
 }
+.landing .lp-logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 .landing .lp-logo-word {
   display: flex;
   flex-direction: column;

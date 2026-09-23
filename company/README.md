@@ -21,6 +21,8 @@ Nothing here is documentation of code — that belongs in `docs/` and `plan.md`.
 | `finance/unit-economics.md` | Pricing, unit economics, cost model | Monthly |
 | `product/feedback-log.md` | Customer feedback → product decisions | Ongoing |
 | `org-design.md` | AI org chart + hire specs (Board → AI CEO → 13 agents) | When hiring |
+| `design/design.md` | **Design system source of truth** — palette, typography, components, motion, print system | When design changes |
+| `design/logo-mediakit-prompt.md` | Ready-to-run agent prompt: logo system + full media kit (favicons, social, press) | As needed |
 | `design/opendesign-prompt.md` | Handoff prompt for OpenDesign (brand system) | As needed |
 
 ### `masterplan/` — the plans folder
