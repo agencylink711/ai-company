@@ -29,11 +29,13 @@ Nothing here is documentation of code — that belongs in `docs/` and `plan.md`.
 
 | File | What it is |
 |---|---|
-| `masterplan.md` | Zero→Hero master plan source of truth (0 → 10,000 paying clients) |
+| `masterplan.md` | Zero→Hero master plan source of truth (0 → 10,000 paying clients). **v1.1: credibility gate before outreach** (socials + Kugelpuls/RunKilo backend hardening first) |
+| `masterplan-en.pdf` / `masterplan-de.pdf` | **Investor PDFs, visual-first (EN + DE)** — built by ChatGPT from v1.1, 2026-09-23 |
 | `masterplan.pdf` | Vector A4 investor PDF (generated from masterplan.md) |
 | `masterplan-opendesign.pdf` | OpenDesign redesign (visual board version) |
+| `../design/masterplan-pdf-prompt.md` | Ready-to-run ChatGPT prompt: visual-first investor PDFs EN + DE |
 | `niches-and-sectors.md` | Full niche/sector list, status board, sourcing plan |
-| `lead-generation-plan.md` | The lead-gen system: channels (Maps/LinkedIn/Facebook/communities), CSV schema, weekly rhythm, quotas, legal gates |
+| `lead-generation-plan.md` | The lead-gen system: channels (Maps/LinkedIn/Facebook/communities), CSV schema, weekly rhythm, quotas, legal gates. **On hold until the credibility gate passes** |
 
 ## Who runs what (the /runkilo AI company)
 

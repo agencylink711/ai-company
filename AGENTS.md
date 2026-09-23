@@ -36,7 +36,23 @@ Required env in `.env.local`: `DATABASE_URL` (Neon), `NEXT_PUBLIC_CLERK_PUBLISHA
 - Dashboard agent avatars: DiceBear `personas` style (human, not robots). Landing preview uses initials avatars instead.
 - Landing page design system (editorial light): `src/components/landing/` + `src/app/[locale]/landing.css`, everything scoped under `.landing` class so the dashboard shadcn theme is untouched. Palette: ink `#14161A` / paper `#FAF9F6` / hairline `#E8E4DD` / single accent green `#17604A`. Display font Fraunces (`--font-fraunces`), body Geist. All landing copy lives in the `landing` i18n namespace (en/fr/es/de) and must contain no em-dashes.
 
-## Status (updated 2026-09-22, late evening — day close)
+## Status (updated 2026-09-23, evening — day close)
+
+**Session (2026-09-23) — LOGO LIVE + CREDIBILITY GATE + MASTERPLAN v1.1 + INVESTOR PDFs**: 
+
+1. **Logo decided & LIVE in product** — RK monogram + **twin green brackets** (A+B hybrid; lone K rejected as generic; single bottom connector rejected as optically unbalanced — full decision history in `company/design/design.md` §1.1). Media kit canonical = `company/design/runkilo-media-kit/` (ChatGPT/Codex): logo variants, favicon set, 8 social platforms, OG, press pack, build pipeline (`source/build.py`) + fonts. **Kit PNGs are canonical; kit SVGs are stale EXCEPT `logo/svg/runkilo-icon-white-green.svg` (valid).** Integrated (commit da52306, deployed, verified on prod): `src/app/favicon.ico` + `icon.png` (1024 ink RK) + `apple-icon.png`, `public/brand/runkilo-icon-mark.png` (white+green 1024) used by landing header/footer + dashboard sidebar, OG image rebuilt (RK mark + green brackets, domain now runkilo.com not vercel.app). **OpenDesign dropped** — outputs rejected (placeholder leak "AdaLegacy", text-rendering bugs, tooling friction); ChatGPT is the design track. Old `src/app/icon.svg` (green K) deleted.
+
+2. **STRATEGY CORRECTION (founder decision, masterplan v1.1)** — outreach is PREMATURE: social profiles don't look credible yet and lack contact routes; a lead would check and bounce. Masterplan now has a hard **credibility gate before any outbound**: Phase 0 = branded+complete+active socials (LinkedIn company+founder, X, GitHub, PH, Instagram) + working contact routes + **Kugelpuls & /runkilo orgs as 2+ week live testbeds** (scheduled runs, approval loops, failures→fixes). SDR drafts stockpiled, nothing sent; lead sourcing allowed. Lead-gen plan on hold until gate passes.
+
+3. **Masterplan investor PDFs DONE** — `company/masterplan/masterplan-en.pdf` + `masterplan-de.pdf` (visual-first A4, EN + formal-Sie DE, built by ChatGPT from v1.1 via `company/design/masterplan-pdf-prompt.md`). Old text-heavy OpenDesign version superseded.
+
+4. **Instagram @runkiloai started** — bio chosen ("The AI Company Runner. / Hire a complete AI company in 10 minutes. / Not a chatbot: real organisations, real tools + approvals."); pending on mobile: website field, Software Company category, contact, pro account.
+
+**Next session priorities**: ① **backend organisation mapping** — diagnose tool connections not working per org (Composio identity/toolkit resolution, org-scoped connections from 2026-09-22), fix + verify end-to-end on Kugelpuls and /runkilo orgs; ② social accounts buildout to the credibility bar (finish Instagram on mobile; LinkedIn company + founder, X, GitHub org, Product Hunt upcoming — all branded with the kit, contact-linked, 2+ weeks active before ANY outreach); ③ demo assets (3-min Loom DE/EN + one-pager); ④Alexander's first weekly board report Monday 08:00; ⑤ user decision still open: LinkedIn personal vs company posting.
+
+**Backlog (unchanged)**: delete orphaned first GSC SA key (id 27a39f31…); delete `INNGEST_SIGNING_KEY_FALLBACK` vars after healthy days; optional Browserbase activation (user's `BROWSERBASE_API_KEY`); Stripe Tax/VAT revisit as revenue grows; usage-credit real debit (billing.md item 4) before Phase 3. *(The 2026-09-22 "SDR research pass / lead harvesting" priorities are SUPERSEDED by the credibility gate.)*
+
+---
 
 **Session (2026-09-22, full day) — STRIPE LIVE + COMPANY LAUNCHED + PER-ORG DASHBOARD**: three arcs in one day, all shipped to prod:
 

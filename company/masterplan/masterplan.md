@@ -1,7 +1,9 @@
 # RunKilo — Master Plan
 ## Zero to Hero: 0 → 10,000 Paying Clients
 
-**Version 1.0 · 2026-09-22 · Confidential — founder & board copy**
+**Version 1.1 · 2026-09-23 · Confidential — founder & board copy**
+*(v1.1 change: outreach deferred behind a credibility gate — socials, contact
+points and backend hardening come first; see Phase 0.)*
 
 > RunKilo hires people a complete AI company. This document is the operating
 > guideline from day 1: where we are, who we fight, how we win, and the exact
@@ -238,22 +240,45 @@ anyone needing guaranteed SLAs on day 1.
 
 ## 7. The path: 0 → 10,000 (five phases)
 
-### Phase 0 — Foundation & dogfooding (Weeks 1–4, Sep–Oct 2026)
-*Goal: the company runs itself daily; outreach machine is warm.*
+### Phase 0 — Credibility, dogfooding & backend hardening (Weeks 1–5, Sep–Oct 2026)
+*Goal: we look serious everywhere, and the product is proven on real
+operations — BEFORE a single stranger is contacted.*
 
-- Run the /runkilo AI company daily (Chief of Staff briefing, SDR drafts,
-  Growth content batch — cadence in `company/README.md`). **We are customer
-  #1 and the case study.**
-- Pick the 3 ICP niches (start: agencies, e-commerce, consultants).
-- Build a 500-company lead list (local DE first); set up CRM-lite
-  (`sales/pipeline.md`).
-- Fix the sales inbox: Cloudflare Email Routing for hello@runkilo.com.
-- Ship demo assets: 3-min product video, 1-pager (DE/EN), Loom walkthrough.
+**Why the gate:** a lead we contact will Google us within minutes. Empty or
+fresh social profiles, no contact routes, no visible activity = "not serious",
+and the lead is burned. Outbound only starts when every surface a lead can
+check passes the credibility test.
 
-**Exit criteria:** daily briefing running 5+ days; 100+ leads listed; first
-20 outreach conversations opened; demo assets published.
+- **Credibility surfaces (all must pass):**
+  - LinkedIn company page + founder profile: complete, branded (new RK logo),
+    contact + website + Impressum linked, 2–3 weeks of credible posts before
+    any outreach.
+  - X profile, GitHub org (pinned repos, real READMEs), Product Hunt
+    upcoming page — same bar.
+  - Every profile carries a working contact route (hello@runkilo.com working
+    inbox first — Cloudflare Email Routing).
+  - Media kit applied everywhere (logo, colors, copy — `design/runkilo-media-kit/`).
+- **Backend hardening through real operations (dogfooding as a testbed):**
+  - Run the /runkilo AI company daily (briefing, content batch, compliance
+    review). **We are customer #1 and the case study.**
+  - Run **Kugelpuls** (lottery-syndicate operations org) as the second live
+    testbed: scheduled runs, Telegram approval loops, tool execution under
+    real usage — every failure lands in `product/feedback-log.md` and ships
+    as a fix.
+  - Test intensively: multi-agent runs, approval gates (chat + email),
+    scheduled cadences, tool connections, billing edge cases. Stability
+    before scale.
+- **Sales readiness (no sends yet):** pick the 3 ICP niches; draft demo
+  assets (3-min video, 1-pager DE/EN); lead-list *sourcing* allowed, zero
+  outreach.
 
-### Phase 1 — First 10 paying clients (Weeks 5–16, Q4 2026)
+**Exit criteria (all, before Phase 1):** hello@ inbox live; 4+ social profiles
+branded, complete and 2+ weeks active; Kugelpuls + /runkilo orgs each running
+2+ weeks of scheduled runs with approval loops working end-to-end; top
+feedback items shipped; demo assets published.
+
+### Phase 1 — First 10 paying clients (Weeks 6–16, Q4 2026)
+*Precondition: every Phase 0 exit criterion met — credibility gate passed.*
 *Motion: founder-led direct sales. Goal: 10 paying, 3 publishable success stories.*
 
 - Founder does 10–15 personalized outreaches/day (LinkedIn + email, DE &
@@ -337,6 +362,8 @@ The founder's leverage is the /runkilo org (13 agents — governance in section
    open approvals, and proposes today's top 3. Founder adjusts & approves.
 2. **Outbound (daily):** SDR drafts personalized outreaches from the lead
    list; founder approves sends (approval-gate = deliverability & safety).
+   Until the Phase 0 credibility gate passes, drafts are stockpiled — nothing
+   is sent.
 3. **Content (weekly):** Growth Marketer produces the weekly batch from
    `marketing/content-calendar.md`; Docs & Release Notes publishes.
 4. **Pipeline (weekly):** Deal Desk drafts proposals/discount answers; founder
@@ -356,6 +383,12 @@ gate — that is both our safety net and our compliance story.
 ---
 
 ## 9. Go-to-market playbook summary
+
+**The credibility gate (hard rule, before any outbound):** no cold outreach
+until socials are credible, contact routes work, and both dogfooding orgs
+(/runkilo, Kugelpuls) have weeks of visible, real operation. A lead checks us
+before they reply — every surface must answer "serious company" in under a
+minute.
 
 **Local (Germany) — high-touch, founder-led:**
 - Channels: LinkedIn/XING personalized outreach, German SMB communities
@@ -409,16 +442,20 @@ Full model in `finance/unit-economics.md` (updated monthly by Runway Analyst).
 ## 12. Day-1 checklist (this week)
 
 1. ✅ Billing live, landing flipped to real pricing
-2. ⬜ **Hire the 3 new agents on /runkilo (AI CEO, Compliance Officer, Customer Success Lead) — specs in `company/org-design.md`**
-3. ⬜ Cloudflare Email Routing for hello@runkilo.com (sales inbox works)
-4. ⬜ Pick the 3 starter niches; write 2-line positioning per niche in `sales/pipeline.md`
-5. ⬜ Build first 100-lead slice of the list (Google Maps + LinkedIn + XING)
-6. ⬜ SDR agent: generate 10 personalized first-touch messages (DE) — founder approves
-7. ⬜ Ship demo assets: 3-min Loom (DE + EN), one-page PDF
-8. ⬜ First daily-log entry + weekly-review setup (Monday cadence)
-9. ⬜ Chief of Staff daily schedule verified in Runs
-10. ⬜ Design-partner offer page (private) for first 10
-11. ⬜ Book first 5 discovery calls
+2. ✅ Logo + media kit produced (RK monogram + twin green brackets), live on
+   product, socials and this plan
+3. ⬜ **Hire the 3 new agents on /runkilo (AI CEO, Compliance Officer, Customer Success Lead) — specs in `company/org-design.md`**
+4. ⬜ Cloudflare Email Routing for hello@runkilo.com (sales inbox works)
+5. ⬜ **Credibility pass on every social surface:** LinkedIn company + founder,
+   X, GitHub org, Product Hunt upcoming — branded, complete, contact linked
+6. ⬜ **Kugelpuls org as live testbed:** scheduled runs + Telegram approval
+   loop running daily; every failure logged and fixed
+7. ⬜ /runkilo org daily cadence verified in Runs (Chief of Staff, Growth batch)
+8. ⬜ Ship demo assets: 3-min Loom (DE + EN), one-page PDF
+9. ⬜ First daily-log entry + weekly-review setup (Monday cadence)
+10. ⬜ Design-partner offer page (private) — prepared, not promoted
+11. ⬜ Lead-list sourcing only (Google Maps + LinkedIn + XING) — **no outreach
+    until the Phase 0 credibility gate passes**
 
 ---
 
@@ -437,5 +474,6 @@ Full model in `finance/unit-economics.md` (updated monthly by Runway Analyst).
 
 ---
 
-*Prepared 2026-09-22. Owner: Peter (@Link711). Review: monthly, full revision
-quarterly. The living version of this file is `company/masterplan.md`.*
+*Prepared 2026-09-22, revised 2026-09-23 (credibility gate before outreach).
+Owner: Peter (@Link711). Review: monthly, full revision quarterly. The living
+version of this file is `company/masterplan/masterplan.md`.*

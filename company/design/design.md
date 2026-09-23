@@ -64,11 +64,13 @@ contents are already unzipped into `runkilo-media-kit/`).
 | Dashboard sidebar mark | same file (ink square via `bg-[#14161A]`) |
 | OG image (`[locale]/opengraph-image.tsx`) | dynamic; RK block + green brackets drawn in satori divs, domain from `SITE_URL` |
 
-**Open follow-ups:** apply the new logo to live social accounts (LinkedIn, X,
-GitHub, Product Hunt); regenerate the landing hero preview mock to reflect
-the new mark. (Resolved: high-res white-RK + green-brackets icon now exists
-as `runkilo-icon-white-green-1024w.png` and is the header/sidebar mark
-source.)
+**Open follow-ups:** apply the new logo to the remaining live social accounts
+(Instagram @runkiloai started 2026-09-23 with bio + brand mark; LinkedIn, X,
+GitHub, Product Hunt pending); regenerate the landing hero preview mock to
+reflect the new mark. (Resolved: high-res white-RK + green-brackets icon now
+exists as `runkilo-icon-white-green-1024w.png` and is the header/sidebar mark
+source. Masterplan investor PDFs EN + DE built by ChatGPT from the kit's brand
+system, 2026-09-23.)
 
 1. **One accent.** A single green (`#17604A`) carries all emphasis. No second
    accent color, no gradients, no decorative color.
