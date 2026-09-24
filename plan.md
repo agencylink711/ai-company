@@ -295,3 +295,23 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 4. Alexander's first weekly board report Monday 08:00 (runs Mon) — verify it fires in Runs.
 5. Founder decisions queued: LinkedIn personal vs company posting; Sales Navigator defer (recommended); send-channel confirmation.
 6. Backlog when time remains: GSC SA key cleanup, INNGEST_SIGNING_KEY_FALLBACK removal, Browserbase activation.
+
+### Session close (2026-09-24): per-org backend FIXED + credibility-gate tooling
+
+*(2026-09-23 session: logo live, credibility gate adopted as masterplan v1.1, investor PDFs, Instagram started — see AGENTS.md. The "first sales motion" list above is SUPERSEDED by the credibility gate: sourcing only, no sends.)*
+
+- **Backend organisation mapping FIXED, deployed, verified live (b759a8a)** — the user-reported major bugs (sidebar org jump; integrations not working per org) had three root causes: ① stale router-cached layout prop vs. cookie for the switcher → **integrations moved under `/org/[slug]/integrations`** (URL-driven org, explicit validated `orgId` in actions, old URL redirects); ② prod index `tool_connections_user_tool_active_uq` had silently lost its `orgId IS NULL` predicate (drizzle-kit never applied it) → per-org connects threw 23505 → index recreated manually; ③ `executeTool`/`listAgentRawTools` cross-org leak → both org-exact now. Verified end-to-end via `scripts/verify-org-mapping.ts` (real `TELEGRAM_GET_ME` for both orgs) + `scripts/smoke/s9-org-jump-fix.mjs` on prod.
+- **Legacy shared connections RETIRED by user** — 0 active tool connections; per-org OAuth connects are next (user-interactive), then re-verify the org-scoped chain.
+- **Branch workflow adopted** — feature branches + Vercel Preview → merge to main = prod; hotfixes direct.
+- **Opencode global skills installed** for Phases 0–2 + governance (find-skills, react-best-practices, web-design-guidelines, content-writer, saas-metrics, apify-ultimate-scraper, producthunt, cold-email, x-twitter-growth, saas-metrics-coach, seo-content, seo-content-brief, product-hunt-launch, social-media-content, linkedin, lead-generation) — details in AGENTS.md.
+- **"Running the org" skills research PARKED (user: later)** — Alexander/Vera/Nora have empty skills arrays; proposed set (board reporting, DSGVO/UWG compliance, churn/VoC, MRR/invoicing) recorded in AGENTS.md.
+- **Browserbase clarified** — never registered; agents' `web_research` is OFF; activation = register → key in `.env.local` + Vercel → redeploy. Apify = optional founder-side lead sourcing, free $5/mo credit ≈ 1k Maps results, avoid LinkedIn actors (ToS).
+
+### Next session (2026-09-25+): per-org connects verification + credibility buildout
+
+1. User does per-org OAuth connects (RunKilo: Gmail/Sheets/GitHub; Kugelpuls: Telegram/Slack/Gmail/Drive/Sheets) → verify org-scoped chain end-to-end: rows carry correct `orgId`, execution resolves `org:{id}`, real read-only tool call per org.
+2. Credibility-gate socials buildout (LinkedIn company + founder, X, GitHub org, PH upcoming — branded with the media kit, contact-linked, 2+ weeks active before ANY outreach; finish Instagram on mobile).
+3. Demo assets: 3-min Loom DE/EN + one-pager.
+4. Alexander's first weekly board report Monday 08:00 — verify it fires in Runs.
+5. Parked: "running the org" skills (catalog additions + agent assignments); founder decision: LinkedIn personal vs company posting.
+6. Backlog: lint `Date.now` errors in `org/[slug]/analytics/page.tsx` (main + stale `.kilo/worktrees/plastic-trumpet/` copy), GSC SA key cleanup, `INNGEST_SIGNING_KEY_FALLBACK` removal, Browserbase/Apify signups when needed.
