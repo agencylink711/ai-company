@@ -5,7 +5,7 @@ const page = ctx.pages().find(p => p.url().includes("runkilo.com"));
 await page.bringToFront();
 await page.goto("https://www.runkilo.com/en/org/kugelpuls", { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForTimeout(5000);
-await page.goto("https://www.runkilo.com/en/integrations", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto("https://www.runkilo.com/en/org/kugelpuls/integrations", { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForTimeout(5000);
 const body = await page.locator("body").innerText();
 console.log("KUGELPULS_HEADER:", body.includes("Integrations — Kugelpuls") ? "✓ Integrations — Kugelpuls" : "mismatch");

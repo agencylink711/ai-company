@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Check, ChevronsUpDown, Sparkles, X } from "lucide-react";
@@ -43,7 +44,7 @@ import {
   refineAgentFields,
   updateAgent,
 } from "@/app/[locale]/(dashboard)/agents/actions";
-import { getConnectorStates } from "@/app/[locale]/(dashboard)/integrations/actions";
+import { getConnectorStates } from "@/app/[locale]/(dashboard)/org/[slug]/integrations/actions";
 import { CONNECTOR_CATALOG } from "@/lib/connectors";
 import {
   SKILL_CATALOG,
@@ -152,8 +153,13 @@ function EditForm({
   onClose: () => void;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const t = useTranslations("agents");
   const { user } = useUserDetail();
+  const orgSlug = pathname.match(/^\/org\/([^/]+)/)?.[1];
+  const integrationsPath = orgSlug
+    ? `/org/${orgSlug}/integrations`
+    : "/dashboard";
   const [pending, startTransition] = useTransition();
   const [aiPending, startAiTransition] = useTransition();
   const [name, setName] = useState(agent.name);
@@ -179,7 +185,7 @@ function EditForm({
 
   useEffect(() => {
     let cancelled = false;
-    getConnectorStates()
+    getConnectorStates(agent.orgId)
       .then((rows) => {
         if (!cancelled) {
           setConnected(
@@ -381,7 +387,7 @@ function EditForm({
               ) : (
                 <p className="text-muted-foreground text-xs">
                   {t("connectMoreTools")}{" "}
-                  <Link href="/integrations" className="underline">
+                  <Link href={integrationsPath} className="underline">
                     {t("integrationsLink")}
                   </Link>
                 </p>

@@ -13,7 +13,7 @@ import {
   getConnectorStates,
   startConnect,
   type ConnectorState,
-} from "@/app/[locale]/(dashboard)/integrations/actions";
+} from "@/app/[locale]/(dashboard)/org/[slug]/integrations/actions";
 
 const CATEGORY_ORDER = [
   "Communication",
@@ -38,7 +38,15 @@ function colorFor(slug: string): string {
   return palette[hash % palette.length];
 }
 
-export function IntegrationsCatalog({ configured }: { configured: boolean }) {
+export function IntegrationsCatalog({
+  configured,
+  orgId,
+  orgPath,
+}: {
+  configured: boolean;
+  orgId: string;
+  orgPath: string;
+}) {
   const t = useTranslations("integrations");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -51,22 +59,23 @@ export function IntegrationsCatalog({ configured }: { configured: boolean }) {
 
   function refresh() {
     startTransition(async () => {
-      const rows = await getConnectorStates();
+      const rows = await getConnectorStates(orgId);
       setStates(Object.fromEntries(rows.map((r) => [r.slug, r])));
     });
   }
 
   useEffect(() => {
     refresh();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orgId]);
 
   useEffect(() => {
     if (!connectedSlug) return;
-    completeConnect(connectedSlug)
+    completeConnect(orgId, connectedSlug)
       .then((res) => {
         if (res.ok) {
           refresh();
-          router.replace("/integrations");
+          router.replace(orgPath);
         } else {
           setError(t("finishAuthorization", { connector: connectedSlug }));
         }
@@ -75,13 +84,13 @@ export function IntegrationsCatalog({ configured }: { configured: boolean }) {
         setError(t("verifyFailed", { connector: connectedSlug })),
       );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [connectedSlug]);
+  }, [connectedSlug, orgId, orgPath]);
 
   async function handleConnect(def: ConnectorDef) {
     setError(null);
     setConnecting(def.slug);
     try {
-      const { redirectUrl } = await startConnect(def.slug);
+      const { redirectUrl } = await startConnect(orgId, def.slug);
       window.location.assign(redirectUrl);
     } catch (e) {
       setError(e instanceof Error ? e.message : t("startFailed"));
@@ -92,7 +101,7 @@ export function IntegrationsCatalog({ configured }: { configured: boolean }) {
   async function handleDisconnect(slug: string) {
     setError(null);
     try {
-      await disconnect(slug);
+      await disconnect(orgId, slug);
       refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : t("disconnectFailed"));

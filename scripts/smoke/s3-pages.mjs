@@ -21,7 +21,7 @@ async function checkPage(url, mustInclude, name, shotName) {
 
 try {
   // Integrations: connected badges
-  await checkPage(`${BASE}/en/integrations`, ["Integrations", "Gmail", "Active"], "integrations", "s3-integrations");
+  await checkPage(`${BASE}/en/org/runkilo/integrations`, ["Integrations", "Gmail", "Active"], "integrations", "s3-integrations");
   const body = await page.locator("body").innerText();
   const activeTools = ["Gmail", "Telegram", "Slack", "Google Drive", "Google Sheets"].filter(
     (t) => new RegExp(`${t}[\\s\\S]{0,400}Active`).test(body)

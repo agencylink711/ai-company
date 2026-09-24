@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, isNull, or, sql } from "drizzle-orm";
 import { Composio } from "@composio/core";
 import { decrypt, encrypt } from "@/lib/crypto";
 import { db } from "@/db";
@@ -95,8 +95,10 @@ export async function executeTool(
   args: Record<string, unknown>,
 ): Promise<unknown> {
   const composio = getComposio();
-  // Prefer the org-scoped connection for this toolkit; fall back to the
+  // Resolve the identity from THIS org's connection only; fall back to the
   // legacy user-level row (shared across orgs) when no org row exists.
+  // Never pick up another org's row — that would execute with a foreign
+  // identity and leak cross-org data.
   let composioKey = userId;
   if (orgId) {
     const [row] = await db
@@ -107,8 +109,10 @@ export async function executeTool(
           eq(toolConnections.userId, userId),
           eq(toolConnections.toolSlug, toolSlug),
           eq(toolConnections.status, "active"),
+          or(eq(toolConnections.orgId, orgId), isNull(toolConnections.orgId)),
         ),
       )
+      // org-scoped row first (NULL/legacy last)
       .orderBy(sql`${toolConnections.orgId} nulls last`)
       .limit(1);
     if (row?.orgId) composioKey = orgComposioKey(row.orgId);

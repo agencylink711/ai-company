@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { orgs } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
@@ -25,7 +25,11 @@ export async function getActiveOrg(): Promise<ActiveOrg | null> {
   let cookieSlug: string | undefined;
   try {
     const userRow = await requireUserRow();
-    userOrgs = await db.select().from(orgs).where(eq(orgs.userId, userRow.id));
+    userOrgs = await db
+      .select()
+      .from(orgs)
+      .where(eq(orgs.userId, userRow.id))
+      .orderBy(asc(orgs.createdAt));
     cookieSlug = (await cookies()).get(ACTIVE_ORG_COOKIE)?.value;
   } catch {
     return null;

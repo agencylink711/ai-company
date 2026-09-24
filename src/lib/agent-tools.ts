@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull, or } from "drizzle-orm";
 import { jsonSchema, tool, type ToolSet } from "ai";
 import { z } from "zod";
 import { db } from "@/db";
@@ -20,6 +20,8 @@ const MAX_TOOLS_PER_RUN = 40;
 async function listAgentRawTools(
   agent: typeof agentConfigs.$inferSelect,
 ) {
+  // Only this org's connections (plus legacy shared rows) count: a toolkit
+  // connected in another organisation must not leak tools into this agent.
   const connected = await db
     .select({ slug: toolConnections.toolSlug })
     .from(toolConnections)
@@ -27,6 +29,10 @@ async function listAgentRawTools(
       and(
         eq(toolConnections.userId, agent.userId),
         eq(toolConnections.status, "active"),
+        or(
+          eq(toolConnections.orgId, agent.orgId),
+          isNull(toolConnections.orgId),
+        ),
       ),
     );
   const connectedSlugs = new Set(connected.map((c) => c.slug));

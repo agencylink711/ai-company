@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import {
@@ -22,6 +23,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useUserDetail } from "@/context/user-detail-context";
+import {
+  readActiveOrgCookie,
+  subscribeActiveOrgCookie,
+  writeActiveOrgCookie,
+} from "@/lib/active-org-cookie";
 import { useTranslations } from "next-intl";
 
 const AGENT_LIMIT: Record<string, number> = { free: 5, pro: 25, business: 100 };
@@ -42,9 +48,17 @@ export function Sidebar({
   const agentLimit = AGENT_LIMIT[user.plan] ?? 5;
 
   const orgMatch = pathname.match(/^\/org\/([^/]+)/);
-  // URL wins on org pages; everywhere else the persisted active org applies
-  // (cookie synced on switch + on /org/[slug] mount).
-  const activeSlug = orgMatch?.[1] ?? activeSlugProp ?? orgs[0]?.slug;
+  // The server-provided prop can be stale: the layout RSC payload is reused
+  // from the router cache on soft navigation, so the cookie it was rendered
+  // with may predate an org switch. The URL wins on org pages; on global
+  // pages the live cookie (synced on switch + on /org/[slug] mount) overrides
+  // the stale prop.
+  const cookieSlug = useSyncExternalStore(
+    subscribeActiveOrgCookie,
+    readActiveOrgCookie,
+    () => undefined,
+  );
+  const activeSlug = orgMatch?.[1] ?? cookieSlug ?? activeSlugProp ?? orgs[0]?.slug;
   const section = orgMatch ? pathname.replace(/^\/org\/[^/]+/, "") : "";
 
   function navHref(kind: "org" | "global", path: string): string {
@@ -53,7 +67,7 @@ export function Sidebar({
   }
 
   function switchOrg(slug: string) {
-    document.cookie = `acr_org=${slug}; path=/; max-age=31536000; samesite=lax`;
+    writeActiveOrgCookie(slug);
     router.push(`/org/${slug}${section}`);
   }
 
@@ -62,7 +76,7 @@ export function Sidebar({
     { href: "", labelKey: "nav.organisation", icon: Network, kind: "org" },
     { href: "/agents", labelKey: "nav.agents", icon: Bot, kind: "org" },
     { href: "/runs", labelKey: "nav.runs", icon: ListChecks, kind: "org" },
-    { href: "/integrations", labelKey: "nav.integrations", icon: Plug, kind: "global" },
+    { href: "/integrations", labelKey: "nav.integrations", icon: Plug, kind: "org" },
     { href: "/skills", labelKey: "nav.skills", icon: Sparkles, kind: "global" },
     { href: "/templates", labelKey: "nav.templates", icon: Building2, kind: "global" },
     { href: "/settings", labelKey: "nav.settings", icon: Settings, kind: "global" },
