@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, isNull, or } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, or } from "drizzle-orm";
 import { headers } from "next/headers";
 import { db } from "@/db";
 import { orgs, toolConnections } from "@/db/schema";
@@ -140,7 +140,11 @@ export async function completeConnect(
     })
     .onConflictDoUpdate({
       target: [toolConnections.userId, toolConnections.orgId, toolConnections.toolSlug],
-      targetWhere: eq(toolConnections.status, "active"),
+      // Must imply the index predicates: org rows = status active AND orgId NOT NULL.
+      targetWhere: and(
+        eq(toolConnections.status, "active"),
+        isNotNull(toolConnections.orgId),
+      ),
       set: {
         composioConnectedAccountId: encryptAccountId(accountId),
         status: "active",
