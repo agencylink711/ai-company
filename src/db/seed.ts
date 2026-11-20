@@ -1,12 +1,12 @@
 import { config } from "dotenv";
 config({ path: ".env.local" });
 
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import postgres from "postgres";
+import { drizzle } from "drizzle-orm/postgres-js";
 import { orgTemplates } from "@/db/schema";
 import { SEED_TEMPLATES } from "@/lib/seed-templates";
 
-const db = drizzle(neon(process.env.DATABASE_URL!));
+const db = drizzle(postgres(process.env.DATABASE_URL!, { max: 1, prepare: false }));
 
 async function seed() {
   for (const t of SEED_TEMPLATES) {

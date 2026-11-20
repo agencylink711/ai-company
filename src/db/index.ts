@@ -1,7 +1,10 @@
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import postgres from "postgres";
+import { drizzle } from "drizzle-orm/postgres-js";
 import { env } from "@/lib/env";
 
-const sql = neon(env.DATABASE_URL);
+// Prisma Postgres pooled connection (PgBouncer transaction mode):
+// - prepare: false — named prepared statements are not shared across pool slots.
+// - max: 1 — serverless functions each hold one slot; the free pool allows 10.
+const client = postgres(env.DATABASE_URL, { max: 1, prepare: false, connect_timeout: 15 });
 
-export const db = drizzle(sql, { schema: { } });
+export const db = drizzle(client, { schema: {} });

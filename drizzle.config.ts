@@ -5,6 +5,7 @@ export default defineConfig({
   out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    // DDL needs a session-level connection; the app uses the pooled URL.
+    url: (process.env.DIRECT_URL ?? process.env.DATABASE_URL)!,
   },
 });

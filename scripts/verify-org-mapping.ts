@@ -1,15 +1,15 @@
 import { config } from "dotenv";
 config({ path: ".env.local" });
 
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import postgres from "postgres";
+import { drizzle } from "drizzle-orm/postgres-js";
 import { and, asc, eq, isNull, or, sql } from "drizzle-orm";
 import { Composio } from "@composio/core";
 import { orgs, toolConnections, users } from "../src/db/schema";
 
 const SUPERUSER_EMAIL = "agencylink711@gmail.com";
 
-const drizzleDb = drizzle(neon(process.env.DATABASE_URL!));
+const drizzleDb = drizzle(postgres(process.env.DATABASE_URL!, { max: 1, prepare: false }));
 const composio = new Composio();
 
 /** Fixed executeTool identity resolution (mirrors src/lib/composio.ts). */
