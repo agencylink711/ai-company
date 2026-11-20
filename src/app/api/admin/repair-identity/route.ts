@@ -46,7 +46,8 @@ export async function GET() {
     for (const r of rows) detail.push({ ...r, children: await childCounts(r.id) });
     return Response.json({ clerkId: g.clerkId, rows: detail }, { headers: { "cache-control": "no-store" } });
   } catch (e) {
-    return Response.json({ error: (e as Error).message }, { status: 500 });
+    const err = e as Error & { cause?: Error };
+    return Response.json({ error: err.message, cause: err.cause?.message }, { status: 500 });
   }
 }
 
