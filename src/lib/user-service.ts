@@ -1,7 +1,7 @@
 import "server-only";
 
 import { auth, currentUser } from "@clerk/nextjs/server";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { users, type User } from "@/db/schema";
 
@@ -18,6 +18,74 @@ export type DashboardUser = {
 };
 
 const SUPERUSER_EMAILS = new Set(["agencylink711@gmail.com"]);
+
+/** Emails are case-insensitive at every provider (Gmail, Clerk). Never compare raw. */
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+function isSuperuserEmail(email: string): boolean {
+  return SUPERUSER_EMAILS.has(normalizeEmail(email));
+}
+
+/**
+ * Resolve the users row for the signed-in Clerk identity.
+ *
+ * Clerk user IDs are not stable across Clerk account/instance changes. When a
+ * new ID signs in with a known email, reuse that email's row instead of
+ * inserting a second one — otherwise orgs, agents and connections get orphaned
+ * on the old row. Compare emails case-insensitively; Postgres' plain unique
+ * index on email is case-sensitive, so "A@mail" and "a@mail" are different rows.
+ */
+async function resolveUserRow(
+  clerkId: string,
+  email: string,
+  name: string | null,
+): Promise<User> {
+  const normalized = normalizeEmail(email);
+  const superuser = isSuperuserEmail(email);
+
+  const byClerk = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
+  if (byClerk.length > 0) {
+    const row = byClerk[0];
+    if (superuser && !row.isSuperuser) {
+      const [updated] = await db
+        .update(users)
+        .set({ isSuperuser: true })
+        .where(eq(users.id, row.id))
+        .returning();
+      return updated ?? row;
+    }
+    return row;
+  }
+
+  // New Clerk ID for an existing email: claim the existing row.
+  const byEmail = await db
+    .select()
+    .from(users)
+    .where(sql`lower(${users.email}) = ${normalized}`)
+    .limit(1);
+  if (byEmail.length > 0) {
+    const row = byEmail[0];
+    const [updated] = await db
+      .update(users)
+      .set({ clerkId, isSuperuser: row.isSuperuser || superuser })
+      .where(eq(users.id, row.id))
+      .returning();
+    return updated ?? row;
+  }
+
+  const [inserted] = await db
+    .insert(users)
+    .values({ clerkId, email: normalized, name, isSuperuser: superuser })
+    .onConflictDoNothing()
+    .returning();
+  if (inserted) return inserted;
+
+  const [raced] = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
+  if (raced) return raced;
+  throw new Error("Failed to provision user row");
+}
 
 const FALLBACK_USER: DashboardUser = {
   id: "00000000-0000-0000-0000-000000000000",
@@ -42,32 +110,7 @@ export async function requireUserRow(): Promise<User> {
   const name =
     [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") || null;
 
-  const isSuperuser = SUPERUSER_EMAILS.has(email);
-
-  const existing = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-  if (existing.length > 0) {
-    const row = existing[0];
-    if (isSuperuser && !row.isSuperuser) {
-      const [updated] = await db
-        .update(users)
-        .set({ isSuperuser: true })
-        .where(eq(users.id, row.id))
-        .returning();
-      return updated ?? row;
-    }
-    return row;
-  }
-
-  const inserted = await db
-    .insert(users)
-    .values({ clerkId, email, name, isSuperuser })
-    .onConflictDoNothing()
-    .returning();
-  if (inserted.length > 0) return inserted[0];
-
-  const raced = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-  if (raced.length === 0) throw new Error("Failed to provision user row");
-  return raced[0];
+  return resolveUserRow(clerkId, email, name);
 }
 
 export async function getOrCreateDashboardUser(): Promise<DashboardUser> {
@@ -79,29 +122,8 @@ export async function getOrCreateDashboardUser(): Promise<DashboardUser> {
   const name = clerkUser ? [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || null : null;
 
   try {
-    const existing = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-    if (existing.length > 0) {
-      const row = existing[0];
-      if (SUPERUSER_EMAILS.has(row.email) && !row.isSuperuser) {
-        const [updated] = await db
-          .update(users)
-          .set({ isSuperuser: true })
-          .where(eq(users.id, row.id))
-          .returning();
-        return { ...(updated ?? row), name: row.name ?? name };
-      }
-      return { ...row, name: row.name ?? name };
-    }
-
-    const inserted = await db
-      .insert(users)
-      .values({ clerkId, email, name, isSuperuser: SUPERUSER_EMAILS.has(email) })
-      .onConflictDoNothing()
-      .returning();
-    if (inserted.length > 0) return inserted[0];
-
-    const raced = await db.select().from(users).where(eq(users.clerkId, clerkId)).limit(1);
-    return raced[0] ?? { ...FALLBACK_USER, clerkId };
+    const row = await resolveUserRow(clerkId, email, name);
+    return { ...row, name: row.name ?? name };
   } catch {
     // DB unreachable (e.g. missing real DATABASE_URL) — render shell with defaults
     return { ...FALLBACK_USER, clerkId, email, name };
