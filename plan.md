@@ -357,3 +357,19 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 - Re-do per-org Composio OAuth (RunKilo: Gmail + Google Drive at minimum for Alexander's Monday board report as a Doc), then wire `googledrive` into Alexander's tools.
 - Decide the work contract per agent: what triggers a run, what it reads, what it writes, who approves, where the output lands. No outbound email while the credibility gate is open — drafts only.
 - See the dedicated answer in the session transcript for the concrete activation sequence.
+
+### Session close (2026-11-20, later): goals hierarchy + Employee UI built
+
+- **Decision**: an organisation without written goals is meaningless. Built a three-level goal hierarchy (Company → Department → Employee) before starting scheduled runs or tool connections.
+- **Schema/seed**: `longTermGoal` + `standingObjectives` added to `orgs`, `departments`, `agentConfigs`; new `shortTermGoals` table (text + nullable due date + done state, scoped by company/department/employee). `scripts/seed-goals.ts` parsed `company/org-design/goals-draft.md` and seeded 71 goals across 1 company, 9 departments and 13 employees. Due dates from the draft are preserved; "on trigger" goals have a null date.
+- **UI**: clicking an employee card or a department header opens a wide editable panel (65% desktop, full-screen sheet on mobile, with a Wide/Full screen toggle). Every field is click-to-edit: goals, role, skills, tools, schedule, objective, instructions, output format, status. Run/Chat stay on the card. New top-level **Company** page in the org navigation for company-level goals. Light/dark theme toggle added to dashboard and landing headers, class-based via next-themes with dark landing CSS overrides.
+- **Terminology**: every user-facing "Agent" became "Employee" across all four locales, hardcoded UI labels, template descriptions and notification comments. Internal identifiers and URL paths stay `/agents` by deliberate choice.
+- **Design record**: `docs/superpowers/specs/2026-11-20-employee-goals-and-ui-design.md` plus the goals draft. OCR review: 29 files, 0 findings. Commit `cf735b4`. Typecheck, lint (changed files), and `npm run build` all pass. Live prod verified: Company page renders goals, Employees page shows Goals links and Employee wording with no "agent" text, Alexander's panel opens with all goal and field sections, theme toggle flips `light` → `dark` on `<html>`.
+- **Audio listening aids** (local, uncommitted): `company/org-design/goals-draft.mp3` (~15 min) and `company/masterplan/masterplan-en.mp3` (~29 min, masterplan v1.1 English source, predates this migration).
+
+### Next session: employee activation, resuming
+
+1. Seed the first scheduled `agent_runs` rows for the 13 scheduled employees (`ensureNextRun` equivalent) so the 15-min Inngest sweep has work to queue.
+2. Verify Inngest Cloud Sync picked up `*/15 * * * *`; watch `/en/runs` for completed/failed/awaiting_approval.
+3. Re-connect RunKilo Gmail + Google Drive per-org, then add `googledrive` to Alexander's tools for the Monday 08:00 board report as a Doc.
+4. Keep all output draft-only while the Phase 0 credibility gate is open.
