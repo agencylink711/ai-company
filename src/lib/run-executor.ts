@@ -104,7 +104,7 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
       status: "failed",
       startedAt: now.toISOString(),
       completedAt: new Date().toISOString(),
-      error: agent ? `Agent is ${agent.status}` : "Agent not found",
+      error: agent ? `Employee is ${agent.status}` : "Employee not found",
     });
     await db
       .update(agentRuns)

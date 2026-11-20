@@ -411,7 +411,7 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
     slug: "ai-automation-agency",
     name: "AI Automation Agency",
     description:
-      "Build, run and improve AI automations for clients — agent ops, prompt engineering, integrations and client success in one team.",
+      "Build, run and improve AI automations for clients — employee operations, prompt engineering, integrations and client success in one team.",
     icon: "bot",
     complianceLevel: "standard",
     isFeatured: true,
@@ -452,11 +452,11 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
           ],
         },
         {
-          name: "Agent Development",
+          name: "Employee Development",
           roles: [
             role(
               "Prompt Engineer",
-              "Draft and refine system prompts, instructions and evaluation rubrics for client agents.",
+              "Draft and refine system prompts, instructions and evaluation rubrics for client employees.",
               "Write prompts with role, objective, constraints and output format. Always include an approval rule for write actions. Version every change in one line.",
               ["prompt engineering", "evaluation", "documentation"],
               ["github"],

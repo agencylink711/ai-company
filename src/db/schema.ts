@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -99,6 +100,8 @@ export const orgs = pgTable(
     slug: varchar({ length: 100 }).notNull(),
     orgTemplateId: uuid().references(() => orgTemplates.id),
     chart: jsonb().$type<OrgChart>(),
+    longTermGoal: text(),
+    standingObjectives: jsonb().$type<string[]>().notNull().default([]),
     createdAt: timestamp().notNull().defaultNow(),
   },
   (t) => [
@@ -129,6 +132,8 @@ export const agentConfigs = pgTable(
     outputFormat: text(),
     role: varchar({ length: 255 }),
     department: varchar({ length: 255 }),
+    longTermGoal: text(),
+    standingObjectives: jsonb().$type<string[]>().notNull().default([]),
     pinnedRank: integer(),
     parentAgentId: varchar({ length: 255 }).references(
       (): AnyPgColumn => agentConfigs.agentId,
@@ -267,11 +272,39 @@ export const departments = pgTable(
       .notNull()
       .references(() => orgs.id, { onDelete: "cascade" }),
     name: varchar({ length: 100 }).notNull(),
+    longTermGoal: text(),
+    standingObjectives: jsonb().$type<string[]>().notNull().default([]),
     pinnedRank: integer(),
     position: integer().notNull().default(0),
     createdAt: timestamp().notNull().defaultNow(),
   },
   (t) => [uniqueIndex("departments_org_name_uq").on(t.orgId, t.name)],
+);
+
+/**
+ * Short-term goals at company, department or employee level.
+ * Exactly one scope field is set: none = company, departmentId or employeeId.
+ */
+export const shortTermGoals = pgTable(
+  "short_term_goals",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    orgId: uuid()
+      .notNull()
+      .references(() => orgs.id, { onDelete: "cascade" }),
+    departmentId: uuid().references(() => departments.id, { onDelete: "cascade" }),
+    employeeId: uuid().references(() => agentConfigs.id, { onDelete: "cascade" }),
+    text: varchar({ length: 500 }).notNull(),
+    dueDate: date({ mode: "string" }),
+    done: boolean().notNull().default(false),
+    position: integer().notNull().default(0),
+    createdAt: timestamp().notNull().defaultNow(),
+  },
+  (t) => [
+    index("short_term_goals_org_id_idx").on(t.orgId),
+    index("short_term_goals_department_id_idx").on(t.departmentId),
+    index("short_term_goals_employee_id_idx").on(t.employeeId),
+  ],
 );
 
 export const pageviews = pgTable(

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTransition } from "react";
-import { Pin, PinOff, Plus } from "lucide-react";
+import { Pencil, Pin, PinOff, Plus } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,12 +25,14 @@ export function DepartmentSectionHeader({
   pinnedRank,
   agentCount,
   unassigned = false,
+  onOpenGoals,
 }: {
   orgSlug: string;
   name: string;
   pinnedRank: number | null;
   agentCount: number;
   unassigned?: boolean;
+  onOpenGoals?: () => void;
 }) {
   const t = useTranslations("agents");
   const [pending, startTransition] = useTransition();
@@ -56,6 +58,15 @@ export function DepartmentSectionHeader({
         </span>
       )}
       <span className="text-muted-foreground text-xs">· {agentCount}</span>
+      {onOpenGoals && (
+        <button
+          type="button"
+          className="text-primary inline-flex items-center gap-1 text-xs hover:underline"
+          onClick={onOpenGoals}
+        >
+          <Pencil className="size-3" /> Goals
+        </button>
+      )}
       {!unassigned && (
         <Link
           href={`/agents/create?org=${orgSlug}&department=${encodeURIComponent(name)}`}

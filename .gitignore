@@ -43,3 +43,6 @@ graphify-out/
 
 # local screenshots (may contain secrets from dashboard pages)
 screenshots/
+
+# local brainstorming mockups
+.superpowers/

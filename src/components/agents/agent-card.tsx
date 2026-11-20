@@ -53,10 +53,12 @@ export function AgentCard({
   agent,
   orgSlug,
   canHaveSubagents = false,
+  onOpenGoals,
 }: {
   agent: AgentConfig;
   orgSlug?: string;
   canHaveSubagents?: boolean;
+  onOpenGoals?: () => void;
 }) {
   const t = useTranslations("agents");
   const [editOpen, setEditOpen] = useState(false);
@@ -88,24 +90,31 @@ export function AgentCard({
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex-row items-start gap-3 space-y-0">
-        <AgentAvatar agentId={agent.agentId} name={agent.name} />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            {agent.pinnedRank !== null && (
-              <span className="inline-flex items-center gap-0.5 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
-                <Pin className="size-3" /> {agent.pinnedRank}
-              </span>
-            )}
-            <h3 className="truncate font-medium">{agent.name}</h3>
-            <Badge variant="outline" className={STATUS_STYLE[agent.status]}>
-              {agent.status}
-            </Badge>
+        <button
+          type="button"
+          className="flex min-w-0 flex-1 items-start gap-3 text-left"
+          aria-label={`Edit ${agent.name}`}
+          onClick={() => onOpenGoals?.()}
+        >
+          <AgentAvatar agentId={agent.agentId} name={agent.name} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              {agent.pinnedRank !== null && (
+                <span className="inline-flex items-center gap-0.5 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                  <Pin className="size-3" /> {agent.pinnedRank}
+                </span>
+              )}
+              <h3 className="truncate font-medium">{agent.name}</h3>
+              <Badge variant="outline" className={STATUS_STYLE[agent.status]}>
+                {agent.status}
+              </Badge>
+            </div>
+            <p className="text-muted-foreground truncate text-xs">
+              {agent.role ?? t("defaultRole")}
+              {agent.department ? ` · ${agent.department}` : ""}
+            </p>
           </div>
-          <p className="text-muted-foreground truncate text-xs">
-            {agent.role ?? t("defaultRole")}
-            {agent.department ? ` · ${agent.department}` : ""}
-          </p>
-        </div>
+        </button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button

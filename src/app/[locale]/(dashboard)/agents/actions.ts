@@ -259,12 +259,15 @@ export async function updateAgent(
   patch: {
     name?: string;
     description?: string;
+    role?: string | null;
     objective?: string;
     instructions?: string;
     skills?: string[];
     tools?: string[];
     schedule?: AgentSchedule | null;
     outputFormat?: string;
+    longTermGoal?: string | null;
+    standingObjectives?: string[];
   },
 ): Promise<void> {
   const userRow = await requireUserRow();

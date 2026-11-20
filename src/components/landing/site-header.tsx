@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { Show, SignInButton } from "@clerk/nextjs";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/dashboard/language-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type NavItem = { href: string; label: string };
 
@@ -35,6 +36,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </nav>
 
         <div className="lp-header-actions">
+          <ThemeToggle />
           <LanguageSwitcher />
           <Show when="signed-out">
             <SignInButton mode="modal" forceRedirectUrl="/dashboard">

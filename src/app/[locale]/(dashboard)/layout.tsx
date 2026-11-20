@@ -6,6 +6,7 @@ import { UserButton } from "@clerk/nextjs";
 import { UserDetailProvider } from "@/context/user-detail-context";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { LanguageSwitcher } from "@/components/dashboard/language-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Toaster } from "@/components/ui/sonner";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
 import { getActiveOrg } from "@/lib/org-context";
@@ -42,6 +43,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             </div>
           )}
           <header className="flex items-center justify-end gap-4 border-b px-6 py-3">
+            <ThemeToggle />
             <LanguageSwitcher />
             <span className="text-sm text-muted-foreground">
               {clerkUser ? [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || clerkUser.username : ""}

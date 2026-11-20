@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { eq } from "drizzle-orm";
 import { Button } from "@/components/ui/button";
-import { AgentCard } from "@/components/agents/agent-card";
-import { DepartmentSectionHeader } from "@/components/agents/department-section-header";
-import { CreateDepartmentForm } from "@/components/agents/create-department-form";
+import { EmployeesView } from "@/components/goals/employees-view";
+import type { GoalRow } from "@/components/goals/goal-panel";
+import { db } from "@/db";
+import { shortTermGoals } from "@/db/schema";
 import {
   listAgentsForOrg,
   listDepartments,
@@ -22,8 +24,24 @@ export default async function OrgAgentsPage({
   const t = await getTranslations("agents");
   const agents = await listAgentsForOrg(org.id);
   const visible = agents.filter((a) => a.status !== "archived");
-  const archivedCount = agents.length - visible.length;
   const departments = await listDepartments(org.id);
+  const goalRows = await db
+    .select()
+    .from(shortTermGoals)
+    .where(eq(shortTermGoals.orgId, org.id));
+
+  const goalsByEmployee: Record<string, GoalRow[]> = {};
+  const goalsByDepartment: Record<string, GoalRow[]> = {};
+  for (const g of goalRows) {
+    const row: GoalRow = {
+      id: g.id,
+      text: g.text,
+      dueDate: g.dueDate,
+      done: g.done,
+    };
+    if (g.employeeId) (goalsByEmployee[g.employeeId] ??= []).push(row);
+    else if (g.departmentId) (goalsByDepartment[g.departmentId] ??= []).push(row);
+  }
 
   const byDepartment = new Map<string, typeof visible>();
   for (const a of visible) {
@@ -34,6 +52,18 @@ export default async function OrgAgentsPage({
   }
   const listed = new Set(departments.map((d) => d.name));
   const extras = [...byDepartment.keys()].filter((k) => !listed.has(k));
+
+  const sections = departments
+    .map((department) => ({
+      department,
+      members: orderWithPins(byDepartment.get(department.name) ?? []),
+    }))
+    .filter((s) => s.members.length > 0);
+
+  const extraSections = extras.map((name) => {
+    const department = departments.find((d) => d.name === name);
+    return { name, department, members: orderWithPins(byDepartment.get(name) ?? []) };
+  });
 
   return (
     <main className="flex-1 p-8">
@@ -69,64 +99,13 @@ export default async function OrgAgentsPage({
           </div>
         </div>
       ) : (
-        <div className="space-y-8">
-          {departments.map((dept) => {
-            const members = byDepartment.get(dept.name) ?? [];
-            if (members.length === 0) return null;
-            return (
-              <section key={dept.id}>
-                <DepartmentSectionHeader
-                  orgSlug={slug}
-                  name={dept.name}
-                  pinnedRank={dept.pinnedRank}
-                  agentCount={members.length}
-                />
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  {orderWithPins(members).map((agent) => (
-                    <AgentCard
-                      key={agent.id}
-                      agent={agent}
-                      orgSlug={slug}
-                      canHaveSubagents
-                    />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-          {extras.map((dept) => {
-            const members = byDepartment.get(dept) ?? [];
-            return (
-              <section key={dept || "unassigned"}>
-                <DepartmentSectionHeader
-                  orgSlug={slug}
-                  name={dept}
-                  pinnedRank={null}
-                  agentCount={members.length}
-                  unassigned={!dept}
-                />
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  {orderWithPins(members).map((agent) => (
-                    <AgentCard
-                      key={agent.id}
-                      agent={agent}
-                      orgSlug={slug}
-                      canHaveSubagents
-                    />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-
-          <CreateDepartmentForm orgSlug={slug} />
-
-          {archivedCount > 0 && (
-            <p className="text-muted-foreground text-xs">
-              {t("archivedCount", { count: archivedCount })}
-            </p>
-          )}
-        </div>
+        <EmployeesView
+          orgSlug={slug}
+          sections={sections}
+          extras={extraSections}
+          goalsByEmployee={goalsByEmployee}
+          goalsByDepartment={goalsByDepartment}
+        />
       )}
     </main>
   );

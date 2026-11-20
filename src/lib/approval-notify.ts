@@ -5,7 +5,7 @@ import { db } from "@/db";
 import { orgs, users } from "@/db/schema";
 import { appBaseUrl, isEmailConfigured, sendEmail } from "@/lib/email";
 
-/** Best-effort: email the org owner that an agent is waiting on an approval. Never throws. */
+/** Best-effort: email the org owner that an employee is waiting on an approval. Never throws. */
 export async function notifyOwnerApproval(opts: {
   orgId: string;
   summary: string;

@@ -26,6 +26,24 @@
   color: var(--lp-ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+.dark .landing {
+  --lp-ink: #f3f1ec;
+  --lp-ink-soft: #d9d6cf;
+  --lp-muted: #a8a9a6;
+  --lp-paper: #121417;
+  --lp-surface: #1b1e22;
+  --lp-hairline: #30343a;
+  --lp-accent: #4ec39a;
+  --lp-accent-strong: #7ad9b6;
+  --lp-accent-tint: #16302a;
+  --lp-ok: #6fd08a;
+  --lp-run: #e0b25e;
+  --lp-wait: #e89368;
+  --lp-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --lp-shadow-pop: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
 .landing h1,
 .landing h2 {
   font-family: var(--font-fraunces), Georgia, serif;
