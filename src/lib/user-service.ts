@@ -15,6 +15,8 @@ export type DashboardUser = {
   agentCredits: number;
   usageCredits: number;
   stripeCustomerId: string | null;
+  /** Set when the database is unreachable and this is a synthetic shell user. */
+  dbUnavailable?: boolean;
 };
 
 const SUPERUSER_EMAILS = new Set(["agencylink711@gmail.com"]);
@@ -126,6 +128,6 @@ export async function getOrCreateDashboardUser(): Promise<DashboardUser> {
     return { ...row, name: row.name ?? name };
   } catch {
     // DB unreachable (e.g. missing real DATABASE_URL) — render shell with defaults
-    return { ...FALLBACK_USER, clerkId, email, name };
+    return { ...FALLBACK_USER, clerkId, email, name, dbUnavailable: true };
   }
 }

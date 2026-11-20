@@ -3,7 +3,11 @@ import { ensureNextRun, resumeRun, sweepAndExecute } from "@/lib/run-executor";
 
 export const inngestFunctions = [
   inngest.createFunction(
-    { id: "scheduled-run-sweep", triggers: [{ cron: "*/5 * * * *" }] },
+    // Neon Free scales compute to zero after 5 idle minutes. A 5-minute sweep
+    // kept compute warm 24/7 and burned the 100 CU-hr monthly allowance.
+    // 15 minutes gives a 5-on/10-off duty cycle (~60 CU-hrs/mo) and keeps
+    // scheduled runs within 15 minutes of their configured time.
+    { id: "scheduled-run-sweep", triggers: [{ cron: "*/15 * * * *" }] },
     async ({ step }) => {
       return step.run("sweep-and-execute", sweepAndExecute);
     },
