@@ -17,7 +17,8 @@ Nothing here is documentation of code — that belongs in `docs/` and `plan.md`.
 | `sales/leads.csv` | **Single source of truth: every company we touch** (schema in lead-generation-plan.md) | Daily |
 | `sales/leads-draft.md` | Sourced lead candidates (pre-outreach) | Ongoing |
 | `sales/outreach-playbook.md` | Outreach scripts & sequences (DE + EN) | As learned |
-| `marketing/content-calendar.md` | Content plan (SEO, LinkedIn, YouTube, PH) | Weekly |
+| `marketing/content-calendar.md` | **Phase 0 content plan + ready-to-post drafts** (weeks 1–3 written out, DE + EN). Activity clock starts when the LinkedIn page goes public | Weekly |
+| `marketing/social-setup-kit.md` | **Account creation kit** — paste-ready copy for LinkedIn company + founder, X, GitHub org, PH, YouTube, plus order of operations and the open `[FILL]`/`[TODO]` items | Until Phase 0 gate passes |
 | `finance/unit-economics.md` | Pricing, unit economics, cost model | Monthly |
 | `product/feedback-log.md` | Customer feedback → product decisions | Ongoing |
 | `org-design.md` | AI org chart + hire specs (Board → AI CEO → 13 agents) | When hiring |
