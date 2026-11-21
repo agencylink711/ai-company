@@ -6,7 +6,10 @@ import { createGoogleGenerativeAI } from "@ai-sdk/google";
  * Single place for model selection. Swapping the model for the whole app is a
  * one-line change here.
  */
-export const GEMINI_MODEL = "gemini-3.6-flash";
+// gemini-3.6-flash stalled for minutes on simple calls in Nov 2026, leaving
+// scheduled runs stuck in `running`. 3.1-flash-lite answered the same prompt
+// in ~3.6s and is stable on the free tier.
+export const GEMINI_MODEL = "gemini-3.1-flash-lite";
 
 const RETRYABLE_STATUS = new Set([408, 429, 500, 502, 503, 504]);
 const MAX_ATTEMPTS = 4; // 1 initial try + 3 backoff retries
