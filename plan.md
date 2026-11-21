@@ -376,6 +376,14 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-21, runs live): first real run completed
+
+- First scheduled run was queued at 09:00Z but got stuck `running` — Gemini 3.6 flash stalled for 5m33s and Vercel ended the function mid-generation; Inngest retried the step and saw `queued: 0`. Fixed in `262b427`: every LLM call has a 120s timeout, and the sweep marks `running` rows older than 15 min as failed and chains the next run. Verified: stuck row became `failed`, next daily run was queued.
+- Model benchmarks on the free API key: `gemini-3.6-flash` 21s for "OK" (and 114s on retry); `gemini-3.8-flash` failed after 319s with high demand; `gemini-3.1-flash-lite` answered in 3.6s. Switched `GEMINI_MODEL` to `gemini-3.1-flash-lite` (`1213765`).
+- User connected **Gmail, Google Calendar, Google Sheets and Google Drive** in `/runkilo` (verified in DB). Added `googledrive` to Alexander's tools via the new wide panel (picker works, save persisted).
+- End-to-end proof: made Chief of Staff's run due, reran the sweep, and the run completed with real markdown output; a fresh next run was chained automatically (`scheduled:9 failed:1 completed:1`).
+- The first output invented facts ("Ticket #402", invented progress) because no real data tool feeds the briefing. Added a hard rule to the system prompt: never invent facts/numbers/ticket IDs; write "No data available" when no source exists (`7f7bd44`).
+
 ### Session (2026-11-21, CDP): Inngest synced
 
 - With Brave attached over CDP, logged into Inngest Cloud and found the Production app still advertising `*/5 * * * *`.
