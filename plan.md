@@ -376,4 +376,12 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-21, early): first runs seeded
+
+- Verified the goals/wide-panel/full-screen UI from `cf735b4` is present in code and deployed; no rebuild was needed.
+- `scripts/seed-scheduled-runs.ts` mirrors `ensureNextRun()` with its own Drizzle client and created the first `agent_runs` row for all 9 active employees that actually have a schedule. 4 employees (Full-Stack Developer, QA Engineer, SDR, Support Lead) are "as needed" with no schedule, so nothing was queued for them. The "13 scheduled" phrasing in the earlier prompt was wrong — 13 is the employee count, 9 is the scheduled count.
+- First due run: Chief of Staff, daily 08:00 UTC → 2026-11-21T09:00Z. Others follow 2026-11-22/23/25/27. All 9 rows are `scheduled`.
+- `/api/inngest` responds 401 to unsigned requests (endpoint live); deployed code has the 15-minute sweep cron. **Inngest Cloud Sync itself not verified** — needs the dashboard, which needs a browser session at the user's PC.
+- Blocked on browser/user: Inngest dashboard check, per-org Gmail + Drive OAuth, adding `googledrive` to Alexander's tools.
+
 > Resume RunKilo from the 2026-11-20 close. Read AGENTS.md status + this plan's last three sections first. State: DB is Prisma Postgres Free, superuser is restored, 2 orgs exist, 71 goals are seeded, the Employee goals UI is live (`Employee` everywhere user-facing, internal `/agents` paths unchanged). Do NOT re-run the Neon migration or re-seed goals unless asked. Next actions in order: (1) seed the first scheduled `agent_runs` rows for the 13 scheduled employees in `/runkilo`, so the 15-min Inngest sweep has work to queue; (2) verify Inngest Cloud Sync picked up `*/15 * * * *`, then watch `/en/runs` for completed/failed/awaiting_approval; (3) re-connect RunKilo Gmail + Google Drive per-org (interactive OAuth — user does the browser step), then add `googledrive` to Alexander's tools for the Monday 08:00 board report as a Doc; (4) keep all output draft-only while the Phase 0 credibility gate is open — Impressum and 3-min demo video still block socials. Audio aids for review: `company/org-design/goals-draft.mp3` and `company/masterplan/masterplan-en.mp3`. Confirm before any paid resource. Close each session by updating AGENTS.md, plan.md, graphify and memory.
