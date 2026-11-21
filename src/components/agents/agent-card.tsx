@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useTransition, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -36,7 +36,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AgentAvatar } from "@/components/agents/agent-avatar";
-import { AgentEditSheet } from "@/components/agents/agent-edit-sheet";
 import { ChatDrawer } from "@/components/agents/chat-drawer";
 import { setAgentPin, setAgentStatus } from "@/app/[locale]/(dashboard)/agents/actions";
 import type { AgentConfig } from "@/db/schema";
@@ -61,7 +60,6 @@ export function AgentCard({
   onOpenGoals?: () => void;
 }) {
   const t = useTranslations("agents");
-  const [editOpen, setEditOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -92,7 +90,7 @@ export function AgentCard({
       <CardHeader className="flex-row items-start gap-3 space-y-0">
         <button
           type="button"
-          className="flex min-w-0 flex-1 items-start gap-3 text-left"
+          className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-left transition-colors hover:bg-muted/60"
           aria-label={`Edit ${agent.name}`}
           onClick={() => onOpenGoals?.()}
         >
@@ -127,7 +125,7 @@ export function AgentCard({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={() => setEditOpen(true)}>
+            <DropdownMenuItem onSelect={() => onOpenGoals?.()}>
               {t("editAgent")}
             </DropdownMenuItem>
             {canHaveSubagents && orgSlug && (
@@ -227,7 +225,6 @@ export function AgentCard({
         </Button>
       </CardFooter>
 
-      <AgentEditSheet agent={agent} open={editOpen} onOpenChange={setEditOpen} />
       <ChatDrawer agent={agent} open={chatOpen} onOpenChange={setChatOpen} />
     </Card>
   );

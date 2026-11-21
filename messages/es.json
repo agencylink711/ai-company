@@ -325,7 +325,7 @@
     "stop": "Detener",
     "send": "Enviar",
     "messagePlaceholder": "Mensaje a {name}…",
-    "addSubagent": "Añadir subagente",
+    "addSubagent": "Añadir empleado subordinado",
     "teamTreeHint": "{count} miembro(s) del equipo de primer nivel; {extra} tienen subagentes.",
     "unassigned": "Sin asignar",
     "pinOptions": "Opciones de fijado",
@@ -500,7 +500,7 @@
     "browseTemplates": "Explorar plantillas"
   },
   "organisation": {
-    "addSubagent": "Añadir subagente",
+    "addSubagent": "Añadir empleado subordinado",
     "viewAgents": "Ver agentes",
     "hireAgent": "Contratar agente",
     "departments": "Departamentos",

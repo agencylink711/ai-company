@@ -105,7 +105,9 @@ export function EmployeesView({
           goals={goalsByEmployee[selection.employee.id] ?? []}
           employee={{
             agentId: selection.employee.agentId,
+            orgId: selection.employee.orgId,
             name: selection.employee.name,
+            description: selection.employee.description ?? "",
             role: selection.employee.role ?? "",
             skills: selection.employee.skills ?? [],
             tools: selection.employee.tools ?? [],

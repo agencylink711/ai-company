@@ -260,6 +260,7 @@ export async function updateAgent(
     name?: string;
     description?: string;
     role?: string | null;
+    status?: "active" | "paused" | "archived";
     objective?: string;
     instructions?: string;
     skills?: string[];
@@ -290,6 +291,10 @@ export async function updateAgent(
     .set({ ...patch, updatedAt: new Date() })
     .where(and(eq(agentConfigs.agentId, agentId), eq(agentConfigs.userId, userRow.id)))
     .returning({ schedule: agentConfigs.schedule, status: agentConfigs.status });
+
+  if (patch.status !== undefined) {
+    await setAgentStatus(agentId, patch.status);
+  }
 
   if (patch.schedule !== undefined) {
     // Schedule changed — drop stale pending runs so the next one is recomputed.

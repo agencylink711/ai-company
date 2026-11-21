@@ -325,7 +325,7 @@
     "stop": "Stoppen",
     "send": "Senden",
     "messagePlaceholder": "Nachricht an {name}…",
-    "addSubagent": "Subagenten hinzufügen",
+    "addSubagent": "Untergeordneten Mitarbeiter hinzufügen",
     "teamTreeHint": "{count} Teammitglied(er) auf der obersten Ebene; {extra} haben Subagenten.",
     "unassigned": "Nicht zugeordnet",
     "pinOptions": "Anhefte-Optionen",
@@ -500,7 +500,7 @@
     "browseTemplates": "Vorlagen ansehen"
   },
   "organisation": {
-    "addSubagent": "Subagenten hinzufügen",
+    "addSubagent": "Untergeordneten Mitarbeiter hinzufügen",
     "viewAgents": "Agenten ansehen",
     "hireAgent": "Agenten einstellen",
     "departments": "Abteilungen",

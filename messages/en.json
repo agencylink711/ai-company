@@ -325,7 +325,7 @@
     "stop": "Stop",
     "send": "Send",
     "messagePlaceholder": "Message {name}…",
-    "addSubagent": "Add subagent",
+    "addSubagent": "Add sub-employee",
     "teamTreeHint": "{count} top-level team member(s); {extra} have subagents.",
     "unassigned": "Unassigned",
     "pinOptions": "Pin options",
@@ -500,7 +500,7 @@
     "browseTemplates": "Browse templates"
   },
   "organisation": {
-    "addSubagent": "Add subagent",
+    "addSubagent": "Add sub-employee",
     "viewAgents": "View employees",
     "hireAgent": "Hire employee",
     "departments": "Departments",
