@@ -384,7 +384,7 @@ User feedback from screenshots: menu still said "subagent", card hover gave no c
 - Added `cursor-pointer` and hover highlight to the card header button.
 - "Add subagent" renamed to "Add sub-employee" in all four locales.
 - `updateAgent` now accepts `name`, `description`, `role` and `status`.
-- Typecheck, lint (changed files), and full build pass. Live browser verification pending — CDP is closed and the protected route returns 404 to unsigned curl.
+- Typecheck, lint (changed files), and full build pass. **Live browser verification DONE via Brave CDP**: card click opens the single unified panel; menu "Edit employee" opens the same panel (no old sheet, no `company-alexander-ceo` header); sections present (goals, standing objectives, short-term goals, AI assist, identity, tools & skills, objective/instructions/output); Full screen button flips to Wide view; card cursor is `pointer`; "Add sub-employee" present and "subagent" absent in the menu.
 
 ### Session (2026-11-21, early): first runs seeded
 
