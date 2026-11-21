@@ -376,6 +376,12 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-21, CDP): Inngest synced
+
+- With Brave attached over CDP, logged into Inngest Cloud and found the Production app still advertising `*/5 * * * *`.
+- Used Apps → Sync new app → Sync manually with `https://www.runkilo.com/api/inngest`. Sync succeeded at 21/11/2026 09:44 local (08:44 UTC); Functions now show `scheduled-run-sweep` with `*/15 * * * *`. First sweep under the new cron completed.
+- First scheduled run (Chief of Staff) is due 2026-11-21T09:00Z (10:00 local). DB still shows 9 `scheduled` runs — correct, it is not due yet. A background check is queued for ~09:06Z to confirm it executes and chains the next run.
+
 ### Session (2026-11-21, later): single employee editor
 
 User feedback from screenshots: menu still said "subagent", card hover gave no click affordance, and "Edit employee" opened the OLD narrow sheet while clicking the name opened the NEW wide panel — two editors. Fixed in commit `cb09b1c`:
