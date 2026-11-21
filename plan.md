@@ -376,6 +376,16 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-21, later): single employee editor
+
+User feedback from screenshots: menu still said "subagent", card hover gave no click affordance, and "Edit employee" opened the OLD narrow sheet while clicking the name opened the NEW wide panel — two editors. Fixed in commit `cb09b1c`:
+- Deleted `src/components/agents/agent-edit-sheet.tsx`. The wide `GoalPanel` is now the only editor; both card-header click and the menu's Edit employee open it.
+- Ported all useful old functionality into the wide panel: AI assist, name, description, role, status, skill combobox with catalog groups + custom skill entry, tool combobox from connected integrations with disconnected-chips warning, schedule (type/day/time/frequency), objective, instructions, output format. Goals (long-term, standing objectives, short-term with due date/done) stay at the top.
+- Added `cursor-pointer` and hover highlight to the card header button.
+- "Add subagent" renamed to "Add sub-employee" in all four locales.
+- `updateAgent` now accepts `name`, `description`, `role` and `status`.
+- Typecheck, lint (changed files), and full build pass. Live browser verification pending — CDP is closed and the protected route returns 404 to unsigned curl.
+
 ### Session (2026-11-21, early): first runs seeded
 
 - Verified the goals/wide-panel/full-screen UI from `cf735b4` is present in code and deployed; no rebuild was needed.
