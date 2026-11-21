@@ -43,6 +43,22 @@ function buildSystemPrompt(
     .join("\n\n");
 }
 
+/**
+ * Keep one LLM call from hanging a sweep step. Vercel kills the function after
+ * a few minutes, which leaves the run row stuck in `running` forever.
+ */
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
+const LLM_TIMEOUT_MS = 120_000;
+
 /** Queue the next occurrence of a scheduled agent run (all terminal paths). */
 async function chainNextScheduled(agent: typeof agentConfigs.$inferSelect) {
   if (agent.schedule && agent.status === "active") {
@@ -137,15 +153,19 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
 
   try {
     const locale = await getUserLocale(run.userId);
-    const result = await generateText({
-      model: google(GEMINI_MODEL),
-      system: buildSystemPrompt(agent, hasTools, locale),
-      prompt: [
-        `Execute your scheduled task now (${genStartedAt.toISOString()}, timezone ${run.timeZone ?? "UTC"}).`,
-        "Produce the deliverable in the agreed output format.",
-      ].join(" "),
-      ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
-    });
+    const result = await withTimeout(
+      generateText({
+        model: google(GEMINI_MODEL),
+        system: buildSystemPrompt(agent, hasTools, locale),
+        prompt: [
+          `Execute your scheduled task now (${genStartedAt.toISOString()}, timezone ${run.timeZone ?? "UTC"}).`,
+          "Produce the deliverable in the agreed output format.",
+        ].join(" "),
+        ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
+      }),
+      LLM_TIMEOUT_MS,
+      "Scheduled generation",
+    );
 
     const completedAt = new Date();
     // Log web_research usage as explicit tool steps with the generation window.
@@ -306,19 +326,23 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
     const denialStartedAt = new Date();
     try {
       const locale = await getUserLocale(run.userId);
-      const result = await generateText({
-        model: google(GEMINI_MODEL),
-        system: buildSystemPrompt(agent, false, locale),
-        prompt: [
-          `You were paused because executing ${deniedSlug} required owner approval, and the owner REJECTED it.`,
-          run.output?.markdown
-            ? `Progress recorded before the pause:\n${run.output.markdown}`
-            : "",
-          "Do not attempt that action again and do not ask again. Produce the best complete deliverable you can without it, noting clearly where information or an action is missing because approval was denied.",
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
-      });
+      const result = await withTimeout(
+        generateText({
+          model: google(GEMINI_MODEL),
+          system: buildSystemPrompt(agent, false, locale),
+          prompt: [
+            `You were paused because executing ${deniedSlug} required owner approval, and the owner REJECTED it.`,
+            run.output?.markdown
+              ? `Progress recorded before the pause:\n${run.output.markdown}`
+              : "",
+            "Do not attempt that action again and do not ask again. Produce the best complete deliverable you can without it, noting clearly where information or an action is missing because approval was denied.",
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+        }),
+        LLM_TIMEOUT_MS,
+        "Post-rejection generation",
+      );
       return resume({
         status: "completed",
         steps: [
@@ -441,22 +465,26 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
         .map((s) => `- ${s.name.slice(5)}: succeeded`),
       ...executedTools.map((t) => `- ${t.toolSlug}: succeeded`),
     ].join("\n");
-    const result = await generateText({
-      model: google(GEMINI_MODEL),
-      system: buildSystemPrompt(agent, hasTools, locale),
-      prompt: [
-        `You were paused while executing ${payload.toolSlug}. The owner approved it and it executed successfully.`,
-        `Tools executed so far this run:\n${executedSummary}`,
-        `Result of ${payload.toolSlug}: ${JSON.stringify(toolResult).slice(0, 10000)}`,
-        "Continue your scheduled task and produce the complete deliverable in the agreed output format.",
-        hasTools
-          ? "Read-only tools execute immediately. If you need another owner-gated tool, call it — the run will pause for approval again and you will be resumed afterwards."
-          : "",
-      ]
-        .filter(Boolean)
-        .join("\n\n"),
-      ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
-    });
+    const result = await withTimeout(
+      generateText({
+        model: google(GEMINI_MODEL),
+        system: buildSystemPrompt(agent, hasTools, locale),
+        prompt: [
+          `You were paused while executing ${payload.toolSlug}. The owner approved it and it executed successfully.`,
+          `Tools executed so far this run:\n${executedSummary}`,
+          `Result of ${payload.toolSlug}: ${JSON.stringify(toolResult).slice(0, 10000)}`,
+          "Continue your scheduled task and produce the complete deliverable in the agreed output format.",
+          hasTools
+            ? "Read-only tools execute immediately. If you need another owner-gated tool, call it — the run will pause for approval again and you will be resumed afterwards."
+            : "",
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+        ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
+      }),
+      LLM_TIMEOUT_MS,
+      "Post-approval generation",
+    );
 
     await db.insert(creditLedger).values({
       userId: run.userId,
@@ -533,7 +561,38 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
 
 /** Cron sweep body: mark due scheduled runs as queued, then execute each. */
 export async function sweepAndExecute(): Promise<{ queued: number }> {
-  const { and, lte, eq } = await import("drizzle-orm");
+  const { and, lte, eq, lt } = await import("drizzle-orm");
+
+  // Recover runs left `running` by a killed/timeout function. Without this the
+  // row is stuck forever and its recurring schedule never chains forward.
+  const staleCutoff = new Date(Date.now() - 15 * 60 * 1000);
+  const stale = await db
+    .update(agentRuns)
+    .set({
+      status: "failed",
+      completedAt: new Date(),
+      steps: [
+        {
+          name: "generate",
+          type: "llm",
+          status: "failed",
+          startedAt: staleCutoff.toISOString(),
+          completedAt: new Date().toISOString(),
+          error: "Run timed out or the host function was terminated",
+        },
+      ],
+    })
+    .where(and(eq(agentRuns.status, "running"), lt(agentRuns.startedAt, staleCutoff)))
+    .returning({ agentId: agentRuns.agentId });
+  for (const row of stale) {
+    const [agent] = await db
+      .select()
+      .from(agentConfigs)
+      .where(eq(agentConfigs.agentId, row.agentId))
+      .limit(1);
+    if (agent) await chainNextScheduled(agent);
+  }
+
   const soon = new Date(Date.now() + 5 * 60 * 1000);
   const due = await db
     .update(agentRuns)
