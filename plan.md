@@ -381,7 +381,7 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 - Ran `ui-ux-pro-max` with design-system generation for a dense SaaS operations console; persisted to `design-system/runkilo-console/MASTER.md` + `pages/dashboard.md`. Chosen direction: enterprise navy/slate text, restrained green brand accent, dense spacing, clear focus rings, no purple gradients, tabular numerals.
 - `/dashboard` is now the operations home after sign-in: org-aware heading, 4 KPI cards, prominent approvals panel, recent runs, quick-action cards. The old company list moved to `/companies`; sidebar now has Dashboard + Companies, and the route is protected. The org dashboard remains at `/org/{slug}/dashboard`.
 - Ran `web-design-guidelines` review on the new screens and fixed: decorative icons `aria-hidden`, focus-visible rings on custom Link cards, `transition-all` → explicit properties, `Intl.RelativeTimeFormat` instead of handmade relative strings, tabular numerals on KPI values, `text-balance` on headings. Typecheck and full build pass.
-- Browser verification pending (CDP closed). Commit `8e9506d`.
+- Browser verification DONE via Brave CDP. Found and fixed two live bugs: (1) dashboard showed Kugelpuls because `getDashboardData` picked the newest org — now follows the active org cookie/sidebar switcher (`2512826`); (2) "Runs tracked" showed 10 because it counted the truncated recent list — now a real `totalRuns` count (`8a74e5f`, live value 21). Dark-mode contrast was poor in the new dashboard; added explicit dark variants (`3c00e67`). Verified light and dark screenshots; theme restored to light. Commits `8e9506d` + three fixes.
 
 ### Session (2026-11-22, dashboard UX): found the missing link
 
