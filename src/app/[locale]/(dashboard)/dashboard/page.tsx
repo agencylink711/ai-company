@@ -17,11 +17,11 @@ import { ApprovalActions } from "@/components/dashboard/approval-actions";
 import { getDashboardData } from "@/lib/dashboard-service";
 
 const STATUS_STYLES: Record<string, string> = {
-  completed: "bg-emerald-50 text-emerald-700",
-  failed: "bg-red-50 text-red-700",
-  running: "bg-blue-50 text-blue-700",
-  scheduled: "bg-amber-50 text-amber-700",
-  awaiting_approval: "bg-violet-50 text-violet-700",
+  completed: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200",
+  failed: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-200",
+  running: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-200",
+  scheduled: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-200",
+  awaiting_approval: "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-200",
 };
 
 function relTime(iso: string | null): string {
@@ -47,28 +47,28 @@ export default async function DashboardPage() {
       value: String(data.agentSummary.active),
       hint: org?.name ?? "No organisation",
       icon: Users,
-      tone: "bg-emerald-50 text-emerald-700",
+      tone: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200",
     },
     {
       label: "Runs tracked",
       value: String(data.recentRuns.length),
       hint: "latest activity",
       icon: PlayCircle,
-      tone: "bg-blue-50 text-blue-700",
+      tone: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-200",
     },
     {
       label: "Awaiting approval",
       value: String(data.pendingApprovals.length),
       hint: data.pendingApprovals.length ? "needs your decision" : "all clear",
       icon: GitPullRequest,
-      tone: "bg-amber-50 text-amber-700",
+      tone: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-200",
     },
     {
       label: "Open tasks",
       value: String(data.recentTasks.length),
       hint: "in progress",
       icon: ListChecks,
-      tone: "bg-violet-50 text-violet-700",
+      tone: "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-200",
     },
   ];
 
@@ -79,10 +79,10 @@ export default async function DashboardPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             Operations overview
           </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 text-balance">
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
             {org ? `${org.name} command center` : "Your AI company"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {org ? `/${org.slug} · a quick read on what your team is doing` : "Hire your first team to get started."}
           </p>
         </div>
@@ -121,43 +121,43 @@ export default async function DashboardPage() {
                 className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500">{kpi.label}</span>
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{kpi.label}</span>
                   <span className={`flex size-8 items-center justify-center rounded-lg ${kpi.tone}`}>
                     <kpi.icon className="size-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">{kpi.value}</p>
-                <p className="mt-1 text-xs text-slate-500">{kpi.hint}</p>
+                <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900 dark:text-slate-50">{kpi.value}</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{kpi.hint}</p>
               </div>
             ))}
           </section>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <section className="rounded-xl border border-amber-200/80 bg-gradient-to-br from-amber-50/80 to-card shadow-sm">
-              <header className="flex items-center justify-between border-b border-amber-200/70 px-4 py-3">
+            <section className="rounded-xl border border-amber-200/80 dark:border-amber-900/60 bg-gradient-to-br from-amber-50/80 dark:from-amber-950/40 to-card shadow-sm">
+              <header className="flex items-center justify-between border-b border-amber-200/70 dark:border-amber-900/50 px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-9 items-center justify-center rounded-full bg-amber-100 text-amber-700">
                     <GitPullRequest className="size-4" aria-hidden="true" />
                   </span>
                   <div>
                     <h2 className="text-sm font-semibold">{t("sections.pendingApprovals")}</h2>
-                    <p className="text-xs text-slate-500">Decisions your team is waiting on</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Decisions your team is waiting on</p>
                   </div>
                 </div>
-                <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800">
+                <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200">
                   {data.pendingApprovals.length} waiting
                 </Badge>
               </header>
               <div className="space-y-2 p-3">
                 {data.pendingApprovals.length === 0 && (
-                  <div className="flex items-center gap-2 rounded-lg bg-card px-4 py-6 text-sm text-slate-500">
+                  <div className="flex items-center gap-2 rounded-lg bg-card px-4 py-6 text-sm text-slate-500 dark:text-slate-400">
                     <CheckCircle2 className="size-4 text-emerald-600" /> {t("noApprovals")}
                   </div>
                 )}
                 {data.pendingApprovals.map((a) => (
                   <div key={a.id} className="rounded-lg border bg-card p-3 shadow-sm">
                     <p className="text-sm font-medium leading-snug">{a.summary}</p>
-                    <p className="mt-1 text-xs text-slate-500">{a.agentId} · {relTime(a.createdAt)}</p>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{a.agentId} · {relTime(a.createdAt)}</p>
                     <ApprovalActions approvalId={a.id} />
                   </div>
                 ))}
@@ -172,7 +172,7 @@ export default async function DashboardPage() {
                   </span>
                   <div>
                     <h2 className="text-sm font-semibold">{t("sections.recentRuns")}</h2>
-                    <p className="text-xs text-slate-500">What your employees have been doing</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">What your employees have been doing</p>
                   </div>
                 </div>
                 <Button asChild variant="ghost" size="sm">
@@ -181,16 +181,16 @@ export default async function DashboardPage() {
               </header>
               <div className="divide-y">
                 {data.recentRuns.length === 0 && (
-                  <p className="px-4 py-6 text-sm text-slate-500">No runs yet.</p>
+                  <p className="px-4 py-6 text-sm text-slate-500 dark:text-slate-400">No runs yet.</p>
                 )}
                 {data.recentRuns.map((run) => (
                   <div key={run.id} className="flex items-center gap-3 px-4 py-3">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                    <span className="flex size-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 dark:text-slate-400">
                       <CircleDot className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{run.agentName}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {run.completedAt ? relTime(run.completedAt) : relTime(run.startedAt)}
                       </p>
                     </div>
@@ -216,7 +216,7 @@ export default async function DashboardPage() {
               >
                 <action.icon className="size-4 text-primary" />
                 {action.label}
-                <ArrowRight className="ml-auto size-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" />
               </Link>
             ))}
           </section>
