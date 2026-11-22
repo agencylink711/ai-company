@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { agentConfigs, agentRuns, approvals, toolConnections } from "@/db/schema";
 import { executeTool, getComposio } from "@/lib/composio";
 import { getInternalStats, INTERNAL_STATS_SLUG } from "@/lib/internal-stats";
+import { approvalSummary } from "@/lib/approval-labels";
 import { notifyOwnerApproval } from "@/lib/approval-notify";
 import {
   executeWebResearch,
@@ -145,7 +146,7 @@ export async function buildAgentTools(
               orgId: agent.orgId,
               runId,
               agentId: agent.agentId,
-              summary: `Agent requested ${toolSlug}`,
+              summary: approvalSummary(agent.name, toolSlug),
               payload: { toolSlug, args },
               status: "pending",
             })
@@ -156,7 +157,7 @@ export async function buildAgentTools(
             .where(eq(agentRuns.id, runId));
           await notifyOwnerApproval({
             orgId: agent.orgId,
-            summary: `${agent.name} requested ${toolSlug}`,
+            summary: approvalSummary(agent.name, toolSlug),
           }).catch(() => undefined);
           throw new ApprovalRequiredError(row.id, toolSlug);
         }
@@ -199,13 +200,13 @@ export async function buildChatTools(
               await db.insert(approvals).values({
                 orgId: agent.orgId,
                 agentId: agent.agentId,
-                summary: `Chat: ${toolSlug}`,
+                summary: `Chat: ${approvalSummary(agent.name, toolSlug)}`,
                 payload: { toolSlug, toolCallId, args: input },
                 status: "pending",
               });
               await notifyOwnerApproval({
                 orgId: agent.orgId,
-                summary: `${agent.name} (chat) requested ${toolSlug}`,
+                summary: approvalSummary(agent.name, toolSlug),
               }).catch(() => undefined);
             } catch {
               // Persistence is best-effort; the inline flow must not break.

@@ -118,19 +118,36 @@ export default async function OrgDashboardPage({
           </div>
         </section>
 
-        <section className="rounded-lg border bg-card">
-          <header className="border-b px-4 py-3">
-            <h2 className="text-sm font-medium">{t("sections.pendingApprovals")}</h2>
+        <section className="rounded-xl border border-amber-200/80 bg-gradient-to-br from-amber-50/80 to-background shadow-sm">
+          <header className="flex items-center justify-between gap-3 border-b border-amber-200/70 px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-9 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                <GitPullRequest className="size-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold">{t("sections.pendingApprovals")}</h2>
+                <p className="text-xs text-muted-foreground">Decisions your team is waiting on</p>
+              </div>
+            </div>
+            <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800">
+              {data.pendingApprovals.length} waiting
+            </Badge>
           </header>
-          <div className="divide-y">
+          <div className="space-y-2 p-3">
             {data.pendingApprovals.length === 0 && (
-              <p className="px-4 py-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2 rounded-lg bg-card px-4 py-6 text-sm text-muted-foreground">
+                <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">✓</span>
                 {t("noApprovals")}
-              </p>
+              </div>
             )}
             {data.pendingApprovals.map((a) => (
-              <div key={a.id} className="px-4 py-3 text-sm">
-                <p className="line-clamp-2">{a.summary}</p>
+              <div key={a.id} className="rounded-lg border bg-card p-3 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-sm font-medium leading-snug">{a.summary}</p>
+                  <Badge className="shrink-0 bg-amber-100 text-amber-800 hover:bg-amber-100">
+                    Action needed
+                  </Badge>
+                </div>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {a.agentId} · {relTime(a.createdAt)}
                 </p>
