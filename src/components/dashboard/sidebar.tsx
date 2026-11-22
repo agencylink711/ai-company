@@ -73,9 +73,9 @@ export function Sidebar({
   }
 
   const BASE_NAV = [
-    { href: "/dashboard", labelKey: "nav.companies", icon: Building2, kind: "global" },
+    { href: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard, kind: "global" },
+    { href: "/companies", labelKey: "nav.companies", icon: Building2, kind: "global" },
     { href: "", labelKey: "nav.organisation", icon: Network, kind: "org" },
-    { href: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard, kind: "org" },
     { href: "/company", labelKey: "nav.company", icon: Building2, kind: "org" },
     { href: "/agents", labelKey: "nav.agents", icon: Bot, kind: "org" },
     { href: "/runs", labelKey: "nav.runs", icon: ListChecks, kind: "org" },

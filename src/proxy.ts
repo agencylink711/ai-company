@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 const intlMiddleware = createIntlMiddleware(routing);
 
 const isProtectedRoute = createRouteMatcher([
-  "/:locale(en|fr|es|de)/(dashboard|agents|runs|integrations|templates|settings|profile|org)(/.*)?",
+  "/:locale(en|fr|es|de)/(dashboard|companies|agents|runs|integrations|templates|settings|profile|org)(/.*)?",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {

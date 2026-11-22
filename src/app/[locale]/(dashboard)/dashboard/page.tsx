@@ -1,73 +1,226 @@
 import Link from "next/link";
-import { Building2, ChevronRight, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  CircleDot,
+  GitPullRequest,
+  ListChecks,
+  PlayCircle,
+  Users,
+  XCircle,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { AddCompanyForm } from "@/components/dashboard/add-company-form";
-import { listOrgsForUser } from "@/lib/org-service";
+import { ApprovalActions } from "@/components/dashboard/approval-actions";
+import { getDashboardData } from "@/lib/dashboard-service";
 
-function daysSince(iso: string): number {
-  return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+const STATUS_STYLES: Record<string, string> = {
+  completed: "bg-emerald-50 text-emerald-700",
+  failed: "bg-red-50 text-red-700",
+  running: "bg-blue-50 text-blue-700",
+  scheduled: "bg-amber-50 text-amber-700",
+  awaiting_approval: "bg-violet-50 text-violet-700",
+};
+
+function relTime(iso: string | null): string {
+  if (!iso) return "—";
+  const diff = new Date(iso).getTime() - Date.now();
+  const mins = Math.round(diff / 60000);
+  if (Math.abs(mins) < 1) return "just now";
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  if (Math.abs(mins) < 60) return rtf.format(mins, "minute");
+  if (Math.abs(mins) < 1440) return rtf.format(Math.round(mins / 60), "hour");
+  return rtf.format(Math.round(mins / 1440), "day");
 }
 
-export default async function CompaniesPage() {
-  const t = await getTranslations("companies");
-  const orgs = await listOrgsForUser();
+export default async function DashboardPage() {
+  const data = await getDashboardData();
+  const t = await getTranslations("dashboard");
+  const tc = await getTranslations("companies");
+  const org = data.org;
 
-  const createdLabel = (iso: string) => {
-    const days = daysSince(iso);
-    return days < 1 ? t("createdToday") : t("createdDaysAgo", { count: days });
-  };
+  const kpis = [
+    {
+      label: "Active employees",
+      value: String(data.agentSummary.active),
+      hint: org?.name ?? "No organisation",
+      icon: Users,
+      tone: "bg-emerald-50 text-emerald-700",
+    },
+    {
+      label: "Runs tracked",
+      value: String(data.recentRuns.length),
+      hint: "latest activity",
+      icon: PlayCircle,
+      tone: "bg-blue-50 text-blue-700",
+    },
+    {
+      label: "Awaiting approval",
+      value: String(data.pendingApprovals.length),
+      hint: data.pendingApprovals.length ? "needs your decision" : "all clear",
+      icon: GitPullRequest,
+      tone: "bg-amber-50 text-amber-700",
+    },
+    {
+      label: "Open tasks",
+      value: String(data.recentTasks.length),
+      hint: "in progress",
+      icon: ListChecks,
+      tone: "bg-violet-50 text-violet-700",
+    },
+  ];
 
   return (
-    <main className="flex-1 space-y-6 p-8">
-      <div>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <p className="text-muted-foreground mt-2">{t("subtitle")}</p>
-      </div>
+    <main className="flex-1 space-y-6 bg-slate-50/40 p-6 lg:p-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            Operations overview
+          </p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 text-balance">
+            {org ? `${org.name} command center` : "Your AI company"}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {org ? `/${org.slug} · a quick read on what your team is doing` : "Hire your first team to get started."}
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button asChild variant="outline">
+            <Link href="/companies">
+              <Building2 className="size-4" aria-hidden="true" /> Companies
+            </Link>
+          </Button>
+          {org && (
+            <Button asChild>
+              <Link href={`/org/${org.slug}/agents`}>
+                <Users className="size-4" aria-hidden="true" /> Employees <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          )}
+        </div>
+      </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {orgs.map((org) => (
-          <Link
-            key={org.id}
-            href={`/org/${org.slug}`}
-            className="group rounded-lg border bg-card p-4 transition-colors hover:border-primary/40"
-          >
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Building2 className="size-4" />
-              <span className="text-xs">{t("organisation")}</span>
-            </div>
-            <p className="mt-2 truncate text-xl font-semibold">{org.name}</p>
-            <div className="text-muted-foreground mt-3 flex items-center justify-between text-xs">
-              <span className="flex items-center gap-1.5">
-                <Users className="size-3.5" />
-                {t("agentCount", { count: org.agentCount })}
-              </span>
-              <span className="flex items-center gap-0.5 text-primary">
-                {t("open")}
-                <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </div>
-            <p className="text-muted-foreground mt-1 text-[10px]">
-              /{org.slug} · {t("created")} {createdLabel(org.createdAt.toISOString())}
-            </p>
-          </Link>
-        ))}
-      </div>
-
-      <AddCompanyForm />
-
-      {orgs.length === 0 && (
-        <div className="rounded-lg border border-dashed p-12 text-center">
-          <h2 className="font-medium">{t("emptyTitle")}</h2>
+      {!org ? (
+        <div className="rounded-2xl border border-dashed bg-card p-12 text-center">
+          <h2 className="text-lg font-medium">No organisation yet</h2>
           <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-            {t("emptyDescription")}
+            {tc("emptyDescription")}
           </p>
           <div className="mt-4">
-            <Button asChild>
-              <Link href="/templates">{t("browseTemplates")}</Link>
-            </Button>
+            <Button asChild><Link href="/templates">{tc("browseTemplates")}</Link></Button>
           </div>
         </div>
+      ) : (
+        <>
+          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {kpis.map((kpi) => (
+              <div
+                key={kpi.label}
+                className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-slate-500">{kpi.label}</span>
+                  <span className={`flex size-8 items-center justify-center rounded-lg ${kpi.tone}`}>
+                    <kpi.icon className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums text-slate-900">{kpi.value}</p>
+                <p className="mt-1 text-xs text-slate-500">{kpi.hint}</p>
+              </div>
+            ))}
+          </section>
+
+          <div className="grid gap-5 lg:grid-cols-2">
+            <section className="rounded-xl border border-amber-200/80 bg-gradient-to-br from-amber-50/80 to-card shadow-sm">
+              <header className="flex items-center justify-between border-b border-amber-200/70 px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                    <GitPullRequest className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-semibold">{t("sections.pendingApprovals")}</h2>
+                    <p className="text-xs text-slate-500">Decisions your team is waiting on</p>
+                  </div>
+                </div>
+                <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800">
+                  {data.pendingApprovals.length} waiting
+                </Badge>
+              </header>
+              <div className="space-y-2 p-3">
+                {data.pendingApprovals.length === 0 && (
+                  <div className="flex items-center gap-2 rounded-lg bg-card px-4 py-6 text-sm text-slate-500">
+                    <CheckCircle2 className="size-4 text-emerald-600" /> {t("noApprovals")}
+                  </div>
+                )}
+                {data.pendingApprovals.map((a) => (
+                  <div key={a.id} className="rounded-lg border bg-card p-3 shadow-sm">
+                    <p className="text-sm font-medium leading-snug">{a.summary}</p>
+                    <p className="mt-1 text-xs text-slate-500">{a.agentId} · {relTime(a.createdAt)}</p>
+                    <ApprovalActions approvalId={a.id} />
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-xl border bg-card shadow-sm">
+              <header className="flex items-center justify-between border-b px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <PlayCircle className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-semibold">{t("sections.recentRuns")}</h2>
+                    <p className="text-xs text-slate-500">What your employees have been doing</p>
+                  </div>
+                </div>
+                <Button asChild variant="ghost" size="sm">
+                  <Link href={`/org/${org.slug}/runs`}>View all <ArrowRight className="size-3" /></Link>
+                </Button>
+              </header>
+              <div className="divide-y">
+                {data.recentRuns.length === 0 && (
+                  <p className="px-4 py-6 text-sm text-slate-500">No runs yet.</p>
+                )}
+                {data.recentRuns.map((run) => (
+                  <div key={run.id} className="flex items-center gap-3 px-4 py-3">
+                    <span className="flex size-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                      <CircleDot className="size-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{run.agentName}</p>
+                      <p className="text-xs text-slate-500">
+                        {run.completedAt ? relTime(run.completedAt) : relTime(run.startedAt)}
+                      </p>
+                    </div>
+                    <Badge variant="secondary" className={STATUS_STYLES[run.status] ?? ""}>
+                      {run.status.replace("_", " ")}
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <section className="grid gap-3 sm:grid-cols-3">
+            {[
+              { label: "Employees", href: `/org/${org.slug}/agents`, icon: Users },
+              { label: "Company goals", href: `/org/${org.slug}/company`, icon: Building2 },
+              { label: "Runs & history", href: `/org/${org.slug}/runs`, icon: XCircle },
+            ].map((action) => (
+              <Link
+                key={action.label}
+                href={action.href}
+                className="group flex items-center gap-3 rounded-xl border bg-card p-4 text-sm font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-primary transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <action.icon className="size-4 text-primary" />
+                {action.label}
+                <ArrowRight className="ml-auto size-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </section>
+        </>
       )}
     </main>
   );
