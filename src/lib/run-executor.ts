@@ -35,7 +35,7 @@ function buildSystemPrompt(
     agent.outputFormat ? `Produce your output in this format:\n${agent.outputFormat}` : null,
     `Always write your output in ${localeNames[locale]}.`,
     "This is a scheduled autonomous run — the owner is not watching live. Produce the complete deliverable; do not ask questions.",
-    "Never invent facts, numbers, ticket IDs, dates or events. If you have no connected tool or supplied data for something, write 'No data available' for that section instead of filling it with plausible examples. Clearly label any example or template content as an example.",
+    "Call internal_stats for real numbers before writing any report. Never invent facts, numbers, ticket IDs, feature names, project status, dates or events. If the tool has no data for a section, write 'No data available' instead of filling it with plausible examples. Clearly label any example or template content as an example.",
     hasTools
       ? "You have connected tools available. Read-only tools (list, search, fetch, web_research) execute immediately. Tools that send, publish, or modify anything require owner approval — the run pauses until the owner decides. Never claim to have used a tool you did not actually call."
       : "You have no external tools connected — work from your own knowledge. Never claim to have read email, browsed the web, or used any tool.",

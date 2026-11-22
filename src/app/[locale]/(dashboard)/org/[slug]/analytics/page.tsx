@@ -24,7 +24,8 @@ export default async function OrgAnalyticsPage({
     );
   }
 
-  const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000);
+  const weekAgo = new Date();
+  weekAgo.setUTCDate(weekAgo.getUTCDate() - 7);
 
   const [agentCount] = await db
     .select({ n: sql<number>`count(*)::int` })

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { agentConfigs, agentRuns, approvals, toolConnections } from "@/db/schema";
 import { executeTool, getComposio } from "@/lib/composio";
+import { getInternalStats, INTERNAL_STATS_SLUG } from "@/lib/internal-stats";
 import { notifyOwnerApproval } from "@/lib/approval-notify";
 import {
   executeWebResearch,
@@ -101,13 +102,27 @@ export function unwrapError(e: unknown): unknown {
   return current;
 }
 
+/** Server-managed read-only facts. No OAuth; scoped to the employee's org. */
+function internalStatsTool(agent: typeof agentConfigs.$inferSelect) {
+  return tool({
+    description:
+      "Read real RunKilo data for this organisation: overview counts, recent runs, approvals, credit ledger, orgs and short-term goals. Use this before writing any report with numbers. Never guess figures.",
+    inputSchema: z.object({
+      section: z.enum(["overview", "runs", "approvals", "credits", "orgs", "goals"]),
+    }),
+    execute: ({ section }) => getInternalStats(agent.userId, agent.orgId, section),
+  });
+}
+
 export async function buildAgentTools(
   agent: typeof agentConfigs.$inferSelect,
   runId: string,
 ): Promise<ToolSet> {
   const rawTools = await listAgentRawTools(agent);
 
-  const tools: ToolSet = {};
+  const tools: ToolSet = {
+    [INTERNAL_STATS_SLUG]: internalStatsTool(agent),
+  };
   if (agent.tools.includes(WEB_RESEARCH_SLUG) && isBrowserbaseConfigured()) {
     tools.web_research = webResearchTool();
   }
@@ -164,7 +179,9 @@ export async function buildChatTools(
 ): Promise<ToolSet> {
   const rawTools = await listAgentRawTools(agent);
 
-  const tools: ToolSet = {};
+  const tools: ToolSet = {
+    [INTERNAL_STATS_SLUG]: internalStatsTool(agent),
+  };
   for (const raw of rawTools) {
     if (!raw.slug || tools[raw.slug]) continue;
     const toolSlug = raw.slug;
