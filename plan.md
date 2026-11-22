@@ -376,6 +376,12 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-22, RunKilo only): employee tools assigned
+
+- `scripts/assign-runkilo-tools.ts` assigned the connected tools to `/runkilo` employees by role. Alexander: Drive + Gmail + Calendar + Sheets. Chief of Staff: Gmail + Calendar + Drive. Vera/Nora/Growth/Deal Desk: Drive + Gmail. Docs & Release Notes: Drive. SDR kept Gmail + Sheets, Support kept Gmail, Runway kept Sheets, dev/QA kept GitHub. Existing tools preserved; Kugelpuls was explicitly NOT touched (its 11 employees unchanged).
+- Verified with a live Chief of Staff run: briefing used real `internal_stats` numbers (13 employees, 71 open goals, 2 pending approvals) and the agent requested Google Sheets access through the approval gate. That proves both tool wiring and the approval flow. Two approvals are now pending in the dashboard inbox for the owner to decide.
+- Run health after: 9 scheduled, 8 completed, 1 old failed, 0 stuck.
+
 ### Session (2026-11-22, solo): internal data for employees
 
 - **Run health check**: 9 scheduled, 6 completed, 1 old failed. No stuck `running` rows. New outputs say "No data available" instead of inventing facts, except Product Manager Copilot still invented a backlog.
