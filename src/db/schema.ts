@@ -164,6 +164,8 @@ export const agentRuns = pgTable(
     scheduleFor: timestamp().notNull(),
     timeZone: varchar({ length: 100 }),
     status: varchar({ length: 30 }).notNull().default("scheduled"),
+    /** Set when this run was created to execute one short-term goal. */
+    goalId: uuid().references((): AnyPgColumn => shortTermGoals.id, { onDelete: "set null" }),
     steps: jsonb().$type<RunStep[]>().notNull().default([]),
     output: jsonb().$type<RunOutput>(),
     startedAt: timestamp(),
@@ -297,6 +299,8 @@ export const shortTermGoals = pgTable(
     text: varchar({ length: 500 }).notNull(),
     dueDate: date({ mode: "string" }),
     done: boolean().notNull().default(false),
+    /** Only one active goal per employee; department/company goals stay inactive. */
+    active: boolean().notNull().default(false),
     position: integer().notNull().default(0),
     createdAt: timestamp().notNull().defaultNow(),
   },
@@ -304,6 +308,9 @@ export const shortTermGoals = pgTable(
     index("short_term_goals_org_id_idx").on(t.orgId),
     index("short_term_goals_department_id_idx").on(t.departmentId),
     index("short_term_goals_employee_id_idx").on(t.employeeId),
+    uniqueIndex("short_term_goals_one_active_per_employee_uq")
+      .on(t.employeeId)
+      .where(sql`${t.active} = true AND ${t.employeeId} IS NOT NULL`),
   ],
 );
 

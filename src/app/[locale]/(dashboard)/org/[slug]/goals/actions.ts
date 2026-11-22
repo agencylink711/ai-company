@@ -1,10 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, isNull, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   agentConfigs,
+  agentRuns,
   departments,
   orgs,
   shortTermGoals,
@@ -119,6 +120,81 @@ export async function addShortTermGoal(
   revalidateGoalPaths(slug);
 }
 
+/**
+ * Make one employee goal the active work item and queue a run for it.
+ * Only one goal per employee can be active (DB partial unique index).
+ */
+export async function activateShortTermGoal(
+  slug: string,
+  goalId: string,
+): Promise<void> {
+  const { org } = await ownedOrg(slug);
+  const [goal] = await db
+    .select()
+    .from(shortTermGoals)
+    .where(and(eq(shortTermGoals.id, goalId), eq(shortTermGoals.orgId, org.id)))
+    .limit(1);
+  if (!goal || !goal.employeeId) throw new Error("Only employee goals can be activated");
+
+  const [employee] = await db
+    .select()
+    .from(agentConfigs)
+    .where(and(eq(agentConfigs.id, goal.employeeId), eq(agentConfigs.orgId, org.id)))
+    .limit(1);
+  if (!employee || employee.status !== "active") throw new Error("Employee is not active");
+
+  // Deactivate first so the partial unique index never sees two active rows.
+  await db
+    .update(shortTermGoals)
+    .set({ active: false })
+    .where(
+      and(
+        eq(shortTermGoals.orgId, org.id),
+        eq(shortTermGoals.employeeId, goal.employeeId),
+        eq(shortTermGoals.active, true),
+        ne(shortTermGoals.id, goalId),
+      ),
+    );
+  await db
+    .update(shortTermGoals)
+    .set({ active: true, done: false })
+    .where(eq(shortTermGoals.id, goalId));
+
+  const live = await db
+    .select({ id: agentRuns.id })
+    .from(agentRuns)
+    .where(
+      and(
+        eq(agentRuns.goalId, goalId),
+        sql`${agentRuns.status} in ('queued','running','scheduled','awaiting_approval')`,
+      ),
+    )
+    .limit(1);
+  if (live.length === 0) {
+    await db.insert(agentRuns).values({
+      agentId: employee.agentId,
+      userId: employee.userId,
+      goalId,
+      scheduleFor: new Date(),
+      timeZone: employee.schedule?.timeZone ?? "UTC",
+      status: "scheduled",
+    });
+  }
+  revalidateGoalPaths(slug);
+}
+
+export async function deactivateShortTermGoal(
+  slug: string,
+  goalId: string,
+): Promise<void> {
+  const { org } = await ownedOrg(slug);
+  await db
+    .update(shortTermGoals)
+    .set({ active: false })
+    .where(and(eq(shortTermGoals.id, goalId), eq(shortTermGoals.orgId, org.id)));
+  revalidateGoalPaths(slug);
+}
+
 export async function updateShortTermGoal(
   slug: string,
   goalId: string,
@@ -130,7 +206,7 @@ export async function updateShortTermGoal(
     .set({
       ...(patch.text !== undefined ? { text: patch.text.trim().slice(0, 500) } : {}),
       ...(patch.dueDate !== undefined ? { dueDate: patch.dueDate || null } : {}),
-      ...(patch.done !== undefined ? { done: patch.done } : {}),
+      ...(patch.done !== undefined ? { done: patch.done, active: patch.done ? false : undefined } : {}),
     })
     .where(and(eq(shortTermGoals.id, goalId), eq(shortTermGoals.orgId, org.id)));
   revalidateGoalPaths(slug);

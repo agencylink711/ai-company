@@ -9,6 +9,7 @@ import {
   agentRuns,
   approvals,
   creditLedger,
+  shortTermGoals,
   users,
   type RunStep,
 } from "@/db/schema";
@@ -152,6 +153,16 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
   }
   const hasTools = Object.keys(tools).length > 0;
 
+  let goal: typeof shortTermGoals.$inferSelect | undefined;
+  if (run.goalId) {
+    const [goalRow] = await db
+      .select()
+      .from(shortTermGoals)
+      .where(eq(shortTermGoals.id, run.goalId))
+      .limit(1);
+    goal = goalRow;
+  }
+
   try {
     const locale = await getUserLocale(run.userId);
     const result = await withTimeout(
@@ -159,7 +170,9 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
         model: google(GEMINI_MODEL),
         system: buildSystemPrompt(agent, hasTools, locale),
         prompt: [
-          `Execute your scheduled task now (${genStartedAt.toISOString()}, timezone ${run.timeZone ?? "UTC"}).`,
+          goal
+            ? `Execute this active short-term goal now: ${goal.text}${goal.dueDate ? ` (due ${goal.dueDate})` : ""}.`
+            : `Execute your scheduled task now (${genStartedAt.toISOString()}, timezone ${run.timeZone ?? "UTC"}).`,
           "Produce the deliverable in the agreed output format.",
         ].join(" "),
         ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
@@ -207,6 +220,13 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
         completedAt,
       })
       .where(eq(agentRuns.id, runId));
+
+    if (goal) {
+      await db
+        .update(shortTermGoals)
+        .set({ done: true, active: false })
+        .where(eq(shortTermGoals.id, goal.id));
+    }
 
     await db.insert(creditLedger).values({
       userId: run.userId,

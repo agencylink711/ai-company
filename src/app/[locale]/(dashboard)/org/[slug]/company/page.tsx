@@ -30,7 +30,7 @@ export default async function OrgCompanyPage({
           standingObjectives={org.standingObjectives ?? []}
           goals={goals
             .filter((g) => !g.departmentId && !g.employeeId)
-            .map((g) => ({ id: g.id, text: g.text, dueDate: g.dueDate, done: g.done }))}
+            .map((g) => ({ id: g.id, text: g.text, dueDate: g.dueDate, done: g.done, active: g.active }))}
         />
       </div>
     </main>

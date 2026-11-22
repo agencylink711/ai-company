@@ -38,6 +38,7 @@ export default async function OrgAgentsPage({
       text: g.text,
       dueDate: g.dueDate,
       done: g.done,
+      active: g.active,
     };
     if (g.employeeId) (goalsByEmployee[g.employeeId] ??= []).push(row);
     else if (g.departmentId) (goalsByDepartment[g.departmentId] ??= []).push(row);

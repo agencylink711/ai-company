@@ -27,7 +27,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { AgentAvatar } from "@/components/agents/agent-avatar";
 import { Chip, ComboboxPicker } from "@/components/agents/employee-pickers";
 import {
+  activateShortTermGoal,
   addShortTermGoal,
+  deactivateShortTermGoal,
   deleteShortTermGoal,
   updateCompanyGoals,
   updateDepartmentGoals,
@@ -52,6 +54,7 @@ export type GoalRow = {
   text: string;
   dueDate: string | null;
   done: boolean;
+  active: boolean;
 };
 
 export type EmployeeFields = {
@@ -208,6 +211,26 @@ export function GoalPanel({
     });
   }
 
+  function activate(goalId: string, current: boolean) {
+    startTransition(async () => {
+      try {
+        if (current) await deactivateShortTermGoal(orgSlug, goalId);
+        else await activateShortTermGoal(orgSlug, goalId);
+        setRows((list) =>
+          list.map((r) =>
+            r.id === goalId
+              ? { ...r, active: !current, done: current ? r.done : false }
+              : { ...r, active: current ? r.active : false },
+          ),
+        );
+        toast.success(current ? "Goal deactivated" : "Goal activated — run queued");
+        router.refresh();
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : "Could not change active goal");
+      }
+    });
+  }
+
   function save() {
     startTransition(async () => {
       try {
@@ -346,7 +369,7 @@ export function GoalPanel({
                 onClick={() =>
                   setRows((current) => [
                     ...current,
-                    { id: `new-${Date.now()}`, text: "", dueDate: null, done: false, isNew: true },
+                    { id: `new-${Date.now()}`, text: "", dueDate: null, done: false, active: false, isNew: true },
                   ])
                 }
               >
@@ -356,7 +379,15 @@ export function GoalPanel({
             <div className="space-y-2">
               {rows.length === 0 && <p className="text-sm text-muted-foreground">No short-term goals yet.</p>}
               {rows.map((row) => (
-                <div key={row.id} className="flex flex-wrap items-center gap-2 rounded-md border p-2">
+                <div
+                  key={row.id}
+                  className={`flex flex-wrap items-center gap-2 rounded-md border p-2 ${row.active ? "border-primary bg-primary/5" : ""}`}
+                >
+                  {row.active && (
+                    <span className="rounded bg-primary px-1.5 py-0.5 text-[10px] font-medium text-primary-foreground">
+                      ACTIVE
+                    </span>
+                  )}
                   <input
                     type="checkbox"
                     checked={row.done}
@@ -376,6 +407,17 @@ export function GoalPanel({
                     onChange={(e) => updateRow(row.id, { dueDate: e.target.value || null })}
                     aria-label="Due date"
                   />
+                  {employee && !row.isNew && !row.done && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={row.active ? "outline" : "default"}
+                      disabled={pending}
+                      onClick={() => activate(row.id, row.active)}
+                    >
+                      {row.active ? "Stop" : "Start work"}
+                    </Button>
+                  )}
                   <button
                     type="button"
                     className="rounded-md p-2 text-destructive hover:bg-destructive/10"
