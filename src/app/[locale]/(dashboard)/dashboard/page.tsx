@@ -51,7 +51,7 @@ export default async function DashboardPage() {
     },
     {
       label: "Runs tracked",
-      value: String(data.recentRuns.length),
+      value: String(data.totalRuns),
       hint: "latest activity",
       icon: PlayCircle,
       tone: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-200",

@@ -44,6 +44,7 @@ export type TaskSummary = {
 export type DashboardData = {
   org: Org | null;
   agentSummary: AgentSummary;
+  totalRuns: number;
   recentRuns: RunSummary[];
   pendingApprovals: ApprovalSummary[];
   recentTasks: TaskSummary[];
@@ -52,6 +53,7 @@ export type DashboardData = {
 const EMPTY: DashboardData = {
   org: null,
   agentSummary: { total: 0, active: 0, archived: 0 },
+  totalRuns: 0,
   recentRuns: [],
   pendingApprovals: [],
   recentTasks: [],
@@ -100,6 +102,12 @@ export async function getOrgDashboardData(org: Org): Promise<DashboardData> {
       { total: 0, active: 0, archived: 0 },
     );
 
+    const [{ n: totalRuns }] = await db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(agentRuns)
+      .innerJoin(agentConfigs, eq(agentRuns.agentId, agentConfigs.agentId))
+      .where(eq(agentConfigs.orgId, org.id));
+
     const runRows = await db
       .select({
         id: agentRuns.id,
@@ -141,6 +149,7 @@ export async function getOrgDashboardData(org: Org): Promise<DashboardData> {
     return {
       org,
       agentSummary,
+      totalRuns,
       recentRuns: runRows.map((r) => ({
         id: r.id,
         agentName: r.agentName,
@@ -162,6 +171,6 @@ export async function getOrgDashboardData(org: Org): Promise<DashboardData> {
       })),
     };
   } catch {
-    return { org, agentSummary: { total: 0, active: 0, archived: 0 }, recentRuns: [], pendingApprovals: [], recentTasks: [] };
+    return { org, agentSummary: { total: 0, active: 0, archived: 0 }, totalRuns: 0, recentRuns: [], pendingApprovals: [], recentTasks: [] };
   }
 }
