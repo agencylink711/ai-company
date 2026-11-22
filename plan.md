@@ -376,6 +376,14 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-22, solo): internal data for employees
+
+- **Run health check**: 9 scheduled, 6 completed, 1 old failed. No stuck `running` rows. New outputs say "No data available" instead of inventing facts, except Product Manager Copilot still invented a backlog.
+- **Built `internal_stats`** (`src/lib/internal-stats.ts`, commit `3ef9009`): server-managed read-only tool with sections `overview`, `runs`, `approvals`, `credits`, `orgs`, `goals`. Every query is scoped to the employee's own `userId`/`orgId`. Wired into both scheduled runs and chat in `agent-tools.ts`. System prompt now requires calling it before any numeric report.
+- **Verified end-to-end**: made Product Manager Copilot's run due, waited for the 15-min sweep, and its new briefing ranked real short-term goals read from the DB (Impressum, leads, migration stability) instead of invented features. Next run chained automatically.
+- Cleared the parked lint error in `org/[slug]/analytics/page.tsx` (`Date.now` purity) by using a mutable `Date`.
+- All checks pass: typecheck, lint on changed files, full build. CDP was closed this session; run verification used direct DB reads plus the Inngest cron.
+
 ### Session (2026-11-21, runs live): first real run completed
 
 - First scheduled run was queued at 09:00Z but got stuck `running` — Gemini 3.6 flash stalled for 5m33s and Vercel ended the function mid-generation; Inngest retried the step and saw `queued: 0`. Fixed in `262b427`: every LLM call has a 120s timeout, and the sweep marks `running` rows older than 15 min as failed and chains the next run. Verified: stuck row became `failed`, next daily run was queued.
