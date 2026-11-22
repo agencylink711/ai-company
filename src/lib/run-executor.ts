@@ -1,6 +1,6 @@
 import "server-only";
 
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { generateText, stepCountIs, type ToolSet } from "ai";
 import { google, GEMINI_MODEL } from "@/lib/gemini";
 import { db } from "@/db";
@@ -199,6 +199,40 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
             },
           ]
         : [];
+    const [pendingApproval] = await db
+      .select({ payload: approvals.payload })
+      .from(approvals)
+      .where(and(eq(approvals.runId, runId), eq(approvals.status, "pending")))
+      .limit(1);
+    if (pendingApproval) {
+      const toolSlug =
+        (pendingApproval.payload as { toolSlug?: string } | null)?.toolSlug ?? "tool";
+      await db
+        .update(agentRuns)
+        .set({
+          status: "awaiting_approval",
+          output: { markdown: result.text },
+          steps: [
+            ...steps,
+            {
+              name: "generate",
+              type: "llm",
+              status: "completed",
+              startedAt: genStartedAt.toISOString(),
+              completedAt: completedAt.toISOString(),
+            },
+            {
+              name: `approval:${toolSlug}`,
+              type: "tool",
+              status: "pending",
+              startedAt: completedAt.toISOString(),
+            },
+          ],
+        })
+        .where(eq(agentRuns.id, runId));
+      return { status: "awaiting_approval" };
+    }
+
     const finalSteps: RunStep[] = [
       ...steps,
       ...researchSteps,
