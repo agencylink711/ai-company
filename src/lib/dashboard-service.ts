@@ -11,6 +11,7 @@ import {
   type Org,
 } from "@/db/schema";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
+import { getActiveOrg } from "@/lib/org-context";
 
 export type AgentSummary = {
   total: number;
@@ -61,11 +62,14 @@ export async function getDashboardData(): Promise<DashboardData> {
   if (user.clerkId === "fallback") return EMPTY;
 
   try {
+    // Follow the org switcher (cookie), not the newest org. The first screen
+    // after login must match the organisation the user is actually working in.
+    const active = await getActiveOrg();
+    if (!active) return EMPTY;
     const [orgRow] = await db
       .select()
       .from(orgs)
-      .where(eq(orgs.userId, user.id))
-      .orderBy(desc(orgs.createdAt))
+      .where(and(eq(orgs.id, active.id), eq(orgs.userId, user.id)))
       .limit(1);
     if (!orgRow) return EMPTY;
     return await getOrgDashboardData(orgRow);
