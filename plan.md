@@ -376,6 +376,14 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-22, goal queue): one active goal → one run
+
+- Added `active` to `shortTermGoals` with a partial unique index `short_term_goals_one_active_per_employee_uq` (`active = true AND "employeeId" IS NOT NULL`), and `goalId` to `agentRuns`. Schema pushed and index verified.
+- `activateShortTermGoal` / `deactivateShortTermGoal` in goals actions: deactivates other goals first (index safe), sets one active, and queues a run with `goalId` and `scheduleFor = now()` when none is live. `updateShortTermGoal` clears active when marking done.
+- `executeRun` now reads `run.goalId`, puts the goal text (and due date) in the prompt, and marks the goal `done=true, active=false` on completion.
+- UI: each employee short-term goal row has an ACTIVE badge and a Start work / Stop button (only for employees, not company/department goals).
+- Verified end-to-end via DB simulation: activated Chief of Staff goal "Define the briefing format", queued a goal run, next 15-min sweep executed it. Output defined the briefing format; goal flipped to `done=true, active=false`. Commit `fcc5e45`.
+
 ### Session (2026-11-22, RunKilo only): employee tools assigned
 
 - `scripts/assign-runkilo-tools.ts` assigned the connected tools to `/runkilo` employees by role. Alexander: Drive + Gmail + Calendar + Sheets. Chief of Staff: Gmail + Calendar + Drive. Vera/Nora/Growth/Deal Desk: Drive + Gmail. Docs & Release Notes: Drive. SDR kept Gmail + Sheets, Support kept Gmail, Runway kept Sheets, dev/QA kept GitHub. Existing tools preserved; Kugelpuls was explicitly NOT touched (its 11 employees unchanged).
