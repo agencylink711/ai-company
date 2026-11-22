@@ -16,7 +16,7 @@ import {
 
 const WEB_RESEARCH_SLUG = "browserbase";
 
-const READ_ONLY_PATTERN = /\b(GET|LIST|FETCH|SEARCH|FIND|RETRIEVE)\b/;
+const READ_ONLY_ACTIONS = new Set(["GET", "LIST", "FETCH", "SEARCH", "FIND", "RETRIEVE"]);
 const MAX_TOOLS_PER_RUN = 40;
 
 async function listAgentRawTools(
@@ -59,7 +59,10 @@ async function listAgentRawTools(
 }
 
 export function requiresApproval(toolSlug: string): boolean {
-  return !READ_ONLY_PATTERN.test(toolSlug);
+  // Composio slugs are UPPER_SNAKE_CASE. Word boundaries do not match around
+  // underscores, so \bSEARCH\b never matched GOOGLESHEETS_SEARCH_SPREADSHEETS.
+  const actions = toolSlug.toUpperCase().split(/[^A-Z]+/).filter(Boolean);
+  return !actions.some((a) => READ_ONLY_ACTIONS.has(a));
 }
 
 /** Web research is org-level (one server API key), always read-only. */
