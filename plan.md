@@ -376,6 +376,13 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-22, dashboard UX): found the missing link
+
+- User could not find the approvals inbox: the sidebar had no Dashboard link, and the pending approvals were on the org dashboard, not on `/org/runkilo`. Added a **Dashboard** nav item under Organisation pointing to `/org/{slug}/dashboard` (`a78045a`).
+- Replaced developer tool IDs in approval summaries with plain language. `src/lib/approval-labels.ts` turns `GOOGLESHEETS_SEARCH_SPREADSHEETS` into "search spreadsheets in Google Sheets"; new approvals read "Runway Analyst wants to search spreadsheets in Google Sheets". Migrated the two existing pending rows.
+- Redesigned the Pending approvals card: amber gradient panel, icon, count badge, individual white cards with "Action needed" badges and clearer typography, while keeping Approve/Reject.
+- Browser verification not possible (CDP closed); typecheck, lint, full build pass.
+
 ### Session (2026-11-22, goal queue): one active goal → one run
 
 - Added `active` to `shortTermGoals` with a partial unique index `short_term_goals_one_active_per_employee_uq` (`active = true AND "employeeId" IS NOT NULL`), and `goalId` to `agentRuns`. Schema pushed and index verified.
