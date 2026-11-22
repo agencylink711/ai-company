@@ -374,7 +374,16 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 3. Re-connect RunKilo Gmail + Google Drive per-org, then add `googledrive` to Alexander's tools for the Monday 08:00 board report as a Doc.
 4. Keep all output draft-only while the Phase 0 credibility gate is open.
 
-### Continuation prompt — 2026-11-21
+### Continuation prompt — 2026-11-23
+
+> Resume RunKilo from the 2026-11-22 close. Read AGENTS.md status + this plan's first sections first. State: DB is Prisma Postgres Free; superuser restored; `/runkilo` (13 employees) and `/kugelpuls` (11, untouched) exist; 71 goals seeded; Employee terminology everywhere user-facing; `/dashboard` is the operations home and follows the active org; goals can be activated into runs; RunKilo employees have connected Google tools; Inngest synced to `*/15 * * * *`; runs complete; approval flow fixed and verified; two old approvals are approved and no new ones pending. Do NOT re-run migrations, re-seed goals, or touch Kugelpuls unless asked. No paid resources. Next actions in order: (1) watch `/en/runs` for failures, stuck `running` and invented facts — model is `gemini-3.1-flash-lite`, read-only tool detection fixed; (2) confirm Alexander's Monday 08:00 board report produces a Google Doc now that `googledrive` is assigned; (3) Kugelpuls per-org OAuth connects — browser step is the user's; (4) close Impressum — need legal name, business address, VAT status from the user, then build `/impressum`; (5) 3-minute demo video DE+EN plus one-pager; (6) after Impressum, execute `social-setup-kit.md` §7 in order — user creates accounts personally, 2–3 week clock starts when LinkedIn page goes public; (7) parked backlog: running-the-org skills, GSC key cleanup, `INNGEST_SIGNING_KEY_FALLBACK` removal. Brave CDP is open on port 9222. Close each session by updating AGENTS.md, plan.md, graphify and memory.
+
+### Session (2026-11-22, approvals): approval flow audited and fixed
+
+- User approved both pending Google Sheets requests. DB confirmed `approved:2`, no pending.
+- Audit found the approvals had been decided **after** their run already completed — the approval had no effect. Root cause: `requiresApproval` used `\bSEARCH\b` on `GOOGLESHEETS_SEARCH_SPREADSHEETS`; underscores are word characters, so the read-only token never matched and a read-only search was wrongly gated. Fixed by splitting the slug on non-letters and checking whole tokens (`8f4d783`).
+- Also hardened `executeRun`: after generation it checks for pending approval rows tied to the run and sets status `awaiting_approval` (keeping partial output) instead of `completed`, so a later decision can resume it via `resumeRun` (`0c53e5c`).
+- Verified live after deploy: activated Runway Analyst goal "Build the monthly report template", queued a goal run, sweep executed it. Output is a real template, goal flipped done, and **no new approval was created** — read-only tools now execute without gating.
 
 ### Session (2026-11-22, design pass): dashboard is the landing screen
 
