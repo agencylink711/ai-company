@@ -376,6 +376,13 @@ live webhook endpoint + `src/lib/billing.ts` price-ID swap) lives in billing.md.
 
 ### Continuation prompt — 2026-11-21
 
+### Session (2026-11-22, design pass): dashboard is the landing screen
+
+- Ran `ui-ux-pro-max` with design-system generation for a dense SaaS operations console; persisted to `design-system/runkilo-console/MASTER.md` + `pages/dashboard.md`. Chosen direction: enterprise navy/slate text, restrained green brand accent, dense spacing, clear focus rings, no purple gradients, tabular numerals.
+- `/dashboard` is now the operations home after sign-in: org-aware heading, 4 KPI cards, prominent approvals panel, recent runs, quick-action cards. The old company list moved to `/companies`; sidebar now has Dashboard + Companies, and the route is protected. The org dashboard remains at `/org/{slug}/dashboard`.
+- Ran `web-design-guidelines` review on the new screens and fixed: decorative icons `aria-hidden`, focus-visible rings on custom Link cards, `transition-all` → explicit properties, `Intl.RelativeTimeFormat` instead of handmade relative strings, tabular numerals on KPI values, `text-balance` on headings. Typecheck and full build pass.
+- Browser verification pending (CDP closed). Commit `8e9506d`.
+
 ### Session (2026-11-22, dashboard UX): found the missing link
 
 - User could not find the approvals inbox: the sidebar had no Dashboard link, and the pending approvals were on the org dashboard, not on `/org/runkilo`. Added a **Dashboard** nav item under Organisation pointing to `/org/{slug}/dashboard` (`a78045a`).
