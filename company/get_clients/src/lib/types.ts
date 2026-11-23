@@ -1,3 +1,5 @@
+export type WorkerName = 'scout' | 'enricher' | 'copywriter' | 'outreach' | 'setter' | 'builder';
+
 export type WebsiteStatus = 'none' | 'broken' | 'social-only' | 'outdated' | 'weak' | 'has-site';
 export type ScoreGroup = 'work' | 'convert' | 'drop';
 export type OfferAngle = 'Website' | 'Employees';

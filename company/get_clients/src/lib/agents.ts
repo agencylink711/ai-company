@@ -1,0 +1,139 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { writeCopy } from './copywriter';
+import { buildDemoSite } from './demoSite';
+import { dedupeLeads } from './enrich';
+import type { LlmProvider } from './llm';
+import type { MailProvider } from './mail';
+import { buildSendPlan, captureReplies } from './outreach';
+import { normalizePlace } from './sourcing';
+import type { SourcingProvider, SearchParams } from './sourcing';
+import type { Store, WorkerName } from './types';
+
+export interface WorkerDeps {
+  sourcing: SourcingProvider;
+  llm: LlmProvider;
+  mail: MailProvider;
+}
+
+export interface WorkerParams extends Partial<SearchParams> {
+  approvalId?: string;
+}
+
+export interface WorkerResult {
+  worker: WorkerName;
+  count: number;
+  message: string;
+}
+
+export async function runWorker(
+  worker: WorkerName,
+  store: Store,
+  deps: WorkerDeps,
+  params: WorkerParams = {},
+): Promise<WorkerResult> {
+  let count = 0;
+  let message = '';
+
+  if (worker === 'scout') {
+    const q: SearchParams = {
+      category: params.category ?? 'Dachdecker',
+      city: params.city ?? 'Frankfurt',
+      radiusKm: params.radiusKm ?? 50,
+    };
+    const raw = await deps.sourcing.searchPlaces(q);
+    const { unique, duplicates } = dedupeLeads(raw.map((place, i) => normalizePlace(place, q, i)));
+    const saved = store.upsertLeads(unique);
+    count = saved.inserted + saved.updated;
+    message = `${q.category} in ${q.city}: ${count} leads, ${duplicates} duplicates`;
+  } else if (worker === 'enricher') {
+    for (const lead of store.listLeads()) {
+      if (lead.email || !lead.websiteUrl) continue;
+      try {
+        const domain = new URL(lead.websiteUrl).hostname.replace(/^www\./, '');
+        const hit = await deps.sourcing.findEmail(domain, lead.businessName);
+        if (!hit) continue;
+        store.updateLead(lead.leadId, { email: hit.email, emailVerified: hit.verified, emailSourceUrl: lead.websiteUrl, status: 'ready' });
+        count += 1;
+      } catch { /* invalid website URL — skip this lead */ }
+    }
+    message = `${count} emails found from own domains`;
+  } else if (worker === 'copywriter') {
+    for (const lead of store.listLeads({ status: 'ready' })) {
+      if (lead.emailBody) continue;
+      const copy = await writeCopy(lead, deps.llm);
+      store.updateLead(lead.leadId, { ...copy, status: 'copy-ready' });
+      count += 1;
+    }
+    message = `${count} custom email batches written`;
+  } else if (worker === 'outreach') {
+    const approvalId = params.approvalId ?? store.getConfig('lastApproval');
+    const sentToday = store.listEvents().filter((e) => e.type === 'email:sent').length;
+    const state = { week: 1 as const, sentToday, bounceRate: 0, spamWarnings: 0 };
+    const plan = buildSendPlan(store.listLeads(), approvalId ?? '', store, state);
+    for (const lead of plan) {
+      await deps.mail.send(lead.email!, `${lead.businessName} — Beispielseite`, lead.emailBody || 'Guten Tag');
+      store.updateLead(lead.leadId, { status: 'sent' });
+      store.appendEvent({ type: 'email:sent', message: `Sent to ${lead.businessName}`, leadId: lead.leadId });
+      count += 1;
+    }
+    message = count ? `${count} emails sent` : 'No approved batch — nothing sent';
+  } else if (worker === 'setter') {
+    await captureReplies(deps.mail, store);
+    count = store.listEvents().filter((e) => e.type === 'reply').length;
+    message = `${count} replies captured`;
+  } else {
+    for (const lead of store.listLeads()) {
+      if (lead.demoBuilt || !(lead.status === 'positive-reply' || lead.callsBooked)) continue;
+      const html = buildDemoSite(lead);
+      const safeId = lead.leadId.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const path = `data/demos/${safeId}.html`;
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, html);
+      store.updateLead(lead.leadId, { demoBuilt: true });
+      count += 1;
+    }
+    message = `${count} demo sites built`;
+  }
+
+  store.appendEvent({ type: `worker:${worker}`, message });
+  return { worker, count, message };
+}
+
+export async function managerChat(
+  text: string,
+  store: Store,
+  deps: WorkerDeps,
+): Promise<{ reply: string; actions: WorkerName[] }> {
+  const lower = text.toLowerCase();
+  if (/(find|scout|suche|such)/.test(lower)) {
+    const category = text.match(/(?:find|suche|such)\s+([\wäöüß-]+)/i)?.[1] ?? 'Dachdecker';
+    const city = text.match(/\bin\s+([\wäöüß-]+)/i)?.[1] ?? 'Frankfurt';
+    const result = await runWorker('scout', store, deps, { category, city, radiusKm: 50 });
+    return { reply: `${result.count} leads found in ${city}. Nothing has been sent.`, actions: ['scout'] };
+  }
+  if (/(copy|text|message|nachricht)/.test(lower)) {
+    const result = await runWorker('copywriter', store, deps);
+    return { reply: result.message, actions: ['copywriter'] };
+  }
+  if (/(send|senden|outreach|versand)/.test(lower)) {
+    const result = await runWorker('outreach', store, deps);
+    return { reply: result.message, actions: ['outreach'] };
+  }
+  if (/(demo|site|website|seite)/.test(lower)) {
+    const result = await runWorker('builder', store, deps);
+    return { reply: result.message, actions: ['builder'] };
+  }
+  if (/(reply|replies|antwort|status|report|bericht)/.test(lower)) {
+    await runWorker('setter', store, deps);
+    const stats = store.getStats();
+    return {
+      reply: `${stats.leadsFound} leads, ${stats.verifiedEmails} verified emails, ${stats.emailsSent} sent, ${stats.callsBooked} calls booked.`,
+      actions: ['setter'],
+    };
+  }
+  const stats = store.getStats();
+  return { reply: `Command center: ${stats.leadsFound} leads, ${stats.emailsSent} emails sent. Say "find roofers in Frankfurt" to scout.`, actions: [] };
+}
+
+export type { WorkerName } from './types';
