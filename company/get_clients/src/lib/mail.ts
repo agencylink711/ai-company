@@ -141,11 +141,11 @@ export class GmailMail implements MailProvider {
   async spamWarnings(): Promise<number> {
     const cfg = this.requireConfig();
     const res = await fetch(
-      'https://gmail.googleapis.com/gmail/v1/users/me/labels/spam',
+      `https://gmail.googleapis.com/gmail/v1/users/me/messages?q=${encodeURIComponent('in:spam newer_than:7d')}`,
       { headers: { Authorization: `Bearer ${cfg.accessToken}` } },
     );
     if (!res.ok) throw new Error(`Gmail spam query failed: ${res.status}`);
-    const body = (await res.json()) as { messagesTotal?: number };
-    return body.messagesTotal ?? 0;
+    const body = (await res.json()) as { messages?: unknown[] };
+    return body.messages?.length ?? 0;
   }
 }

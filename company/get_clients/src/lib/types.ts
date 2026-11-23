@@ -15,6 +15,7 @@ export interface Lead {
   address?: string;
   phone?: string;
   email?: string;
+  sourceUrl?: string;
   emailSourceUrl?: string;
   emailVerified?: boolean;
   websiteUrl?: string;

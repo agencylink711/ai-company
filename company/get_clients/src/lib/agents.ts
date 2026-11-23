@@ -2,10 +2,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { writeCopy } from './copywriter';
 import { buildDemoSite } from './demoSite';
-import { dedupeLeads } from './enrich';
+import { dedupeLeads, validateContact } from './enrich';
 import type { LlmProvider } from './llm';
 import type { MailProvider } from './mail';
-import { buildSendPlan, captureReplies } from './outreach';
+import { buildSendPlan, captureReplies, rampState } from './outreach';
 import { normalizePlace } from './sourcing';
 import type { SourcingProvider, SearchParams } from './sourcing';
 import type { Store, WorkerName } from './types';
@@ -42,24 +42,40 @@ export async function runWorker(
       radiusKm: params.radiusKm ?? 50,
     };
     const raw = await deps.sourcing.searchPlaces(q);
-    const { unique, duplicates } = dedupeLeads(raw.map((place, i) => normalizePlace(place, q, i)));
+    const normalized = raw.map((place, i) => normalizePlace(place, q, i));
+    for (const lead of normalized) {
+      if (lead.email) lead.emailVerified = await deps.sourcing.verifyEmail(lead.email);
+      const check = validateContact(lead);
+      lead.status = check.ok ? 'validated' : 'incomplete';
+      lead.reason = check.ok ? lead.reason : `missing: ${check.reasons.join(', ')}`;
+    }
+    const { unique, duplicates } = dedupeLeads(normalized);
     const saved = store.upsertLeads(unique);
     count = saved.inserted + saved.updated;
     message = `${q.category} in ${q.city}: ${count} leads, ${duplicates} duplicates`;
   } else if (worker === 'enricher') {
     for (const lead of store.listLeads()) {
-      if (lead.email || !lead.websiteUrl) continue;
+      if (lead.status === 'validated' || lead.status === 'copy-ready' || lead.status === 'sent') continue;
       try {
-        const domain = new URL(lead.websiteUrl).hostname.replace(/^www\./, '');
-        const hit = await deps.sourcing.findEmail(domain, lead.businessName);
-        if (!hit) continue;
-        store.updateLead(lead.leadId, { email: hit.email, emailVerified: hit.verified, emailSourceUrl: lead.websiteUrl, status: 'ready' });
+        if (!lead.email && lead.websiteUrl) {
+          const domain = new URL(lead.websiteUrl).hostname.replace(/^www\./, '');
+          const hit = await deps.sourcing.findEmail(domain, lead.businessName);
+          if (hit) {
+            lead.email = hit.email;
+            lead.emailVerified = hit.verified;
+            lead.emailSourceUrl = lead.websiteUrl;
+          }
+        }
+        if (lead.email) lead.emailVerified = await deps.sourcing.verifyEmail(lead.email);
+        const check = validateContact(lead);
+        if (!check.ok) continue;
+        store.updateLead(lead.leadId, { email: lead.email, emailVerified: lead.emailVerified, emailSourceUrl: lead.emailSourceUrl, status: 'validated' });
         count += 1;
       } catch { /* invalid website URL — skip this lead */ }
     }
     message = `${count} emails found from own domains`;
   } else if (worker === 'copywriter') {
-    for (const lead of store.listLeads({ status: 'ready' })) {
+    for (const lead of store.listLeads({ status: 'validated' })) {
       if (lead.emailBody) continue;
       const copy = await writeCopy(lead, deps.llm);
       store.updateLead(lead.leadId, { ...copy, status: 'copy-ready' });
@@ -68,11 +84,13 @@ export async function runWorker(
     message = `${count} custom email batches written`;
   } else if (worker === 'outreach') {
     const approvalId = params.approvalId ?? store.getConfig('lastApproval');
-    const sentToday = store.listEvents().filter((e) => e.type === 'email:sent').length;
-    const state = { week: 1 as const, sentToday, bounceRate: 0, spamWarnings: 0 };
+    const state = await rampState(store, deps.mail);
     const plan = buildSendPlan(store.listLeads(), approvalId ?? '', store, state);
+    if (plan.length === 0 && store.getConfig('legal:footerComplete') !== 'true') {
+      return { worker, count: 0, message: 'Legal footer incomplete — add RunKilo UG address, phone and Impressum before sending' };
+    }
     for (const lead of plan) {
-      await deps.mail.send(lead.email!, `${lead.businessName} — Beispielseite`, lead.emailBody || 'Guten Tag');
+      await deps.mail.send(lead.email!, `${lead.businessName} — Beispielseite`, lead.emailBody!.trim());
       store.updateLead(lead.leadId, { status: 'sent' });
       store.appendEvent({ type: 'email:sent', message: `Sent to ${lead.businessName}`, leadId: lead.leadId });
       count += 1;
@@ -116,14 +134,6 @@ export async function managerChat(
     const result = await runWorker('copywriter', store, deps);
     return { reply: result.message, actions: ['copywriter'] };
   }
-  if (/(send|senden|outreach|versand)/.test(lower)) {
-    const result = await runWorker('outreach', store, deps);
-    return { reply: result.message, actions: ['outreach'] };
-  }
-  if (/(demo|site|website|seite)/.test(lower)) {
-    const result = await runWorker('builder', store, deps);
-    return { reply: result.message, actions: ['builder'] };
-  }
   if (/(reply|replies|antwort|inbox)/.test(lower)) {
     const result = await runWorker('setter', store, deps);
     return { reply: result.message, actions: ['setter'] };
@@ -134,6 +144,14 @@ export async function managerChat(
       reply: `${stats.leadsFound} leads, ${stats.verifiedEmails} verified emails, ${stats.emailsSent} sent, ${stats.callsBooked} calls booked.`,
       actions: [],
     };
+  }
+  if (/(^|\s)(send|senden|versand)(\s|$)/.test(lower)) {
+    const result = await runWorker('outreach', store, deps);
+    return { reply: result.message, actions: ['outreach'] };
+  }
+  if (/(demo|site|website|seite)/.test(lower)) {
+    const result = await runWorker('builder', store, deps);
+    return { reply: result.message, actions: ['builder'] };
   }
   const stats = store.getStats();
   return { reply: `Command center: ${stats.leadsFound} leads, ${stats.emailsSent} emails sent. Say "find roofers in Frankfurt" to scout.`, actions: [] };

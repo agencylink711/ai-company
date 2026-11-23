@@ -62,10 +62,23 @@ export async function writeCopy(lead: Lead, llm: LlmProvider): Promise<Copy> {
 export function createApproval(leadIds: string[], store: Store): string {
   const id = `AP-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   store.setConfig(`approval:${id}`, 'approved');
+  store.setConfig(`approval:${id}:leads`, JSON.stringify(leadIds));
+  store.setConfig('lastApproval', id);
   store.appendEvent({ type: 'approval:created', message: `${leadIds.length} leads approved`, approvalId: id });
   return id;
 }
 
 export function isApproved(id: string, store: Store): boolean {
   return store.getConfig(`approval:${id}`) === 'approved';
+}
+
+export function approvedLeadIds(id: string, store: Store): string[] {
+  const raw = store.getConfig(`approval:${id}:leads`);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
 }

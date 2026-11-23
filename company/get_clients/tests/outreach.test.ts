@@ -20,8 +20,9 @@ const lead = (patch: Partial<Lead> = {}): Lead => ({
   offerAngle: 'Website',
   score: 8,
   group: 'work',
-  status: 'ready',
+  status: 'copy-ready',
   email: 'a@b.de',
+  emailBody: 'Guten Tag, Beispieltext.',
   emailSourceUrl: 'https://maps.google.com/x',
   emailVerified: true,
   phone: '+4969123',
@@ -47,6 +48,7 @@ test('no approval means no sends', () => {
 
 test('approved plan excludes incomplete leads and respects remaining cap', () => {
   const s = openStore(':memory:');
+  s.setConfig('legal:footerComplete', 'true');
   const id = createApproval(['RM-001', 'RM-002', 'RM-003'], s);
   const rows = [
     lead({ leadId: 'RM-001' }),

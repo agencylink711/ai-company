@@ -18,6 +18,8 @@ npx tsx scripts/scout.ts --category Dachdecker --city Frankfurt --limit 10 --enr
 
 State lives in `data/outreach.db` (SQLite, `node:sqlite`). Sample sites go to `data/demos/`. Both are git-ignored.
 
+Status chain: `new → validated → copy-ready → sent`. Only approved, copy-ready, MX-verified leads with a saved source URL can be sent. Sends are hard-blocked until `legal:footerComplete=true` is set via `POST /api/config` with `{"key":"legal:footerComplete","value":"true"}` after the address, phone and Impressum are supplied. The ramp week can be set the same way with `rampWeek`.
+
 ## Environment (optional)
 
 The API reads `.env.local` from this folder, then the repo root. Nothing is required for sourcing or the dashboard. Sending and copy generation need:

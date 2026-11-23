@@ -44,7 +44,7 @@ async function main() {
     }
     if (lead.email && !lead.emailVerified) lead.emailVerified = await provider.verifyEmail(lead.email);
     const check = validateContact(lead);
-    lead.status = check.ok ? 'ready' : 'incomplete';
+    lead.status = check.ok ? 'validated' : 'incomplete';
     lead.reason = check.ok ? lead.reason : `missing: ${check.reasons.join(', ')}`;
     ready.push(lead);
   }

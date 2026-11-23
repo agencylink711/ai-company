@@ -14,7 +14,7 @@ test('normalizePlace maps existing site to Employees angle and saves a source UR
     rating: 4.6,
   }, q);
   assert.equal(lead.offerAngle, 'Employees');
-  assert.ok(lead.emailSourceUrl?.includes('google.com/maps'));
+  assert.ok(lead.sourceUrl?.includes('google.com/maps'));
   assert.equal(lead.city, 'Frankfurt');
   assert.equal(lead.group, 'convert');
 });
@@ -22,6 +22,8 @@ test('normalizePlace maps existing site to Employees angle and saves a source UR
 test('normalizePlace never invents an email', () => {
   const lead = normalizePlace({ name: 'X', address: 'Offenbach', phone: '+49 69 1' }, q);
   assert.equal(lead.email, undefined);
+  assert.equal(lead.emailSourceUrl, undefined);
+  assert.ok(lead.sourceUrl?.includes('google.com/maps'));
   assert.equal(lead.websiteStatus, 'none');
   assert.equal(lead.offerAngle, 'Website');
 });

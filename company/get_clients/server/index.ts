@@ -73,6 +73,14 @@ app.post('/api/scout', async (req, res) => {
   }
 });
 
+const CONFIG_KEYS = new Set(['legal:footerComplete', 'legal:address', 'legal:phone', 'legal:impressum', 'rampWeek']);
+app.post('/api/config', (req, res) => {
+  const key = String(req.body?.key ?? '');
+  if (!CONFIG_KEYS.has(key)) return res.status(400).json({ error: 'unknown config key' });
+  store.setConfig(key, String(req.body?.value ?? ''));
+  res.json({ key, value: store.getConfig(key) });
+});
+
 app.post('/api/approve', (req, res) => {
   const ids = Array.isArray(req.body?.leadIds) ? req.body.leadIds.map(String) : [];
   const id = createApproval(ids, store);

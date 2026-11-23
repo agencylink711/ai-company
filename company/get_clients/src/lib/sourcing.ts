@@ -83,7 +83,7 @@ export class TregSourcing implements SourcingProvider {
       country: 'de',
       language: 'de',
     });
-    return placesFrom(body.result ?? body);
+    return placesFrom(body.result ?? body).slice(0, 25);
   }
 
   async verifyEmail(email: string): Promise<boolean> {
@@ -157,7 +157,8 @@ export function normalizePlace(raw: RawPlace, q: SearchParams, index = 0): Lead 
     address,
     phone: raw.phone ?? raw.international_phone_number,
     email: raw.email,
-    emailSourceUrl: sourceUrl,
+    sourceUrl,
+    emailSourceUrl: raw.email ? sourceUrl : undefined,
     emailVerified: false,
     websiteUrl: website,
     websiteStatus,
