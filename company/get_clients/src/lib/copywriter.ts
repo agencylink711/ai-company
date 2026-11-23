@@ -2,6 +2,7 @@ import type { LlmProvider } from './llm';
 import type { Lead, Store } from './types';
 
 export interface Copy {
+  emailSubject: string;
   emailBody: string;
   smsText: string;
   followUpEmail: string;
@@ -22,7 +23,8 @@ export function buildCopyPrompt(lead: Lead): string {
     'Never invent names, ratings, review counts, ticket IDs or facts. If data is missing, say "keine Daten vorhanden".',
     'No em-dashes. Keep the email under 120 words and specific to this business.',
     'End the email with the sender block: RunKilo UG, hello@runkilo.com, and "Antworten Sie STOP, um keine weiteren Nachrichten zu erhalten."',
-    'Return exactly four labelled sections, each on its own line:',
+    'Return exactly five labelled sections, each on its own line:',
+    'SUBJECT: <short email subject line>',
     'EMAIL: <text>',
     'SMS: <text>',
     'FOLLOWUP_EMAIL: <text>',
@@ -30,15 +32,15 @@ export function buildCopyPrompt(lead: Lead): string {
   ].join('\n');
 }
 
-const LABELS = ['EMAIL', 'SMS', 'FOLLOWUP_EMAIL', 'FOLLOWUP_SMS'] as const;
+const LABELS = ['SUBJECT', 'EMAIL', 'SMS', 'FOLLOWUP_EMAIL', 'FOLLOWUP_SMS'] as const;
 
 function parseSections(text: string): Copy {
   const out: Record<(typeof LABELS)[number], string> = {
-    EMAIL: '', SMS: '', FOLLOWUP_EMAIL: '', FOLLOWUP_SMS: '',
+    SUBJECT: '', EMAIL: '', SMS: '', FOLLOWUP_EMAIL: '', FOLLOWUP_SMS: '',
   };
   let current: (typeof LABELS)[number] | undefined;
   for (const line of text.split('\n')) {
-    const match = line.match(/^(EMAIL|SMS|FOLLOWUP_EMAIL|FOLLOWUP_SMS):\s*(.*)$/);
+    const match = line.match(/^(SUBJECT|EMAIL|SMS|FOLLOWUP_EMAIL|FOLLOWUP_SMS):\s*(.*)$/);
     if (match) {
       current = match[1] as (typeof LABELS)[number];
       if (match[2]) out[current] += `${match[2]}\n`;
@@ -48,6 +50,7 @@ function parseSections(text: string): Copy {
   }
   const clean = (s: string) => s.trim();
   return {
+    emailSubject: clean(out.SUBJECT),
     emailBody: clean(out.EMAIL),
     smsText: clean(out.SMS),
     followUpEmail: clean(out.FOLLOWUP_EMAIL),

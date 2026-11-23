@@ -2,17 +2,29 @@ export type WorkerName = 'scout' | 'enricher' | 'copywriter' | 'outreach' | 'set
 
 export type WebsiteStatus = 'none' | 'broken' | 'social-only' | 'outdated' | 'weak' | 'has-site';
 export type ScoreGroup = 'work' | 'convert' | 'drop';
-export type OfferAngle = 'Website' | 'Employees';
+export type OfferAngle = 'Website' | 'Employees' | 'AI Receptionist';
+
+export interface AddressInfo {
+  borough?: string;
+  address?: string;
+  city?: string;
+  zip?: string;
+  region?: string;
+  countryCode?: string;
+}
 
 export interface Lead {
   leadId: string;
   dateFound: string;
   businessName: string;
   ownerName?: string;
+  niche: string;
   industry: string;
   city: string;
+  state: string;
   stateRegion?: string;
   address?: string;
+  addressInfo?: AddressInfo;
   phone?: string;
   email?: string;
   sourceUrl?: string;
@@ -22,12 +34,23 @@ export interface Lead {
   websiteStatus: WebsiteStatus;
   googleRating?: number;
   reviewCount?: number;
+  googleMapsUrl?: string;
   hours?: string;
+  openNow?: boolean;
+  businessStatus?: string;
+  reviewSnippet?: string;
+  ratingDistribution?: Record<string, number>;
+  mainImage?: string;
+  totalPhotos?: number;
+  category?: string;
+  additionalCategories?: string[];
+  notesForCopywriter?: string;
   offerAngle: OfferAngle;
   score: number;
   group: ScoreGroup;
   reason?: string;
   tags?: string;
+  emailSubject?: string;
   emailBody?: string;
   smsText?: string;
   followUpEmail?: string;

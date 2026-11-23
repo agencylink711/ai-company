@@ -110,7 +110,21 @@ td.num, th.num { text-align: right; font-family: var(--mono); }
 .btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 7px 12px; font-weight: 600; }
 .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.themebar { display: flex; gap: 6px; padding: 0 var(--space-4) var(--space-4); }
+.themebar { display: flex; gap: 6px; padding: 0; flex-wrap: wrap; }
+.sidebar .themebar { margin-bottom: var(--space-3); }
+.sidebar .themebar .btn { font-size: 11px; padding: 5px 7px; }
+.muted { color: var(--muted); }
+.activity { color: var(--muted); padding: 3px 0; }
+
+.sheet-card { padding-right: 0; }
+.sheet-scroll { max-height: 68vh; }
+.sheet-table th, .sheet-table td { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.sheet-table .sticky-col { position: sticky; background: var(--surface); z-index: 1; }
+.sheet-table thead .sticky-col { background: var(--surface-2); z-index: 3; }
+.sheet-table .sticky-check { left: 0; width: 30px; min-width: 30px; }
+.sheet-table th:nth-child(2), .sheet-table td:nth-child(2) { left: 30px; min-width: 78px; }
+.sheet-table th:nth-child(3), .sheet-table td:nth-child(3) { left: 108px; min-width: 88px; }
+.sheet-table th:nth-child(4), .sheet-table td:nth-child(4) { left: 196px; min-width: 170px; }
 
 @media (max-width: 1180px) {
   .app { grid-template-columns: 180px minmax(0,1fr); }

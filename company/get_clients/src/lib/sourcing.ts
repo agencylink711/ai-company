@@ -19,15 +19,27 @@ export interface RawPlace {
   original_title?: string;
   domain?: string;
   snippet?: string;
-  rating?: number | { value?: number; votes_count?: number };
-  work_hours?: { timetable?: Record<string, Array<{ close?: { hour?: number } }>> };
+  rating?: number | { value?: number; votes_count?: number; rating_type?: string };
+  work_hours?: { timetable?: Record<string, Array<{ close?: { hour?: number; minute?: number } } | null>> };
   additional_categories?: string[];
+  category?: string;
   address?: string;
   formatted_address?: string;
+  address_info?: {
+    borough?: string; address?: string; city?: string; zip?: string;
+    region?: string; country_code?: string;
+  };
   lat?: number;
   lon?: number;
   review_count?: number;
   user_ratings_total?: number;
+  rating_distribution?: Record<string, number>;
+  reasons?: Array<{ text?: string; kind?: string; sentiment?: string }>;
+  main_image?: string;
+  total_photos?: number;
+  open_now?: boolean;
+  business_status?: string;
+  price_level?: string;
   website?: string;
   email?: string;
   phone?: string;
@@ -37,6 +49,7 @@ export interface RawPlace {
   types?: string[];
   google_maps_url?: string;
   url?: string;
+  state?: string;
   website_status?: WebsiteStatus;
   [key: string]: unknown;
 }
@@ -124,7 +137,7 @@ function hoursFrom(raw: RawPlace): string {
   if (!tt) return '';
   const notes: string[] = [];
   if (!tt.saturday?.length || !tt.sunday?.length) notes.push('no weekend');
-  const closesEarly = Object.values(tt).some((slots) => (slots ?? []).some((s) => (s.close?.hour ?? 24) < 18));
+  const closesEarly = Object.values(tt).some((slots) => (slots ?? []).some((s) => (s?.close?.hour ?? 24) < 18));
   if (closesEarly) notes.push('closes early');
   return notes.join(', ');
 }
@@ -142,35 +155,66 @@ export function normalizePlace(raw: RawPlace, q: SearchParams, index = 0): Lead 
   const hours = hoursFrom(raw);
   const score = scoreLead({ reviewCount, googleRating, websiteStatus, hours, niche: q.category });
   const placeId = raw.id ?? raw.place_id;
-  const sourceUrl =
+  const mapsUrl =
     raw.google_maps_url ??
     (placeId ? `https://www.google.com/maps/place/?q=place_id:${placeId}` : undefined) ??
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${address || q.city}`)}`;
+  const info = raw.address_info ?? {};
+  const state = raw.state ?? info.region ?? 'Hessen';
+  const angle =
+    websiteStatus === 'none' || websiteStatus === 'broken' || websiteStatus === 'social-only'
+      ? 'Website'
+      : /closing|closes early|no weekend|after hours/i.test(hours)
+        ? 'AI Receptionist'
+        : offerAngleFor(websiteStatus);
+  const notes = [
+    websiteStatus === 'has-site' ? 'Existing website listed' : `No clear website (${websiteStatus})`,
+    `${googleRating || 'n/a'} stars (${reviewCount} reviews)`,
+    hours || 'no hours listed on Google',
+  ].join('; ');
 
   return {
-    leadId: raw.id ?? raw.place_id ?? `RM-${String(index + 1).padStart(3, '0')}`,
+    leadId: placeId ?? `RM-${String(index + 1).padStart(3, '0')}`,
     dateFound: new Date().toISOString().slice(0, 10),
     businessName: name,
-    industry: q.category,
-    city: q.city,
-    stateRegion: 'Hessen',
+    niche: q.category,
+    industry: raw.category ?? q.category,
+    city: info.city ?? q.city,
+    state,
+    stateRegion: state,
     address,
+    addressInfo: {
+      borough: info.borough,
+      address: info.address,
+      city: info.city,
+      zip: info.zip,
+      region: info.region,
+      countryCode: info.country_code,
+    },
     phone: raw.phone ?? raw.international_phone_number,
     email: raw.email,
-    sourceUrl,
-    emailSourceUrl: raw.email ? sourceUrl : undefined,
+    sourceUrl: mapsUrl,
+    googleMapsUrl: mapsUrl,
+    emailSourceUrl: raw.email ? mapsUrl : undefined,
     emailVerified: false,
     websiteUrl: website,
     websiteStatus,
     googleRating,
     reviewCount,
+    ratingDistribution: raw.rating_distribution,
+    reviewSnippet: raw.reasons?.find((r) => r.text)?.text,
+    mainImage: raw.main_image,
+    totalPhotos: raw.total_photos,
+    openNow: raw.open_now,
+    businessStatus: raw.business_status,
     hours,
-    offerAngle: offerAngleFor(websiteStatus),
+    category: raw.category,
+    additionalCategories: raw.additional_categories,
+    notesForCopywriter: notes,
+    offerAngle: angle,
     score,
     group: bucketForScore(score),
-    reason: websiteStatus === 'has-site'
-      ? `${reviewCount} reviews at ${googleRating || 'n/a'} stars — sell RunKilo employees`
-      : `${reviewCount} reviews at ${googleRating || 'n/a'} stars — no clear website`,
+    reason: notes,
     tags: [...(raw.types ?? []), ...(raw.additional_categories ?? [])].join(','),
     status: 'new',
   };

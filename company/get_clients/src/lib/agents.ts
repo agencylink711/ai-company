@@ -90,7 +90,7 @@ export async function runWorker(
       return { worker, count: 0, message: 'Legal footer incomplete — add RunKilo UG address, phone and Impressum before sending' };
     }
     for (const lead of plan) {
-      await deps.mail.send(lead.email!, `${lead.businessName} — Beispielseite`, lead.emailBody!.trim());
+      await deps.mail.send(lead.email!, lead.emailSubject || `${lead.businessName} — Beispielseite`, lead.emailBody!.trim());
       store.updateLead(lead.leadId, { status: 'sent' });
       store.appendEvent({ type: 'email:sent', message: `Sent to ${lead.businessName}`, leadId: lead.leadId });
       count += 1;

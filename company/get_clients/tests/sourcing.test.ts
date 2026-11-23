@@ -19,6 +19,35 @@ test('normalizePlace maps existing site to Employees angle and saves a source UR
   assert.equal(lead.group, 'convert');
 });
 
+test('normalizePlace keeps all Google Business fields', () => {
+  const lead = normalizePlace({
+    place_id: 'p1',
+    title: 'Test GmbH',
+    address: 'Hauptstrasse 1, 60311 Frankfurt',
+    address_info: { zip: '60311', city: 'Frankfurt', region: 'HE', country_code: 'DE', borough: 'Mitte' },
+    rating: { value: 4.7, votes_count: 141 },
+    rating_distribution: { '5': 120, '4': 21 },
+    reasons: [{ text: 'Great work', sentiment: 'positive' }],
+    main_image: 'https://img.example/a.jpg',
+    total_photos: 13,
+    open_now: true,
+    work_hours: { timetable: { monday: [{ close: { hour: 17 } }] } },
+    category: 'Dachdecker',
+    additional_categories: ['Gerüstbau'],
+  }, q);
+  assert.equal(lead.state, 'HE');
+  assert.equal(lead.addressInfo?.zip, '60311');
+  assert.equal(lead.ratingDistribution?.['5'], 120);
+  assert.equal(lead.reviewSnippet, 'Great work');
+  assert.equal(lead.mainImage, 'https://img.example/a.jpg');
+  assert.equal(lead.totalPhotos, 13);
+  assert.equal(lead.openNow, true);
+  assert.equal(lead.googleMapsUrl, lead.sourceUrl);
+  assert.ok(lead.notesForCopywriter?.includes('141 reviews'));
+  assert.ok(lead.notesForCopywriter?.includes('closes early'));
+  assert.deepEqual(lead.additionalCategories, ['Gerüstbau']);
+});
+
 test('normalizePlace never invents an email', () => {
   const lead = normalizePlace({ name: 'X', address: 'Offenbach', phone: '+49 69 1' }, q);
   assert.equal(lead.email, undefined);

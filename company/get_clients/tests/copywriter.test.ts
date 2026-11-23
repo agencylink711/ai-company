@@ -9,7 +9,9 @@ const lead = (patch: Partial<Lead> = {}): Lead => ({
   leadId: 'RM-001',
   dateFound: '2026-11-23',
   businessName: 'Jack Garage',
+  niche: 'Autoreparatur',
   industry: 'Autoreparatur',
+  state: 'Hessen',
   city: 'Frankfurt',
   address: 'Pelham Parkway 1',
   phone: '+49 69 123',
@@ -41,11 +43,13 @@ test('approval id is required before a batch can be sent', () => {
 });
 
 test('writeCopy parses all four labelled sections', async () => {
-  const llm = new MockLlm([`EMAIL: Guten Tag Jack, wir haben Ihre Werkstatt gesehen.
+  const llm = new MockLlm([`SUBJECT: Jack, Ihre Werkstatt
+EMAIL: Guten Tag Jack, wir haben Ihre Werkstatt gesehen.
 SMS: Hallo Jack, Ihre Seite fehlt. Interesse? STOP zum Abmelden.
 FOLLOWUP_EMAIL: Kurze Erinnerung, ich habe eine Beispielseite.
 FOLLOWUP_SMS: Kurze Erinnerung per SMS. STOP zum Abmelden.`]);
   const copy = await writeCopy(lead(), llm);
+  assert.equal(copy.emailSubject, 'Jack, Ihre Werkstatt');
   assert.ok(copy.emailBody.startsWith('Guten Tag Jack'));
   assert.ok(copy.smsText.startsWith('Hallo Jack'));
   assert.ok(copy.followUpEmail.startsWith('Kurze Erinnerung'));

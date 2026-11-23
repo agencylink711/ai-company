@@ -8,8 +8,9 @@ Measured test started 2026-11-23. Rule: stop after data + spend for the first tw
 | 2026-11-23 | `treg.google.serp.maps` (routed) | response shape inspection | $0.0020 |
 | 2026-11-23 | `treg.google.serp.maps` (routed) | live scout after field mapping fix | $0.0020 |
 | 2026-11-23 | `treg.people.email.find` (routed) | company-name identity test — miss, all providers free | $0.0000 |
+| 2026-11-23 | `treg.google.serp.maps` (routed) | re-scrape with full Google Business field mapping | $0.0020 |
 
-Balance at close of test: **$0.9900** of $1.00 granted (total spent $0.0100).
+Balance at close of test: **$0.9880** of $1.00 granted (total spent $0.0120).
 
 Findings from the test:
 - Google Maps sourcing works and returns real names, addresses, ratings, review counts, phone numbers, websites and opening hours. Routed call respects `X-Treg-Route-Max-Cost`.
