@@ -3,7 +3,6 @@ import { Dashboard } from './ui/Dashboard';
 import { ManagerChat } from './ui/ManagerChat';
 import { SECTIONS } from './ui/sections';
 import type { Section } from './ui/sections';
-import { ThemeSwitcher } from './ui/ThemeSwitcher';
 import { initialTheme, themeReducer } from './ui/theme';
 import type { AppEvent, Lead, StoreStats, WorkerStatus } from './lib/types';
 
@@ -50,21 +49,18 @@ export function App() {
             <button key={s} aria-current={section === s ? 'page' : undefined} onClick={() => setSection(s)}>{s}</button>
           ))}
         </nav>
-        <div className="sidebar-foot">
-          <ThemeSwitcher
-            theme={theme}
-            onToggleFamily={() => dispatch({ type: 'TOGGLE_FAMILY' })}
-            onToggleMode={() => dispatch({ type: 'TOGGLE_MODE' })}
-          />
-          <span>Internal tool · RunKilo UG<br />Frankfurt + 50 km</span>
-        </div>
       </aside>
       {stats ? (
         <Dashboard section={section} leads={leads} stats={stats} events={events} workers={workers} onRefresh={() => void refresh()} />
       ) : (
         <main className="main">Loading…</main>
       )}
-      <ManagerChat onAction={() => void refresh()} />
+      <ManagerChat
+        theme={theme}
+        onToggleFamily={() => dispatch({ type: 'TOGGLE_FAMILY' })}
+        onToggleMode={() => dispatch({ type: 'TOGGLE_MODE' })}
+        onAction={() => void refresh()}
+      />
     </div>
   );
 }

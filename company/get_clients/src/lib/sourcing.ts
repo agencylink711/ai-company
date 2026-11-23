@@ -69,13 +69,15 @@ export interface SourcingProvider {
 export function extractEmails(text: string, domain: string): string[] {
   const matches = text.match(/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/g) ?? [];
   const wanted = domain.toLowerCase().replace(/^www\./, '');
-  const found = new Set<string>();
+  const onDomain: string[] = [];
+  const other: string[] = [];
   for (const raw of matches) {
     const email = raw.toLowerCase().replace(/^[^a-z0-9]+/, '');
     const at = email.split('@')[1];
-    if (at === wanted && !/example\.(com|org|net)$/.test(at)) found.add(email);
+    if (!at || /example\.(com|org|net)$/.test(at)) continue;
+    (at === wanted ? onDomain : other).push(email);
   }
-  return [...found].sort();
+  return [...new Set([...onDomain.sort(), ...other.sort()])];
 }
 
 type Runner = (args: string[]) => Promise<string>;
@@ -121,7 +123,7 @@ export class TregSourcing implements SourcingProvider {
 
   async findEmailFromWebsite(websiteUrl: string, domain: string): Promise<EmailHit | undefined> {
     const base = websiteUrl.replace(/\/$/, '');
-    const paths = ['/impressum', '/kontakt'];
+    const paths = ['/impressum', '/kontakt', '/contact', ''];
     for (const path of paths) {
       try {
         const body = await this.call('treg.web.extract', { url: `${base}${path}` });

@@ -110,9 +110,9 @@ test('findEmail rejects off-domain hits', async () => {
   assert.equal(await s.findEmail('beispiel.de', 'X'), undefined);
 });
 
-test('extractEmails finds only on-domain published addresses', () => {
-  const found = extractEmails('Kontakt: info@beispiel.de oder sales@other.com. Fax 069 123', 'beispiel.de');
-  assert.deepEqual(found, ['info@beispiel.de']);
+test('extractEmails prefers on-domain addresses and keeps other published ones', () => {
+  const found = extractEmails('Kontakt: sales@other.com oder info@beispiel.de. Fax 069 123', 'beispiel.de');
+  assert.deepEqual(found, ['info@beispiel.de', 'sales@other.com']);
 });
 
 test('findEmailFromWebsite reads the Impressum page', async () => {

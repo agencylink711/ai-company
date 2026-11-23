@@ -132,6 +132,10 @@ export async function managerChat(
     const result = await runWorker('scout', store, deps, { category, city, radiusKm: 50 });
     return { reply: `${result.count} leads found in ${city}. Nothing has been sent.`, actions: ['scout'] };
   }
+  if (/(enrich|anreichern|published email|find emails)/.test(lower)) {
+    const result = await runWorker('enricher', store, deps);
+    return { reply: result.message, actions: ['enricher'] };
+  }
   if (/(copy|text|message|nachricht)/.test(lower)) {
     const result = await runWorker('copywriter', store, deps);
     return { reply: result.message, actions: ['copywriter'] };
