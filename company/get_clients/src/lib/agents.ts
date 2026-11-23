@@ -124,12 +124,15 @@ export async function managerChat(
     const result = await runWorker('builder', store, deps);
     return { reply: result.message, actions: ['builder'] };
   }
-  if (/(reply|replies|antwort|status|report|bericht)/.test(lower)) {
-    await runWorker('setter', store, deps);
+  if (/(reply|replies|antwort|inbox)/.test(lower)) {
+    const result = await runWorker('setter', store, deps);
+    return { reply: result.message, actions: ['setter'] };
+  }
+  if (/(status|report|bericht)/.test(lower)) {
     const stats = store.getStats();
     return {
       reply: `${stats.leadsFound} leads, ${stats.verifiedEmails} verified emails, ${stats.emailsSent} sent, ${stats.callsBooked} calls booked.`,
-      actions: ['setter'],
+      actions: [],
     };
   }
   const stats = store.getStats();

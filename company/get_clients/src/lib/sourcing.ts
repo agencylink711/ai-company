@@ -26,7 +26,6 @@ export interface RawPlace {
   formatted_address?: string;
   lat?: number;
   lon?: number;
-  rating?: number;
   review_count?: number;
   user_ratings_total?: number;
   website?: string;
@@ -114,7 +113,7 @@ export class TregSourcing implements SourcingProvider {
 
 export class MockSourcing implements SourcingProvider {
   constructor(private readonly places: RawPlace[]) {}
-  async searchPlaces(): Promise<RawPlace[]> { return this.places; }
+  async searchPlaces(_q?: SearchParams): Promise<RawPlace[]> { return this.places; }
   async verifyEmail(): Promise<boolean> { return true; }
   async findEmail(): Promise<EmailHit | undefined> { return undefined; }
 }

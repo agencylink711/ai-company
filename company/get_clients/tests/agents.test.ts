@@ -44,6 +44,17 @@ test('manager chat dispatches scout and reports its action', async () => {
   store.close();
 });
 
+test('status report does not require a linked inbox', async () => {
+  const store = openStore(':memory:');
+  store.upsertLeads([lead()]);
+  const result = await managerChat('status', store, {
+    sourcing: new MockSourcing([]), llm: new MockLlm([]), mail: new MockMail(),
+  });
+  assert.ok(result.reply.includes('1 leads'));
+  assert.ok(!result.actions.includes('setter'));
+  store.close();
+});
+
 test('scout worker records leads and an event', async () => {
   const store = openStore(':memory:');
   const result = await runWorker('scout', store, {

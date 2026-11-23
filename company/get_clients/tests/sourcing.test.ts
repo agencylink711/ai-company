@@ -52,7 +52,7 @@ test('normalizePlace handles null timetable slots from Maps', () => {
     work_hours: { timetable: { monday: null, sunday: [{ close: { hour: 17 } }] } },
   } as never, q);
   assert.equal(lead.businessName, 'Test GmbH');
-  assert.ok(lead.hours.includes('closes early'));
+  assert.ok((lead.hours ?? '').includes('closes early'));
 });
 
 test('findEmail sends domain and full_name identity', async () => {
