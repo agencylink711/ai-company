@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MockSourcing, TregSourcing, normalizePlace } from '../src/lib/sourcing';
+import { MockSourcing, TregSourcing, extractEmails, normalizePlace } from '../src/lib/sourcing';
 import type { SearchParams } from '../src/lib/sourcing';
 
 const q: SearchParams = { category: 'Dachdecker', city: 'Frankfurt', radiusKm: 50 };
@@ -108,6 +108,24 @@ test('findEmail rejects off-domain hits', async () => {
     result: { output: { email: 'someone@other.com' }, _treg: { domain_match: false } },
   }) });
   assert.equal(await s.findEmail('beispiel.de', 'X'), undefined);
+});
+
+test('extractEmails finds only on-domain published addresses', () => {
+  const found = extractEmails('Kontakt: info@beispiel.de oder sales@other.com. Fax 069 123', 'beispiel.de');
+  assert.deepEqual(found, ['info@beispiel.de']);
+});
+
+test('findEmailFromWebsite reads the Impressum page', async () => {
+  const calls: string[] = [];
+  const s = new TregSourcing({ runner: async (args) => {
+    calls.push(args.join(' '));
+    if (calls.length === 1) return JSON.stringify({ result: { output: { pages: [{ text: 'Kontakt info@beispiel.de' }] } } });
+    return JSON.stringify({ result: { valid: true } });
+  } });
+  const hit = await s.findEmailFromWebsite('https://beispiel.de', 'beispiel.de');
+  assert.equal(hit?.email, 'info@beispiel.de');
+  assert.equal(hit?.verified, true);
+  assert.ok(calls[0].includes('impressum'));
 });
 
 test('MockSourcing returns fixed places', async () => {

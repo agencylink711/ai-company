@@ -71,6 +71,18 @@ test('sentToday counts only today, not lifetime', async () => {
   store.close();
 });
 
+test('enricher uses published website email and validates the lead', async () => {
+  const store = openStore(':memory:');
+  store.upsertLeads([{ leadId: 'A', businessName: 'A', niche: 'x', industry: 'x', city: 'Frankfurt', state: 'Hessen', websiteStatus: 'has-site', websiteUrl: 'https://a.de', offerAngle: 'Employees', score: 8, group: 'work', status: 'incomplete', address: 'A 1', phone: '+4969123' } as Lead]);
+  const d = deps();
+  d.sourcing.findEmailFromWebsite = async () => ({ email: 'info@a.de', verified: true });
+  const result = await runWorker('enricher', store, d);
+  assert.equal(result.count, 1);
+  assert.equal(store.getLead('A')?.email, 'info@a.de');
+  assert.equal(store.getLead('A')?.status, 'validated');
+  store.close();
+});
+
 test('legal footer gate blocks send when address is missing', async () => {
   const store = openStore(':memory:');
   store.upsertLeads([{ leadId: 'A', businessName: 'A', industry: 'x', city: 'Frankfurt', websiteStatus: 'none', offerAngle: 'Website', score: 8, group: 'work', status: 'copy-ready', email: 'a@b.de', emailSourceUrl: 'https://maps.google.com/a', emailVerified: true, emailBody: 'copy' } as Lead]);

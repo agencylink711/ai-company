@@ -20,6 +20,8 @@ State lives in `data/outreach.db` (SQLite, `node:sqlite`). Sample sites go to `d
 
 The Leads sheet mirrors the reference pipeline: Lead ID, Date Found, Business Name, Niche, City, State, Phone, Email, Website URL, Website Status, Google Rating, Review Count, Google Maps URL, Notes for Copywriter, Offer Angle, Email Subject, Email Body, SMS Text, Follow-up Email, Follow-up SMS, Score, Group, Status. Google Business extras (address info, rating distribution, review snippet, image, photo count, opening hours, categories) are stored on each lead and shown in the row detail. The first three columns stay pinned while scrolling sideways.
 
+Emails come from each business's own Impressum/Kontakt page via `treg.web.extract`, filtered to the business domain, then verified. `findEmail` (people finder) is only a fallback and usually misses for company names.
+
 Status chain: `new → validated → copy-ready → sent`. Only approved, copy-ready, MX-verified leads with a saved source URL can be sent. Sends are hard-blocked until `legal:footerComplete=true` is set via `POST /api/config` with `{"key":"legal:footerComplete","value":"true"}` after the address, phone and Impressum are supplied. The ramp week can be set the same way with `rampWeek`.
 
 ## Environment (optional)

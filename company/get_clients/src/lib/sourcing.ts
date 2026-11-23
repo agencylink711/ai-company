@@ -63,6 +63,19 @@ export interface SourcingProvider {
   searchPlaces(q: SearchParams): Promise<RawPlace[]>;
   verifyEmail(email: string): Promise<boolean>;
   findEmail(domain: string, name: string): Promise<EmailHit | undefined>;
+  findEmailFromWebsite(websiteUrl: string, domain: string): Promise<EmailHit | undefined>;
+}
+
+export function extractEmails(text: string, domain: string): string[] {
+  const matches = text.match(/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/g) ?? [];
+  const wanted = domain.toLowerCase().replace(/^www\./, '');
+  const found = new Set<string>();
+  for (const raw of matches) {
+    const email = raw.toLowerCase().replace(/^[^a-z0-9]+/, '');
+    const at = email.split('@')[1];
+    if (at === wanted && !/example\.(com|org|net)$/.test(at)) found.add(email);
+  }
+  return [...found].sort();
 }
 
 type Runner = (args: string[]) => Promise<string>;
@@ -106,6 +119,26 @@ export class TregSourcing implements SourcingProvider {
     return verdict === true || verdict === 'valid' || verdict === 'deliverable';
   }
 
+  async findEmailFromWebsite(websiteUrl: string, domain: string): Promise<EmailHit | undefined> {
+    const base = websiteUrl.replace(/\/$/, '');
+    const paths = ['/impressum', '/kontakt'];
+    for (const path of paths) {
+      try {
+        const body = await this.call('treg.web.extract', { url: `${base}${path}` });
+        const result = body.result ?? body;
+        const pages = result.output?.pages ?? [];
+        const text = pages.map((p: { text?: string }) => p.text ?? '').join('\n');
+        const email = extractEmails(text, domain)[0];
+        if (!email) continue;
+        const verified = await this.verifyEmail(email);
+        return { email, verified };
+      } catch {
+        continue;
+      }
+    }
+    return undefined;
+  }
+
   async findEmail(domain: string, name: string): Promise<EmailHit | undefined> {
     const body = await this.call(
       'treg.people.email.find',
@@ -129,6 +162,7 @@ export class MockSourcing implements SourcingProvider {
   async searchPlaces(_q?: SearchParams): Promise<RawPlace[]> { return this.places; }
   async verifyEmail(): Promise<boolean> { return true; }
   async findEmail(): Promise<EmailHit | undefined> { return undefined; }
+  async findEmailFromWebsite(): Promise<EmailHit | undefined> { return undefined; }
 }
 
 function hoursFrom(raw: RawPlace): string {

@@ -35,7 +35,9 @@ async function main() {
   for (const lead of unique) {
     if (!lead.email && enrich && lead.websiteUrl) {
       const domain = new URL(lead.websiteUrl).hostname.replace(/^www\./, '');
-      const hit = await provider.findEmail(domain, lead.businessName);
+      const hit =
+        (await provider.findEmailFromWebsite(lead.websiteUrl, domain)) ??
+        (await provider.findEmail(domain, lead.businessName));
       if (hit) {
         lead.email = hit.email;
         lead.emailVerified = hit.verified;

@@ -59,7 +59,9 @@ export async function runWorker(
       try {
         if (!lead.email && lead.websiteUrl) {
           const domain = new URL(lead.websiteUrl).hostname.replace(/^www\./, '');
-          const hit = await deps.sourcing.findEmail(domain, lead.businessName);
+          const hit =
+            (await deps.sourcing.findEmailFromWebsite(lead.websiteUrl, domain)) ??
+            (await deps.sourcing.findEmail(domain, lead.businessName));
           if (hit) {
             lead.email = hit.email;
             lead.emailVerified = hit.verified;
