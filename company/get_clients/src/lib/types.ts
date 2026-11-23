@@ -59,6 +59,13 @@ export interface AppEvent {
   [key: string]: unknown;
 }
 
+export interface RampState {
+  week: 1 | 2 | 3 | 4 | 5;
+  sentToday: number;
+  bounceRate: number;
+  spamWarnings: number;
+}
+
 export interface StoreStats {
   leadsFound: number;
   verifiedEmails: number;
