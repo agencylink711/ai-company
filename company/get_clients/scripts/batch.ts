@@ -84,7 +84,16 @@ for (const branch of WINTER_BRANCHES) {
     message: `${branch.label}: ${fresh.length} new, ${duplicates} duplicates, ${fresh.filter((l) => l.emailVerified).length} verified emails`,
   });
 
-  const all = fresh.length ? fresh : unique;
+  const branchLeads = store.listLeads().filter(
+    (l) => l.niche === branch.label || (l.tags ?? '').includes(`branch:${branch.key}`),
+  );
+  for (const lead of branchLeads) {
+    const next = rescoreLead(lead);
+    if (next.score !== lead.score || next.group !== lead.group) {
+      store.updateLead(lead.leadId, { score: next.score, group: next.group });
+    }
+  }
+  const all = branchLeads.length ? branchLeads : unique;
   summaries.push({
     branch: branch.label,
     found: raw.length,

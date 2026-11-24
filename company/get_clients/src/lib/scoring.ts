@@ -23,13 +23,14 @@ export function scoreLead(input: ScoreInput): number {
   if (input.websiteStatus === 'none' || input.websiteStatus === 'broken' || input.websiteStatus === 'social-only') score += 2;
   else if (input.websiteStatus === 'outdated' || input.websiteStatus === 'weak') score += 1;
 
-  if (/closes early|no weekend|after hours|24|sonntag|samstag/i.test(input.hours)) score += 2;
-  else if (/no hours listed|keine öffnungszeiten/i.test(input.hours)) score += 1;
-
-  if (input.websiteStatus === 'has-site' && input.hasBooking === false) score += 1;
+  if (/closes early|no weekend|after hours|closes \d|sonntag|samstag/i.test(input.hours)) score += 2;
   if (input.hasPublishedEmail) score += 1;
 
   return Math.max(1, Math.min(10, score));
+}
+
+export function qualifyLead(input: { reviewCount: number; googleRating: number }): boolean {
+  return input.reviewCount >= 15 && input.googleRating >= 4.0;
 }
 
 export function bucketForScore(score: number): ScoreGroup {
@@ -52,5 +53,6 @@ export function rescoreLead(lead: Lead): Lead {
     hasPublishedEmail: Boolean(lead.email && lead.emailVerified),
     hasBooking: lead.bookingUrl ? true : false,
   });
-  return { ...lead, score, group: bucketForScore(score) };
+  const qualified = qualifyLead({ reviewCount: lead.reviewCount ?? 0, googleRating: lead.googleRating ?? 0 });
+  return { ...lead, score, group: qualified ? bucketForScore(score) : 'drop' };
 }

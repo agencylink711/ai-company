@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bucketForScore, offerAngleFor, rescoreLead, scoreLead } from '../src/lib/scoring';
+import { bucketForScore, offerAngleFor, qualifyLead, rescoreLead, scoreLead } from '../src/lib/scoring';
 import type { Lead } from '../src/lib/types';
 
 test('score buckets match the video groups', () => {
@@ -24,7 +24,7 @@ test('strong busy business with no site scores in the top group', () => {
 test('after-hours gap and reachable email make a website lead a top prospect', () => {
   const score = scoreLead({
     reviewCount: 42, googleRating: 5, websiteStatus: 'has-site',
-    hours: 'no hours listed on Google', niche: 'Dachdecker',
+    hours: 'closes 17:00, no weekend', niche: 'Dachdecker',
     hasPublishedEmail: true, hasBooking: false,
   });
   assert.equal(bucketForScore(score), 'work');
@@ -46,6 +46,21 @@ test('rescoreLead updates score and group after email discovery', () => {
   const next = rescoreLead({ ...lead, email: 'info@a.de', emailVerified: true });
   assert.ok(next.score > lead.score);
   assert.equal(next.group, 'work');
+});
+
+test('qualifyLead applies review and rating floor', () => {
+  assert.equal(qualifyLead({ reviewCount: 141, googleRating: 4.7 }), true);
+  assert.equal(qualifyLead({ reviewCount: 10, googleRating: 4.7 }), false);
+  assert.equal(qualifyLead({ reviewCount: 141, googleRating: 3.8 }), false);
+});
+
+test('busy website lead without a proven gap stays mid-tier', () => {
+  const score = scoreLead({
+    reviewCount: 133, googleRating: 4.7, websiteStatus: 'has-site',
+    hours: 'no hours listed on Google', niche: 'Kfz-Werkstatt',
+    hasPublishedEmail: true, hasBooking: false,
+  });
+  assert.equal(bucketForScore(score), 'convert');
 });
 
 test('score is clamped to 1..10', () => {
