@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { generateText, stepCountIs, type ToolSet } from "ai";
 import { google, GEMINI_MODEL } from "@/lib/gemini";
 import { db } from "@/db";
@@ -650,6 +650,17 @@ export async function sweepAndExecute(): Promise<{ queued: number }> {
       .where(eq(agentConfigs.agentId, row.agentId))
       .limit(1);
     if (agent) await chainNextScheduled(agent);
+  }
+
+  // A top-up resumes schedules that paused at zero credits. ensureNextRun is
+  // the single gate: it skips agents with a pending row, no schedule, or too
+  // few credits, so this pass never queues a run the credit policy blocks.
+  const scheduledAgents = await db
+    .select({ agentId: agentConfigs.agentId })
+    .from(agentConfigs)
+    .where(and(eq(agentConfigs.status, "active"), isNotNull(agentConfigs.schedule)));
+  for (const agent of scheduledAgents) {
+    await ensureNextRun(agent.agentId);
   }
 
   const soon = new Date(Date.now() + 5 * 60 * 1000);

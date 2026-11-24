@@ -90,7 +90,7 @@ export async function POST(
     system,
     messages: await convertToModelMessages(messages),
     ...(hasTools ? { tools, stopWhen: stepCountIs(8) } : {}),
-    onEnd: (event) => {
+    onEnd: async (event) => {
       const completedAt = new Date();
       const steps: RunStep[] = [
         {
@@ -108,7 +108,7 @@ export async function POST(
           ? String(event.model.modelId)
           : "gemini-3.6-flash";
 
-      void db
+      await db
         .insert(agentRuns)
         .values({
           agentId: agent.agentId,
