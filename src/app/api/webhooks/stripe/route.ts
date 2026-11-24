@@ -59,27 +59,31 @@ async function applyOneTimeTopup(
   }
   const delta = creditDeltaForProduct(productKey);
 
-  const [updated] = await db
-    .update(users)
-    .set({
-      agentCredits: sql`${users.agentCredits} + ${delta.agentCredits}`,
-      usageCredits: sql`${users.usageCredits} + ${delta.usageCredits}`,
-    })
-    .where(eq(users.id, userId))
-    .returning({ id: users.id });
-  if (!updated) throw new Error(`Top-up grant: user ${userId} not found`);
+  // One transaction: a ledger failure rolls back the increment, so releasing
+  // the event claim on error cannot cause a double grant on Stripe's retry.
+  await db.transaction(async (tx) => {
+    const [updated] = await tx
+      .update(users)
+      .set({
+        agentCredits: sql`${users.agentCredits} + ${delta.agentCredits}`,
+        usageCredits: sql`${users.usageCredits} + ${delta.usageCredits}`,
+      })
+      .where(eq(users.id, userId))
+      .returning({ id: users.id });
+    if (!updated) throw new Error(`Top-up grant: user ${userId} not found`);
 
-  await db.insert(creditLedger).values({
-    userId,
-    delta: delta.agentCredits,
-    reason: "one_time_topup",
-    metadata: {
-      productKey,
-      agentCredits: delta.agentCredits,
-      usageCredits: delta.usageCredits,
-      source: "checkout",
-      eventId,
-    },
+    await tx.insert(creditLedger).values({
+      userId,
+      delta: delta.agentCredits,
+      reason: "one_time_topup",
+      metadata: {
+        productKey,
+        agentCredits: delta.agentCredits,
+        usageCredits: delta.usageCredits,
+        source: "checkout",
+        eventId,
+      },
+    });
   });
 }
 
