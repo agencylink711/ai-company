@@ -3,7 +3,8 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { fromZonedTime, toZonedTime } from "date-fns-tz";
 import { db } from "@/db";
-import { agentConfigs, agentRuns, type AgentSchedule } from "@/db/schema";
+import { agentConfigs, agentRuns, users, type AgentSchedule } from "@/db/schema";
+import { canStartRun } from "@/lib/usage-credits";
 
 /** Interpret wall-clock components in a timezone as a UTC instant. */
 function wallToUtc(tz: string, y: number, mo: number, d: number, h: number, mi: number) {
@@ -70,6 +71,21 @@ export async function ensureNextRun(agentId: string): Promise<string | null> {
 
   const scheduleFor = nextOccurrence(agent.schedule, new Date());
   if (!scheduleFor) return null;
+
+  // Pause new runs at zero credits. The agent's schedule stays intact; a
+  // top-up lets the next scheduling pass create the run again.
+  const [owner] = await db
+    .select({ usageCredits: users.usageCredits, isSuperuser: users.isSuperuser })
+    .from(users)
+    .where(eq(users.id, agent.userId))
+    .limit(1);
+  if (!owner) return null;
+  if (!canStartRun(owner.usageCredits, owner.isSuperuser)) {
+    console.warn(
+      `[run-scheduler] agent ${agent.agentId} paused: top up usage credits to resume`,
+    );
+    return null;
+  }
 
   const inserted = await db
     .insert(agentRuns)

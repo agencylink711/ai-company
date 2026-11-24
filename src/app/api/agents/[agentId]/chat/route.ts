@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { approvals, agentConfigs, agentRuns, creditLedger, type RunStep } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
 import { buildChatTools } from "@/lib/agent-tools";
+import { debitRun } from "@/lib/usage-credits";
 import { localeNames, type Locale } from "@/i18n/routing";
 
 export async function POST(
@@ -121,21 +122,29 @@ export async function POST(
           completedAt,
         })
         .returning()
-        .then((run) =>
-          db.insert(creditLedger).values({
+        .then((run) => {
+          const runId = run[0]?.id;
+          const logTokenUsage = db.insert(creditLedger).values({
             userId: user.id,
             delta: 0,
             reason: "agent_run",
             metadata: {
-              runId: run[0]?.id,
+              runId,
               agentId: agent.agentId,
               model: modelId,
               inputTokens: event.usage?.inputTokens,
               outputTokens: event.usage?.outputTokens,
               source: "chat",
             },
-          }),
-        )
+          });
+          if (!runId) return logTokenUsage;
+          return Promise.all([
+            logTokenUsage,
+            debitRun(user.id, runId).catch((error) =>
+              console.error(`[usage-credits] chat debit failed for run ${runId}`, error),
+            ),
+          ]);
+        })
         .catch(() => {
           // Logging is best-effort; the chat itself must not fail on DB errors.
         });

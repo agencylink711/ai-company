@@ -19,7 +19,8 @@ import {
   unwrapError,
 } from "@/lib/agent-tools";
 import { executeTool } from "@/lib/composio";
-import { ensureNextRun, nextOccurrence } from "@/lib/run-scheduler";
+import { ensureNextRun } from "@/lib/run-scheduler";
+import { debitRun } from "@/lib/usage-credits";
 import { localeNames } from "@/i18n/routing";
 
 function buildSystemPrompt(
@@ -61,20 +62,19 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
 
 const LLM_TIMEOUT_MS = 120_000;
 
-/** Queue the next occurrence of a scheduled agent run (all terminal paths). */
+/** Charge a terminal run once; a logging failure must not corrupt run state. */
+async function chargeRun(userId: string, runId: string): Promise<void> {
+  await debitRun(userId, runId).catch((error) => {
+    console.error(`[usage-credits] debit failed for run ${runId}`, error);
+  });
+}
+
+/**
+ * Queue the next occurrence through the scheduler so its credit gate applies
+ * to chained runs as well as to runs created on hire/activation.
+ */
 async function chainNextScheduled(agent: typeof agentConfigs.$inferSelect) {
-  if (agent.schedule && agent.status === "active") {
-    const scheduleFor = nextOccurrence(agent.schedule, new Date());
-    if (scheduleFor) {
-      await db.insert(agentRuns).values({
-        agentId: agent.agentId,
-        userId: agent.userId,
-        scheduleFor,
-        timeZone: agent.schedule.timeZone || "UTC",
-        status: "scheduled",
-      });
-    }
-  }
+  await ensureNextRun(agent.agentId);
 }
 
 async function getUserLocale(userId: string): Promise<keyof typeof localeNames> {
@@ -128,6 +128,7 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
       .update(agentRuns)
       .set({ status: "failed", steps, startedAt: now, completedAt: new Date() })
       .where(eq(agentRuns.id, runId));
+    await chargeRun(run.userId, runId);
     return { status: "failed" };
   }
 
@@ -276,6 +277,7 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
       },
     }).catch(() => undefined);
 
+    await chargeRun(run.userId, runId);
     await chainNextScheduled(agent);
 
     return { status: "completed" };
@@ -320,6 +322,7 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
         completedAt: failedAt,
       })
       .where(eq(agentRuns.id, runId));
+    await chargeRun(run.userId, runId);
     return { status: "failed" };
   }
 }
@@ -369,6 +372,7 @@ export async function resumeRun(runId: string): Promise<{ status: string }> {
         completedAt,
       })
       .where(eq(agentRuns.id, runId));
+    await chargeRun(run.userId, runId);
     await chainNextScheduled(agent);
     return { status: update.status };
   };
