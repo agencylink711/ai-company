@@ -1,12 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { PLAN_DEFINITIONS } from "@/lib/pricing";
 import { SITE_URL, localePath } from "@/lib/site-url";
 
 const FAQ_COUNT = 5;
-const PLANS = [
-  { name: "Starter", price: "0" },
-  { name: "Pro", price: "79" },
-  { name: "Scale", price: "249" },
-];
+const OFFER_PLAN_KEYS = ["start", "pro", "scale"] as const;
 
 /**
  * Server-rendered JSON-LD: WebApplication (with plan offers) + FAQPage
@@ -41,13 +38,16 @@ export async function LandingJsonLd({ locale }: { locale: string }) {
         url: SITE_URL + localePath(locale),
         description: meta("description"),
         inLanguage: locale,
-        offers: PLANS.map((p) => ({
-          "@type": "Offer",
-          name: p.name,
-          price: p.price,
-          priceCurrency: "EUR",
-          url: SITE_URL + localePath(locale),
-        })),
+        offers: OFFER_PLAN_KEYS.map((key) => {
+          const plan = PLAN_DEFINITIONS[key];
+          return {
+            "@type": "Offer",
+            name: plan.name,
+            price: String(plan.monthlyPriceEur),
+            priceCurrency: "EUR",
+            url: SITE_URL + localePath(locale),
+          };
+        }),
       },
       {
         "@type": "FAQPage",

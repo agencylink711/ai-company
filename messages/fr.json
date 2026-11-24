@@ -38,6 +38,12 @@
     "successTitle": "Assistance réservée",
     "successBody": "Le fondateur vous contactera avec l'e-mail et le numéro de téléphone de votre compte."
   },
+  "topup": {
+    "products": {
+      "employee_pack": "10 employés supplémentaires",
+      "usage_pack": "1 000 crédits d'utilisation"
+    }
+  },
   "landing": {
     "ctaBuild": "Créer mon entreprise IA",
     "nav": {
@@ -236,7 +242,12 @@
     "viewAll": "Tout voir",
     "noRuns": "Aucune exécution pour l'instant — lancez un employé depuis la page Employés.",
     "noApprovals": "Rien n'attend votre validation — votre équipe est totalement autonome.",
-    "noTasks": "Les tâches apparaîtront ici dès que votre équipe se mettra au travail."
+    "noTasks": "Les tâches apparaîtront ici dès que votre équipe se mettra au travail.",
+    "topup": {
+      "title": "Vos exécutions planifiées sont en pause",
+      "body": "Il vous reste {count} crédits d'utilisation. Les nouvelles exécutions restent en pause jusqu'au rechargement.",
+      "cta": "Recharger des crédits"
+    }
   },
   "sidebar": {
     "nav": {

@@ -4,7 +4,7 @@ import type Stripe from "stripe";
 import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { assistanceBookings, creditLedger, stripeEvents, users } from "@/db/schema";
-import { getStripe, PLANS, PRICE_TO_PLAN, PRICE_TO_PRODUCT } from "@/lib/billing";
+import { getStripe, PLANS, PRICE_TO_PLAN } from "@/lib/billing";
 import { notifyAssistanceBooking } from "@/lib/email";
 import { resolveProductKey } from "@/lib/checkout-policy";
 import { creditDeltaForProduct, ONE_TIME_PRODUCTS } from "@/lib/pricing";
@@ -149,11 +149,10 @@ export async function POST(req: Request) {
           // Event ID was claimed before the switch, so both modes are deduped.
           // The booking unique index is a second guard against a replay.
           if (userId) {
-            const priceId = session.line_items?.data?.[0]?.price?.id;
-            let productKey = resolveProductKey(metadata);
-            if (!productKey && priceId && Object.hasOwn(PRICE_TO_PRODUCT, priceId)) {
-              productKey = PRICE_TO_PRODUCT[priceId];
-            }
+            // Sessions created here always carry productKey in metadata.
+            // `line_items` is absent from the unexpanded completed payload, so
+            // the metadata key is the only reliable product source.
+            const productKey = resolveProductKey(metadata);
             if (productKey) {
               const product = ONE_TIME_PRODUCTS[productKey];
               if (product.kind === "credits") {

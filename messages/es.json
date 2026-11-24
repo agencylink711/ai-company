@@ -38,6 +38,12 @@
     "successTitle": "Asistencia reservada",
     "successBody": "El fundador se pondrá en contacto contigo con el correo y el teléfono de tu cuenta."
   },
+  "topup": {
+    "products": {
+      "employee_pack": "10 empleados adicionales",
+      "usage_pack": "1.000 créditos de uso"
+    }
+  },
   "landing": {
     "ctaBuild": "Crear mi empresa de IA",
     "nav": {
@@ -236,7 +242,12 @@
     "viewAll": "Ver todo",
     "noRuns": "Aún no hay ejecuciones — ejecuta un agente desde la página de Agentes.",
     "noApprovals": "Nada espera por ti — tu equipo es totalmente autónomo.",
-    "noTasks": "Las tareas aparecerán aquí cuando tu equipo empiece a trabajar."
+    "noTasks": "Las tareas aparecerán aquí cuando tu equipo empiece a trabajar.",
+    "topup": {
+      "title": "Tus ejecuciones programadas están en pausa",
+      "body": "Te quedan {count} créditos de uso. Las nuevas ejecuciones siguen en pausa hasta que recargues.",
+      "cta": "Recargar créditos"
+    }
   },
   "sidebar": {
     "nav": {

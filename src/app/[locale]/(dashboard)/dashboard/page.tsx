@@ -9,16 +9,22 @@ import {
   ListChecks,
   PlayCircle,
   Users,
+  Wallet,
   XCircle,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ApprovalActions } from "@/components/dashboard/approval-actions";
+import { shouldShowTopupBanner } from "@/lib/checkout-policy";
 import { getDashboardData } from "@/lib/dashboard-service";
+import { ONE_TIME_PRODUCTS } from "@/lib/pricing";
+import { getOrCreateDashboardUser } from "@/lib/user-service";
 import { startAssistanceCheckout } from "../assistance/actions";
+import { startTopupCheckout } from "./actions";
 
 type Props = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ assistance?: string }>;
 };
 
@@ -41,13 +47,26 @@ function relTime(iso: string | null): string {
   return rtf.format(Math.round(mins / 1440), "day");
 }
 
-export default async function DashboardPage({ searchParams }: Props) {
+export default async function DashboardPage({ params, searchParams }: Props) {
+  const { locale } = await params;
   const { assistance } = await searchParams;
   const data = await getDashboardData();
+  const user = await getOrCreateDashboardUser();
   const t = await getTranslations("dashboard");
   const tc = await getTranslations("companies");
   const ta = await getTranslations("assistance");
   const org = data.org;
+
+  const showTopup =
+    !user.dbUnavailable &&
+    user.clerkId !== "fallback" &&
+    shouldShowTopupBanner(user.usageCredits, user.isSuperuser);
+  const topupProduct = ONE_TIME_PRODUCTS.usage_pack;
+  const topupPrice = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  }).format(topupProduct.priceEur);
 
   const kpis = [
     {
@@ -115,6 +134,27 @@ export default async function DashboardPage({ searchParams }: Props) {
           <p className="font-semibold">{ta("successTitle")}</p>
           <p className="mt-1">{ta("successBody")}</p>
         </div>
+      )}
+
+      {showTopup && (
+        <section className="flex flex-wrap items-center gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/40">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-200">
+            <Wallet className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-sm font-semibold text-amber-900 dark:text-amber-100">
+              {t("topup.title")}
+            </h2>
+            <p className="mt-1 text-sm text-amber-800 dark:text-amber-200">
+              {t("topup.body", { count: user.usageCredits })}
+            </p>
+          </div>
+          <form action={startTopupCheckout.bind(null, topupProduct.key)}>
+            <Button type="submit" variant="outline" className="border-amber-400 bg-white dark:bg-slate-900">
+              {t("topup.cta")} · {topupPrice}
+            </Button>
+          </form>
+        </section>
       )}
 
       {!org ? (
@@ -234,19 +274,22 @@ export default async function DashboardPage({ searchParams }: Props) {
                 <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             ))}
-            <form action={startAssistanceCheckout}>
-              <button
-                type="submit"
-                className="group flex w-full items-center gap-3 rounded-xl border bg-card p-4 text-left text-sm font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-primary transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-              >
-                <LifeBuoy className="size-4 text-primary" aria-hidden="true" />
-                {ta("book")}
-                <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </button>
-            </form>
           </section>
         </>
       )}
+
+      <section className="rounded-xl border bg-card p-4 shadow-sm">
+        <form action={startAssistanceCheckout}>
+          <button
+            type="submit"
+            className="group flex w-full items-center gap-3 rounded-lg text-left text-sm font-medium focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <LifeBuoy className="size-4 text-primary" aria-hidden="true" />
+            {ta("book")}
+            <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </button>
+        </form>
+      </section>
     </main>
   );
 }

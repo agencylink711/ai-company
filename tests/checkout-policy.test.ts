@@ -5,7 +5,11 @@ import de from "../messages/de.json";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
 import fr from "../messages/fr.json";
-import { parseCheckoutPlan } from "../src/lib/checkout-policy";
+import {
+  parseCheckoutPlan,
+  parseTopupProduct,
+  shouldShowTopupBanner,
+} from "../src/lib/checkout-policy";
 import { PLAN_DEFINITIONS } from "../src/lib/pricing";
 
 test("parseCheckoutPlan accepts only paid plan keys", () => {
@@ -17,6 +21,24 @@ test("parseCheckoutPlan accepts only paid plan keys", () => {
   assert.equal(parseCheckoutPlan(undefined), null);
   assert.equal(parseCheckoutPlan("bogus"), null);
   assert.equal(parseCheckoutPlan(""), null);
+});
+
+test("parseTopupProduct accepts only one-time credit products", () => {
+  assert.equal(parseTopupProduct("usage_pack"), "usage_pack");
+  assert.equal(parseTopupProduct("employee_pack"), "employee_pack");
+  assert.equal(parseTopupProduct("assistance"), null);
+  assert.equal(parseTopupProduct("bogus"), null);
+  assert.equal(parseTopupProduct(""), null);
+  assert.equal(parseTopupProduct(undefined), null);
+});
+
+test("top-up banner shows only for low-credit non-superusers", () => {
+  assert.equal(shouldShowTopupBanner(0, false), true);
+  assert.equal(shouldShowTopupBanner(9, false), true);
+  assert.equal(shouldShowTopupBanner(10, false), false);
+  assert.equal(shouldShowTopupBanner(200, false), false);
+  assert.equal(shouldShowTopupBanner(0, true), false);
+  assert.equal(shouldShowTopupBanner(9, true), false);
 });
 
 test("plan prices exist only in the charged catalog, never in locale copy", () => {

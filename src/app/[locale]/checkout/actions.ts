@@ -24,10 +24,12 @@ export async function createCheckoutSession(plan: string): Promise<void> {
   const priceId = PLANS[planKey].priceId;
   if (!priceId) throw new Error(`Stripe price is not configured for plan: ${planKey}`);
 
-  const userRow = await requireUserRow();
-  const customerId = await getOrCreateStripeCustomer(userRow);
-
   const cookieLocale = (await cookies()).get("NEXT_LOCALE")?.value ?? "en";
+  const userRow = await requireUserRow();
+  // Founders already have unlimited credits. Never create a chargeable session.
+  if (userRow.isSuperuser) redirect(localePath(cookieLocale, "/settings"));
+
+  const customerId = await getOrCreateStripeCustomer(userRow);
   const returnPath = localePath(cookieLocale);
 
   const session = await getStripe().checkout.sessions.create({

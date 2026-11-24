@@ -38,6 +38,12 @@
     "successTitle": "Unterstützung gebucht",
     "successBody": "Der Gründer kontaktiert Sie über die E-Mail-Adresse und Telefonnummer in Ihrem Konto."
   },
+  "topup": {
+    "products": {
+      "employee_pack": "10 zusätzliche Mitarbeitende",
+      "usage_pack": "1.000 Nutzungskredite"
+    }
+  },
   "landing": {
     "ctaBuild": "Meine KI-Firma gründen",
     "nav": {
@@ -236,7 +242,12 @@
     "viewAll": "Alle anzeigen",
     "noRuns": "Noch keine Runs — führen Sie einen Agenten über die Mitarbeiter-Seite aus.",
     "noApprovals": "Nichts wartet auf Sie — Ihr Team ist vollständig autonom.",
-    "noTasks": "Aufgaben erscheinen hier, sobald Ihr Team mit der Arbeit beginnt."
+    "noTasks": "Aufgaben erscheinen hier, sobald Ihr Team mit der Arbeit beginnt.",
+    "topup": {
+      "title": "Ihre geplanten Läufe sind pausiert",
+      "body": "Ihnen bleiben {count} Nutzungskredite. Neue Läufe bleiben bis zur Aufladung pausiert.",
+      "cta": "Kredite aufladen"
+    }
   },
   "sidebar": {
     "nav": {

@@ -6,6 +6,8 @@
 
 import { isPaidPlanKey, ONE_TIME_PRODUCTS, type PaidPlanKey } from "./pricing";
 
+const TOPUP_BANNER_THRESHOLD = 10;
+
 /** Accept only the three paid plan keys. `free`, `business` and junk return null. */
 export function parseCheckoutPlan(value: string | undefined): PaidPlanKey | null {
   if (!value || !isPaidPlanKey(value)) return null;
@@ -21,4 +23,24 @@ export function resolveProductKey(metadata: Record<string, unknown>): string | n
   const key = metadata.productKey;
   if (typeof key !== "string") return null;
   return Object.hasOwn(ONE_TIME_PRODUCTS, key) ? key : null;
+}
+
+/**
+ * Accept only one-time products that grant credits. `assistance` and unknown
+ * keys are rejected before any Stripe session or database write happens.
+ */
+export function parseTopupProduct(value: string | undefined): string | null {
+  if (!value || !Object.hasOwn(ONE_TIME_PRODUCTS, value)) return null;
+  return ONE_TIME_PRODUCTS[value].kind === "credits" ? value : null;
+}
+
+/**
+ * Low credits pause new scheduled runs. Show the top-up prompt only to real
+ * non-superusers below the threshold; superusers never pause.
+ */
+export function shouldShowTopupBanner(
+  usageCredits: number,
+  isSuperuser: boolean,
+): boolean {
+  return !isSuperuser && usageCredits < TOPUP_BANNER_THRESHOLD;
 }

@@ -38,6 +38,12 @@
     "successTitle": "Assistance booked",
     "successBody": "The founder will contact you using the email and phone on your account."
   },
+  "topup": {
+    "products": {
+      "employee_pack": "10 additional employees",
+      "usage_pack": "1,000 usage credits"
+    }
+  },
   "landing": {
     "ctaBuild": "Build my AI company",
     "nav": {
@@ -236,7 +242,12 @@
     "viewAll": "View all",
     "noRuns": "No runs yet — run an employee from the Employees page.",
     "noApprovals": "Nothing waiting on you — your team is fully autonomous.",
-    "noTasks": "Tasks appear here once your team starts working."
+    "noTasks": "Tasks appear here once your team starts working.",
+    "topup": {
+      "title": "Your scheduled runs are paused",
+      "body": "You have {count} usage credits left. New runs stay paused until you top up.",
+      "cta": "Top up credits"
+    }
   },
   "sidebar": {
     "nav": {
