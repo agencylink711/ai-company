@@ -10,6 +10,7 @@ import { resumeRun } from "@/lib/run-executor";
 import { actionT } from "@/lib/action-i18n";
 import { locales } from "@/i18n/routing";
 import { slugifyOrgName } from "@/lib/org-service";
+import { orgLimitFor } from "@/lib/pricing";
 
 export async function createOrg(
   name: string,
@@ -21,6 +22,18 @@ export async function createOrg(
     throw new Error(t("orgNameRequired"));
   }
   const user = await requireUserRow();
+
+  const orgLimit = orgLimitFor(user.plan, user.isSuperuser);
+  if (Number.isFinite(orgLimit)) {
+    const owned = await db
+      .select({ id: orgs.id })
+      .from(orgs)
+      .where(eq(orgs.userId, user.id));
+    if (owned.length >= orgLimit) {
+      const t = await actionT("errors");
+      throw new Error(t("orgLimitReached", { limit: orgLimit, plan: user.plan }));
+    }
+  }
 
   const base = slugifyOrgName(trimmed);
   const existing = await db

@@ -1,3 +1,5 @@
+import { PLAN_DEFINITIONS } from "@/lib/pricing";
+
 export type SkillDef = {
   name: string;
   category:
@@ -130,20 +132,14 @@ export const SKILL_CATEGORIES = [
   ...new Set(SKILL_CATALOG.map((s) => s.category)),
 ] as const;
 
-/** Plan → per-agent limits. Superusers are always unlimited. */
-export const PLAN_SKILL_LIMIT: Record<string, number> = {
-  free: 6,
-  pro: 12,
-  scale: 18,
-  business: 25,
-};
+/** Plan → per-agent limits, derived from the shared pricing catalog. Superusers are always unlimited. */
+export const PLAN_SKILL_LIMIT: Record<string, number> = Object.fromEntries(
+  Object.values(PLAN_DEFINITIONS).map((plan) => [plan.key, plan.skillLimit]),
+);
 
-export const PLAN_TOOL_LIMIT: Record<string, number> = {
-  free: 2,
-  pro: 5,
-  scale: 8,
-  business: 10,
-};
+export const PLAN_TOOL_LIMIT: Record<string, number> = Object.fromEntries(
+  Object.values(PLAN_DEFINITIONS).map((plan) => [plan.key, plan.toolLimit]),
+);
 
 export function skillLimitFor(plan: string, isSuperuser: boolean): number {
   if (isSuperuser) return Number.POSITIVE_INFINITY;

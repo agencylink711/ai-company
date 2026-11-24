@@ -472,6 +472,7 @@
     "approvalNotFound": "Genehmigung nicht gefunden.",
     "composioNotConfigured": "Composio ist nicht konfiguriert – setze COMPOSIO_API_KEY, um Integrationen zu verbinden.",
     "orgNameRequired": "Bitte einen Firmennamen eingeben.",
+    "orgLimitReached": "Du hast das Limit von {limit} Unternehmen im Tarif {plan} erreicht. Upgrade, um ein weiteres hinzuzufügen.",
     "parentAgentNotFound": "Übergeordneter Mitarbeiter in dieser Organisation nicht gefunden.",
     "departmentNameRequired": "Bitte einen Abteilungsnamen eingeben.",
     "orgNotFound": "Organisation nicht gefunden.",

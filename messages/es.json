@@ -472,6 +472,7 @@
     "approvalNotFound": "Aprobación no encontrada.",
     "composioNotConfigured": "Composio no está configurado: define COMPOSIO_API_KEY para conectar integraciones.",
     "orgNameRequired": "Introduce un nombre de empresa.",
+    "orgLimitReached": "Has alcanzado el límite de {limit} empresas del plan {plan}. Mejora de plan para añadir otra.",
     "parentAgentNotFound": "Agente padre no encontrado en esta organización.",
     "departmentNameRequired": "Introduce un nombre de departamento.",
     "orgNotFound": "Organización no encontrada.",

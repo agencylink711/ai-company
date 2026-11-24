@@ -472,6 +472,7 @@
     "approvalNotFound": "Approbation introuvable.",
     "composioNotConfigured": "Composio n'est pas configuré — définissez COMPOSIO_API_KEY pour connecter des intégrations.",
     "orgNameRequired": "Veuillez saisir un nom d'entreprise.",
+    "orgLimitReached": "Vous avez atteint la limite de {limit} entreprises pour le plan {plan}. Passez à un plan supérieur pour en ajouter une autre.",
     "parentAgentNotFound": "Employé parent introuvable dans cette organisation.",
     "departmentNameRequired": "Veuillez saisir un nom de département.",
     "orgNotFound": "Organisation introuvable.",

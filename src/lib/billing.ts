@@ -1,8 +1,9 @@
 import "server-only";
 
 import Stripe from "stripe";
+import { PLAN_DEFINITIONS } from "@/lib/pricing";
 
-export type PaidPlan = "pro" | "scale";
+export type PaidPlan = "start" | "pro" | "scale";
 
 export type PlanDefinition = {
   key: string;
@@ -14,44 +15,35 @@ export type PlanDefinition = {
 
 /**
  * Server-side pricing constants — never trust client-computed amounts.
- * Price IDs are env-overridable so test mode (local dev, .env.local defaults)
- * and live mode (Vercel env vars) share one codebase. Live-mode prices were
- * created via the sandbox "copy to live account" flow (2026-09-22).
+ * Display prices and grants live in `src/lib/pricing.ts`. Stripe price IDs are
+ * env-overridable so test mode (local dev) and live mode (Vercel env vars)
+ * share one codebase. Only the unchanged Scale tier has a baked-in test price;
+ * the new Start and €99 Pro prices must be created in Stripe and supplied via
+ * STRIPE_PRICE_ID_START / STRIPE_PRICE_ID_PRO. A wrong fallback would silently
+ * charge the old €79 Pro price, so those two default to null instead.
  */
-const TEST_PRICE_PRO = "price_1UIQKuAQrSybpArMVpKRYsjZ"; // €79/month
 const TEST_PRICE_SCALE = "price_1UIQKuAQrSybpArMSbKZlUmo"; // €249/month
 
-export const PLANS: Record<string, PlanDefinition> = {
-  free: {
-    key: "free",
-    name: "Starter",
-    priceId: null,
-    monthlyAgentCredits: 3,
-    monthlyUsageCredits: 200,
-  },
-  pro: {
-    key: "pro",
-    name: "Pro",
-    priceId: process.env.STRIPE_PRICE_ID_PRO ?? TEST_PRICE_PRO,
-    monthlyAgentCredits: 25,
-    monthlyUsageCredits: 2500,
-  },
-  scale: {
-    key: "scale",
-    name: "Scale",
-    priceId: process.env.STRIPE_PRICE_ID_SCALE ?? TEST_PRICE_SCALE,
-    monthlyAgentCredits: 75,
-    monthlyUsageCredits: 10000,
-  },
-  // Concierge (custom pricing, sold via sales) — internal plan key `business`.
-  business: {
-    key: "business",
-    name: "Concierge",
-    priceId: null,
-    monthlyAgentCredits: 0,
-    monthlyUsageCredits: 0,
-  },
+const PRICE_ID_ENV: Record<string, string | undefined> = {
+  start: process.env.STRIPE_PRICE_ID_START,
+  pro: process.env.STRIPE_PRICE_ID_PRO,
+  scale: process.env.STRIPE_PRICE_ID_SCALE,
 };
+
+export const PLANS: Record<string, PlanDefinition> = Object.fromEntries(
+  Object.values(PLAN_DEFINITIONS).map((definition) => [
+    definition.key,
+    {
+      key: definition.key,
+      name: definition.name,
+      priceId:
+        PRICE_ID_ENV[definition.key] ??
+        (definition.key === "scale" ? TEST_PRICE_SCALE : null),
+      monthlyAgentCredits: definition.monthlyAgentCredits,
+      monthlyUsageCredits: definition.monthlyUsageCredits,
+    },
+  ]),
+);
 
 /** Stripe price ID → plan key, for webhook resolution. */
 export const PRICE_TO_PLAN: Record<string, string> = Object.fromEntries(
@@ -60,7 +52,7 @@ export const PRICE_TO_PLAN: Record<string, string> = Object.fromEntries(
     .map((p) => [p.priceId as string, p.key]),
 );
 
-export const CHECKOUTABLE_PLANS: PaidPlan[] = ["pro", "scale"];
+export const CHECKOUTABLE_PLANS: PaidPlan[] = ["start", "pro", "scale"];
 
 export function isCheckoutablePlan(plan: string): plan is PaidPlan {
   return (CHECKOUTABLE_PLANS as string[]).includes(plan);
