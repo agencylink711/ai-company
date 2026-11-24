@@ -12,7 +12,11 @@ Measured test started 2026-11-23. Rule: stop after data + spend for the first tw
 | 2026-11-23 | `treg.web.extract` + `treg.people.email.verify` | published-email enrichment on 3 business sites | $0.0186 |
 | 2026-11-23 | `treg.web.extract` + `treg.people.email.verify` | full enrichment pass over all 12 real leads | $0.0513 |
 
-Balance at close of test: **$0.9181** of $1.00 granted (total spent $0.0819).
+| 2026-11-23 | `treg.google.serp.maps` (8 branch queries × 2 runs) | winter branch batches | $0.0714 |
+
+Balance at close of test: **$0.8467** of $1.00 granted (total spent $0.1533).
+
+Emails in the branch batches were fetched by our own `LocalEmailFinder` for free; treg was used only for Maps data and the few sites that blocked a plain fetch.
 
 Email enrichment now works: Impressum, Kontakt, Contact and homepage are fetched with `treg.web.extract`, on-domain addresses are tried first, then verified with `treg.people.email.verify`. Result: 10 of 12 real leads have a published email, 9 verified and ready for copy. Two leads publish no email on their site; one published address failed verification and stays `incomplete`. No email was guessed.
 
