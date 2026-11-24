@@ -1,12 +1,18 @@
 import { runWorker } from '../src/lib/agents';
 import { MockLlm } from '../src/lib/llm';
+import { FallbackEmailFinder, LocalEmailFinder } from '../src/lib/email-finder';
 import { GmailMail } from '../src/lib/mail';
 import { TregSourcing } from '../src/lib/sourcing';
 import { openStore } from '../src/lib/store';
 
 const store = openStore('data/outreach.db');
+const sourcing = new TregSourcing();
 const result = await runWorker('enricher', store, {
-  sourcing: new TregSourcing(),
+  sourcing,
+  emailFinder: new FallbackEmailFinder(
+    new LocalEmailFinder(),
+    { findPublishedEmail: (url, domain) => sourcing.findEmailFromWebsite(url, domain) },
+  ),
   llm: new MockLlm([]),
   mail: new GmailMail(),
 });

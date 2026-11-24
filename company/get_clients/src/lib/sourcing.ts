@@ -41,6 +41,7 @@ export interface RawPlace {
   business_status?: string;
   price_level?: string;
   website?: string;
+  book_online_url?: string;
   email?: string;
   phone?: string;
   international_phone_number?: string;
@@ -72,9 +73,16 @@ export function extractEmails(text: string, domain: string): string[] {
   const onDomain: string[] = [];
   const other: string[] = [];
   for (const raw of matches) {
-    const email = raw.toLowerCase().replace(/^[^a-z0-9]+/, '');
-    const at = email.split('@')[1];
+    let email = raw.toLowerCase().replace(/^[^a-z0-9]+/, '');
+    const [local, at] = email.split('@');
     if (!at || /example\.(com|org|net)$/.test(at)) continue;
+    if (local) {
+      const cleanLocal = local.replace(
+        /^\d+(?=(info|kontakt|service|mail|office|sales|admin|post|webmaster|hello|team|buchhaltung))/i,
+        '',
+      );
+      if (cleanLocal) email = `${cleanLocal}@${at}`;
+    }
     (at === wanted ? onDomain : other).push(email);
   }
   return [...new Set([...onDomain.sort(), ...other.sort()])];
@@ -189,7 +197,7 @@ export function normalizePlace(raw: RawPlace, q: SearchParams, index = 0): Lead 
   const googleRating =
     (typeof raw.rating === 'object' ? raw.rating?.value : raw.rating) ?? 0;
   const hours = hoursFrom(raw);
-  const score = scoreLead({ reviewCount, googleRating, websiteStatus, hours, niche: q.category });
+  const score = scoreLead({ reviewCount, googleRating, websiteStatus, hours, niche: q.category, hasPublishedEmail: Boolean(raw.email), hasBooking: Boolean(raw.book_online_url) });
   const placeId = raw.id ?? raw.place_id;
   const mapsUrl =
     raw.google_maps_url ??
@@ -234,6 +242,7 @@ export function normalizePlace(raw: RawPlace, q: SearchParams, index = 0): Lead 
     emailSourceUrl: raw.email ? mapsUrl : undefined,
     emailVerified: false,
     websiteUrl: website,
+    bookingUrl: raw.book_online_url ?? undefined,
     websiteStatus,
     googleRating,
     reviewCount,

@@ -31,6 +31,7 @@ export interface Lead {
   emailSourceUrl?: string;
   emailVerified?: boolean;
   websiteUrl?: string;
+  bookingUrl?: string;
   websiteStatus: WebsiteStatus;
   googleRating?: number;
   reviewCount?: number;

@@ -1,4 +1,4 @@
-import type { OfferAngle, ScoreGroup, WebsiteStatus } from './types';
+import type { Lead, OfferAngle, ScoreGroup, WebsiteStatus } from './types';
 
 export interface ScoreInput {
   reviewCount: number;
@@ -6,6 +6,8 @@ export interface ScoreInput {
   websiteStatus: WebsiteStatus;
   hours: string;
   niche: string;
+  hasPublishedEmail?: boolean;
+  hasBooking?: boolean;
 }
 
 export function scoreLead(input: ScoreInput): number {
@@ -21,7 +23,11 @@ export function scoreLead(input: ScoreInput): number {
   if (input.websiteStatus === 'none' || input.websiteStatus === 'broken' || input.websiteStatus === 'social-only') score += 2;
   else if (input.websiteStatus === 'outdated' || input.websiteStatus === 'weak') score += 1;
 
-  if (/close|18:00|17:00|weekend|sonntag|samstag/i.test(input.hours)) score += 1;
+  if (/closes early|no weekend|after hours|24|sonntag|samstag/i.test(input.hours)) score += 2;
+  else if (/no hours listed|keine öffnungszeiten/i.test(input.hours)) score += 1;
+
+  if (input.websiteStatus === 'has-site' && input.hasBooking === false) score += 1;
+  if (input.hasPublishedEmail) score += 1;
 
   return Math.max(1, Math.min(10, score));
 }
@@ -34,4 +40,17 @@ export function bucketForScore(score: number): ScoreGroup {
 
 export function offerAngleFor(status: WebsiteStatus): OfferAngle {
   return status === 'has-site' ? 'Employees' : 'Website';
+}
+
+export function rescoreLead(lead: Lead): Lead {
+  const score = scoreLead({
+    reviewCount: lead.reviewCount ?? 0,
+    googleRating: lead.googleRating ?? 0,
+    websiteStatus: lead.websiteStatus,
+    hours: lead.hours ?? '',
+    niche: lead.niche,
+    hasPublishedEmail: Boolean(lead.email && lead.emailVerified),
+    hasBooking: lead.bookingUrl ? true : false,
+  });
+  return { ...lead, score, group: bucketForScore(score) };
 }

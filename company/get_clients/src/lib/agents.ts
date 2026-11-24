@@ -3,9 +3,11 @@ import { dirname } from 'node:path';
 import { writeCopy } from './copywriter';
 import { buildDemoSite } from './demoSite';
 import { dedupeLeads, validateContact } from './enrich';
+import type { EmailFinder } from './email-finder';
 import type { LlmProvider } from './llm';
 import type { MailProvider } from './mail';
 import { buildSendPlan, captureReplies, rampState } from './outreach';
+import { rescoreLead } from './scoring';
 import { normalizePlace } from './sourcing';
 import type { SourcingProvider, SearchParams } from './sourcing';
 import type { Store, WorkerName } from './types';
@@ -14,6 +16,7 @@ export interface WorkerDeps {
   sourcing: SourcingProvider;
   llm: LlmProvider;
   mail: MailProvider;
+  emailFinder?: EmailFinder;
 }
 
 export interface WorkerParams extends Partial<SearchParams> {
@@ -59,9 +62,10 @@ export async function runWorker(
       try {
         if (!lead.email && lead.websiteUrl) {
           const domain = new URL(lead.websiteUrl).hostname.replace(/^www\./, '');
-          const hit =
-            (await deps.sourcing.findEmailFromWebsite(lead.websiteUrl, domain)) ??
-            (await deps.sourcing.findEmail(domain, lead.businessName));
+          const hit = deps.emailFinder
+            ? await deps.emailFinder.findPublishedEmail(lead.websiteUrl, domain, lead.businessName)
+            : (await deps.sourcing.findEmailFromWebsite(lead.websiteUrl, domain)) ??
+              (await deps.sourcing.findEmail(domain, lead.businessName));
           if (hit) {
             lead.email = hit.email;
             lead.emailVerified = hit.verified;
@@ -71,7 +75,8 @@ export async function runWorker(
         if (lead.email) lead.emailVerified = await deps.sourcing.verifyEmail(lead.email);
         const check = validateContact(lead);
         if (!check.ok) continue;
-        store.updateLead(lead.leadId, { email: lead.email, emailVerified: lead.emailVerified, emailSourceUrl: lead.emailSourceUrl, status: 'validated' });
+        const rescored = rescoreLead({ ...lead, status: 'validated' });
+        store.updateLead(lead.leadId, { email: lead.email, emailVerified: lead.emailVerified, emailSourceUrl: lead.emailSourceUrl, status: 'validated', score: rescored.score, group: rescored.group });
         count += 1;
       } catch { /* invalid website URL — skip this lead */ }
     }

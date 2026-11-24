@@ -4,6 +4,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { managerChat, runWorker } from '../src/lib/agents';
 import { createApproval } from '../src/lib/copywriter';
+import { FallbackEmailFinder, LocalEmailFinder } from '../src/lib/email-finder';
+import type { EmailFinder } from '../src/lib/email-finder';
 import { GeminiLlm, MockLlm } from '../src/lib/llm';
 import { GmailMail } from '../src/lib/mail';
 import { redactLeads } from '../src/lib/redact';
@@ -22,11 +24,17 @@ for (const file of [resolve(here, '../.env.local'), resolve(here, '../../../.env
 }
 
 const store = openStore(process.env.OUTREACH_DB ?? 'data/outreach.db');
+const sourcing = new TregSourcing();
+const emailFinder: EmailFinder = new FallbackEmailFinder(
+  new LocalEmailFinder(),
+  { findPublishedEmail: (url, domain, name) => sourcing.findEmailFromWebsite(url, domain) },
+);
 const deps: WorkerDeps = {
-  sourcing: new TregSourcing(),
+  sourcing,
   llm: process.env.GOOGLE_GENERATIVE_AI_API_KEY
     ? new GeminiLlm(process.env.GOOGLE_GENERATIVE_AI_API_KEY)
     : new MockLlm([]),
+  emailFinder,
   mail: new GmailMail(
     process.env.GMAIL_ACCESS_TOKEN && process.env.GMAIL_ADDRESS
       ? { email: process.env.GMAIL_ADDRESS, accessToken: process.env.GMAIL_ACCESS_TOKEN }
