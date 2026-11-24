@@ -1,6 +1,7 @@
 "use server";
 
 import { generateObject } from "ai";
+import { currentUser } from "@clerk/nextjs/server";
 import { google, GEMINI_MODEL } from "@/lib/gemini";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
@@ -17,6 +18,7 @@ import { getOrgTemplate } from "@/lib/templates-service";
 import { requireUserRow } from "@/lib/user-service";
 import { actionT } from "@/lib/action-i18n";
 import { slugifyOrgName } from "@/lib/org-service";
+import { validateContactDetails, type ContactDetails } from "@/lib/contact";
 import { localeNames, type Locale } from "@/i18n/routing";
 import {
   interviewQuestionsSchema,
@@ -29,6 +31,43 @@ async function requireUserLocale(): Promise<Locale> {
   const userRow = await requireUserRow();
   const locale = userRow.locale as Locale;
   return locale in localeNames ? locale : "en";
+}
+
+const CONTACT_ERROR_KEYS = {
+  name: "contactInvalidName",
+  phone: "contactInvalidPhone",
+  consent: "contactInvalidConsent",
+} as const;
+
+/**
+ * Persist customer identity captured at signup. Clerk's verified email is the
+ * primary identity; a phone number is stored only with explicit consent for
+ * service delivery and support. No credit rows are touched here.
+ */
+export async function saveContactDetails(input: ContactDetails): Promise<void> {
+  const validation = validateContactDetails(input);
+  if (!validation.ok) {
+    const t = await actionT("errors");
+    throw new Error(t(CONTACT_ERROR_KEYS[validation.field]));
+  }
+
+  // Never attribute contact details to an unverified Clerk identity.
+  const clerkUser = await currentUser();
+  if (clerkUser?.primaryEmailAddress?.verification?.status !== "verified") {
+    const t = await actionT("errors");
+    throw new Error(t("emailNotVerified"));
+  }
+
+  const userRow = await requireUserRow();
+  await db
+    .update(users)
+    .set({
+      name: input.name.trim().slice(0, 255),
+      phone: input.phone.trim().slice(0, 50),
+      company: typeof input.company === "string" ? input.company.trim().slice(0, 255) || null : null,
+      phoneConsentAt: input.consent ? new Date() : null,
+    })
+    .where(eq(users.id, userRow.id));
 }
 
 export async function startInterview(templateSlug: string): Promise<InterviewQuestions> {
