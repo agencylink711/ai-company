@@ -1,7 +1,16 @@
+import { PLAN_DEFINITIONS } from "@/lib/pricing";
 import { SKILL_CATEGORIES, SKILL_CATALOG } from "@/lib/skills-catalog";
 import { SITE_LOCALES, SITE_URL, localePath } from "@/lib/site-url";
 
 type T = (key: string) => string;
+
+const eur = new Intl.NumberFormat("en", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+});
+const planLine = (plan: "start" | "pro" | "scale") =>
+  `- ${PLAN_DEFINITIONS[plan].name}: ${eur.format(PLAN_DEFINITIONS[plan].monthlyPriceEur)}/month`;
 
 /** Markdown index for LLMs (llmstxt.org convention) — served at /llms.txt */
 export function buildLlmsTxt(t: T): string {
@@ -28,9 +37,9 @@ RunKilo interviews a business owner about their company, then generates and staf
 
 ## Pricing
 
-- Starter: €0/month
-- Pro: €79/month
-- Scale: €249/month
+${planLine("start")}
+${planLine("pro")}
+${planLine("scale")}
 - Concierge: custom pricing (packages: Kickstart one-time from €1,900; Concierge Managed from €990/month; Concierge Enterprise from €2,900/month)
 
 ## FAQ
@@ -83,9 +92,9 @@ ${t("landing.templates.title")}. ${t("landing.templates.subtitle")}
 
 ## Pricing
 
-- Starter: €0/month
-- Pro: €79/month
-- Scale: €249/month
+${planLine("start")}
+${planLine("pro")}
+${planLine("scale")}
 - Concierge: custom pricing (packages: Kickstart one-time from €1,900; Concierge Managed from €990/month; Concierge Enterprise from €2,900/month)
 
 ## Skills catalog

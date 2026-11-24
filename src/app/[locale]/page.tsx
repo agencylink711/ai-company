@@ -2,7 +2,7 @@ import "./landing.css";
 import { SiteHeader } from "@/components/landing/site-header";
 import { Hero } from "@/components/landing/hero";
 import { Features, HowItWorks, StatsBand } from "@/components/landing/sections";
-import { Pricing, TemplateShowcase } from "@/components/landing/showcase";
+import { AfterPayment, Pricing, TemplateShowcase } from "@/components/landing/showcase";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta, SiteFooter } from "@/components/landing/cta-footer";
 import { useTranslations } from "next-intl";
@@ -40,6 +40,7 @@ function HomeContent({ locale }: { locale: string }) {
         <Features />
         <TemplateShowcase />
         <Pricing />
+        <AfterPayment />
         <Faq />
         <FinalCta />
       </main>

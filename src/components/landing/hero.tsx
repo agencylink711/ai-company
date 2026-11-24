@@ -17,6 +17,18 @@ export function Hero() {
             {t("title")}
           </h1>
           <p className="lp-sub lp-reveal d2">{t("subtitle")}</p>
+          <div className="lp-pain lp-reveal d2">
+            <p className="lp-pain-title">{t("painTitle")}</p>
+            <ul className="lp-pain-list">
+              {([1, 2, 3] as const).map((i) => (
+                <li key={i}>
+                  <span>{t(`pain${i}`)}</span>
+                  <span className="lp-pain-arrow" aria-hidden="true">→</span>
+                  <span>{t(`match${i}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="lp-hero-ctas lp-reveal d3">
             <BuildCta />
             <a className="lp-btn lp-btn-secondary" href="#how-it-works">

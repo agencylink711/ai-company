@@ -47,10 +47,17 @@
     },
     "hero": {
       "badge": "Now in public beta",
-      "title": "Hire a full team of AI employees on day one",
-      "subtitle": "RunKilo interviews you about your business, then designs and staffs a complete AI company, with a board, managers, and specialists, ready to work in minutes.",
+      "title": "A full team and the system to run your business",
+      "subtitle": "RunKilo interviews you about your business, designs the org chart, hires the employees, and connects the tools they need. You keep approval of every important action.",
       "ctaSecondary": "See how it works",
-      "note": "Free to start. No credit card required."
+      "note": "No long-term contract. Pay monthly for the team you need.",
+      "painTitle": "Your problems, assigned to an employee",
+      "pain1": "The inbox never clears",
+      "match1": "Chief of Staff triages and drafts replies",
+      "pain2": "No time to turn numbers into a report",
+      "match2": "Data Analyst writes the briefing",
+      "pain3": "Leads go cold before anyone follows up",
+      "match3": "Sales Rep drafts the follow-up"
     },
     "preview": {
       "ariaLabel": "Preview of the RunKilo dashboard showing an AI team overview",
@@ -123,26 +130,17 @@
     },
     "pricing": {
       "title": "Simple pricing that scales with you",
-      "subtitle": "Start free, upgrade when your team grows.",
+      "subtitle": "Three paid plans. Choose the team size you need today.",
       "popular": "Most popular",
-      "starterName": "Starter",
-      "starterPrice": "€49",
       "starterF1": "1 AI organisation",
-      "starterF2": "Up to 5 employees",
-      "starterF3": "3 employee + 200 usage credits per month",
-      "proName": "Pro",
-      "proPrice": "€99",
+      "starterF2": "3 connected tools",
       "perMonth": "/month",
       "proF1": "Unlimited organisations",
-      "proF2": "Unlimited employees",
-      "proF3": "25 employee + 2,500 usage credits per month",
-      "proF4": "All tool integrations",
-      "scaleName": "Scale",
-      "scalePrice": "€249",
+      "proF2": "All tool integrations",
+      "proF4": "12 skills per employee",
       "scaleF1": "Everything in Pro",
-      "scaleF2": "75 employee + 10,000 usage credits per month",
-      "scaleF3": "Priority support",
-      "scaleF4": "Early access to new features",
+      "scaleF3": "25 skills per employee",
+      "scaleF4": "Priority support",
       "agencyName": "Concierge",
       "agencyPrice": "Custom",
       "agencyF1": "Done-for-you setup in your organisation",
@@ -162,7 +160,8 @@
       "pkg3Name": "Concierge Enterprise",
       "pkg3Price": "from €2,900",
       "pkg3Note": "/month",
-      "pkg3Desc": "Deep integration with your existing systems, custom org templates, setup days with your staff and an SLA."
+      "pkg3Desc": "Deep integration with your existing systems, custom org templates, setup days with your staff and an SLA.",
+      "creditsLine": "{agent} employee credits + {usage} usage credits per month"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -194,7 +193,21 @@
       "resourceFaq": "FAQ",
       "contact": "Contact",
       "rights": "© 2026 RunKilo. All rights reserved.",
-      "beta": "Public beta"
+      "beta": "Public beta",
+      "impressum": "Impressum",
+      "privacy": "Privacy policy"
+    },
+    "afterPayment": {
+      "title": "What happens after you pay",
+      "subtitle": "From checkout to useful work in four steps.",
+      "s1t": "You pay",
+      "s1d": "Stripe charges your card securely for the plan you picked.",
+      "s2t": "You do the interview",
+      "s2d": "A few plain-language questions capture your business, goals and tools.",
+      "s3t": "Your team is hired",
+      "s3d": "RunKilo designs the org chart and hires an employee for every role.",
+      "s4t": "First work lands",
+      "s4d": "Your employees start their scheduled runs and send you work to review."
     }
   },
   "dashboard": {

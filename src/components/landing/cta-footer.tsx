@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { BuildCta } from "./build-cta";
 
 export function FinalCta() {
@@ -70,6 +71,8 @@ export function SiteFooter() {
         <div className="lp-footer-legal">
           <span>{t("rights")}</span>
           <span>{t("beta")}</span>
+          <Link href="/impressum">{t("impressum")}</Link>
+          <Link href="/datenschutz">{t("privacy")}</Link>
         </div>
       </div>
     </footer>

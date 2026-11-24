@@ -19,25 +19,30 @@ test("parseCheckoutPlan accepts only paid plan keys", () => {
   assert.equal(parseCheckoutPlan(""), null);
 });
 
-test("displayed plan prices match the charged catalog prices in every locale", () => {
-  const displayed = [
-    [en.landing.pricing.starterPrice, en.landing.pricing.proPrice, en.landing.pricing.scalePrice],
-    [fr.landing.pricing.starterPrice, fr.landing.pricing.proPrice, fr.landing.pricing.scalePrice],
-    [es.landing.pricing.starterPrice, es.landing.pricing.proPrice, es.landing.pricing.scalePrice],
-    [de.landing.pricing.starterPrice, de.landing.pricing.proPrice, de.landing.pricing.scalePrice],
-  ];
+test("plan prices exist only in the charged catalog, never in locale copy", () => {
   const charged = [
     PLAN_DEFINITIONS.start.monthlyPriceEur,
     PLAN_DEFINITIONS.pro.monthlyPriceEur,
     PLAN_DEFINITIONS.scale.monthlyPriceEur,
   ];
+  assert.deepEqual(charged, [49, 99, 249]);
 
-  for (const prices of displayed) {
-    for (const [index, price] of prices.entries()) {
+  const messages = { en, fr, es, de };
+  for (const [locale, catalog] of Object.entries(messages)) {
+    const pricing = catalog.landing.pricing as Record<string, unknown>;
+    for (const key of ["starterPrice", "proPrice", "scalePrice"]) {
       assert.equal(
-        Number(price.replace(/[^\d]/g, "")),
-        charged[index],
-        `Displayed price "${price}" does not match charged amount ${charged[index]}`,
+        pricing[key],
+        undefined,
+        `${locale} still hardcodes a plan price in ${key}`,
+      );
+    }
+
+    const number = new Intl.NumberFormat(locale);
+    for (const amount of charged) {
+      assert.equal(
+        Number(number.format(amount).replace(/[^\d]/g, "")),
+        amount,
       );
     }
   }

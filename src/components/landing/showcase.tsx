@@ -1,5 +1,6 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { PLAN_DEFINITIONS, type PaidPlanKey } from "@/lib/pricing";
 import { SEED_TEMPLATES } from "@/lib/seed-templates";
 import { BuildCta } from "./build-cta";
 
@@ -45,6 +46,21 @@ export function TemplateShowcase() {
 
 export function Pricing() {
   const t = useTranslations("landing.pricing");
+  const locale = useLocale();
+  const currency = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  });
+  const number = new Intl.NumberFormat(locale);
+
+  const price = (plan: PaidPlanKey) =>
+    currency.format(PLAN_DEFINITIONS[plan].monthlyPriceEur);
+  const credits = (plan: PaidPlanKey) =>
+    t("creditsLine", {
+      agent: number.format(PLAN_DEFINITIONS[plan].monthlyAgentCredits),
+      usage: number.format(PLAN_DEFINITIONS[plan].monthlyUsageCredits),
+    });
 
   return (
     <section id="pricing" className="lp-section lp-hair-top" aria-labelledby="price-h2" style={{ background: "var(--lp-surface)" }}>
@@ -55,46 +71,44 @@ export function Pricing() {
         </div>
         <div className="lp-price-grid">
           <div className="lp-price-card">
-            <h3>{t("starterName")}</h3>
+            <h3>{PLAN_DEFINITIONS.start.name}</h3>
             <p className="lp-price-line">
-              <b>{t("starterPrice")}</b>
+              <b>{price("start")}</b>
+              <small> {t("perMonth")}</small>
             </p>
-            <p className="lp-beta-price" aria-hidden="true" />
             <ul className="lp-price-feats">
               <li><CheckIcon />{t("starterF1")}</li>
               <li><CheckIcon />{t("starterF2")}</li>
-              <li><CheckIcon />{t("starterF3")}</li>
+              <li><CheckIcon />{credits("start")}</li>
             </ul>
             <BuildCta className="lp-btn lp-btn-quiet" plan="start" />
           </div>
 
           <div className="lp-price-card popular">
             <span className="lp-pop-tag">{t("popular")}</span>
-            <h3>{t("proName")}</h3>
+            <h3>{PLAN_DEFINITIONS.pro.name}</h3>
             <p className="lp-price-line">
-              <b>{t("proPrice")}</b>
+              <b>{price("pro")}</b>
               <small> {t("perMonth")}</small>
             </p>
-            <p className="lp-beta-price" aria-hidden="true" />
             <ul className="lp-price-feats">
               <li><CheckIcon />{t("proF1")}</li>
               <li><CheckIcon />{t("proF2")}</li>
-              <li><CheckIcon />{t("proF3")}</li>
+              <li><CheckIcon />{credits("pro")}</li>
               <li><CheckIcon />{t("proF4")}</li>
             </ul>
             <BuildCta className="lp-btn lp-btn-primary" plan="pro" />
           </div>
 
           <div className="lp-price-card">
-            <h3>{t("scaleName")}</h3>
+            <h3>{PLAN_DEFINITIONS.scale.name}</h3>
             <p className="lp-price-line">
-              <b>{t("scalePrice")}</b>
+              <b>{price("scale")}</b>
               <small> {t("perMonth")}</small>
             </p>
-            <p className="lp-beta-price" aria-hidden="true" />
             <ul className="lp-price-feats">
               <li><CheckIcon />{t("scaleF1")}</li>
-              <li><CheckIcon />{t("scaleF2")}</li>
+              <li><CheckIcon />{credits("scale")}</li>
               <li><CheckIcon />{t("scaleF3")}</li>
               <li><CheckIcon />{t("scaleF4")}</li>
             </ul>
@@ -106,7 +120,6 @@ export function Pricing() {
             <p className="lp-price-line">
               <b>{t("agencyPrice")}</b>
             </p>
-            <p className="lp-beta-price" aria-hidden="true" />
             <ul className="lp-price-feats">
               <li><CheckIcon />{t("agencyF1")}</li>
               <li><CheckIcon />{t("agencyF2")}</li>
@@ -139,6 +152,30 @@ export function Pricing() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function AfterPayment() {
+  const t = useTranslations("landing.afterPayment");
+
+  return (
+    <section id="after-payment" className="lp-section" aria-labelledby="after-h2">
+      <div className="lp-wrap">
+        <div className="lp-section-head">
+          <h2 id="after-h2">{t("title")}</h2>
+          <p className="lp-sub">{t("subtitle")}</p>
+        </div>
+        <ol className="lp-after-grid">
+          {([1, 2, 3, 4] as const).map((i) => (
+            <li className="lp-after-card" key={i}>
+              <span className="lp-after-step" aria-hidden="true">{i}</span>
+              <h3>{t(`s${i}t`)}</h3>
+              <p>{t(`s${i}d`)}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -47,10 +47,17 @@
     },
     "hero": {
       "badge": "Bêta publique",
-      "title": "Engagez une équipe complète d'employés IA dès le premier jour",
-      "subtitle": "RunKilo vous interroge sur votre entreprise, puis conçoit et recrute une entreprise IA complète, avec un conseil, des managers et des spécialistes, prêts à travailler en quelques minutes.",
+      "title": "Une équipe complète et le système pour gérer votre entreprise",
+      "subtitle": "RunKilo vous interroge sur votre entreprise, conçoit l'organigramme, recrute les employés et connecte leurs outils. Vous gardez la main sur chaque action importante.",
       "ctaSecondary": "Voir comment ça marche",
-      "note": "Gratuit pour commencer. Sans carte bancaire."
+      "note": "Sans engagement. Payez chaque mois pour l'équipe dont vous avez besoin.",
+      "painTitle": "Vos problèmes, confiés à un employé",
+      "pain1": "La boîte mail ne se vide jamais",
+      "match1": "Le chef de cabinet trie et rédige les réponses",
+      "pain2": "Pas le temps de transformer les chiffres en rapport",
+      "match2": "L'analyste de données rédige le briefing",
+      "pain3": "Les prospects se refroidissent avant le suivi",
+      "match3": "Le commercial prépare le suivi"
     },
     "preview": {
       "ariaLabel": "Aperçu du tableau de bord RunKilo montrant une vue d'équipe IA",
@@ -123,26 +130,17 @@
     },
     "pricing": {
       "title": "Une tarification simple qui grandit avec vous",
-      "subtitle": "Commencez gratuitement, évoluez quand votre équipe grandit.",
+      "subtitle": "Trois formules payantes. Choisissez la taille d'équipe dont vous avez besoin.",
       "popular": "Le plus populaire",
-      "starterName": "Starter",
-      "starterPrice": "49 €",
       "starterF1": "1 organisation IA",
-      "starterF2": "Jusqu'à 5 employés",
-      "starterF3": "3 crédits d'employé + 200 crédits d'usage par mois",
-      "proName": "Pro",
-      "proPrice": "99 €",
+      "starterF2": "3 outils connectés",
       "perMonth": "/mois",
       "proF1": "Organisations illimitées",
-      "proF2": "Employés illimités",
-      "proF3": "25 crédits d'employé + 2 500 crédits d'usage par mois",
-      "proF4": "Toutes les intégrations d'outils",
-      "scaleName": "Scale",
-      "scalePrice": "249 €",
+      "proF2": "Toutes les intégrations d'outils",
+      "proF4": "12 compétences par employé",
       "scaleF1": "Tout ce que Pro offre",
-      "scaleF2": "75 crédits d'employé + 10 000 crédits d'usage par mois",
-      "scaleF3": "Support prioritaire",
-      "scaleF4": "Accès anticipé aux nouveautés",
+      "scaleF3": "25 compétences par employé",
+      "scaleF4": "Support prioritaire",
       "agencyName": "Concierge",
       "agencyPrice": "Sur mesure",
       "agencyF1": "Configuration complète dans votre organisation",
@@ -162,7 +160,8 @@
       "pkg3Name": "Concierge Enterprise",
       "pkg3Price": "à partir de 2 900 €",
       "pkg3Note": "/mois",
-      "pkg3Desc": "Intégration profonde à vos systèmes existants, modèles d'organisation personnalisés, journées de configuration avec vos équipes et SLA."
+      "pkg3Desc": "Intégration profonde à vos systèmes existants, modèles d'organisation personnalisés, journées de configuration avec vos équipes et SLA.",
+      "creditsLine": "{agent} crédits employé + {usage} crédits d'usage par mois"
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -194,7 +193,21 @@
       "resourceFaq": "FAQ",
       "contact": "Contact",
       "rights": "© 2026 RunKilo. Tous droits réservés.",
-      "beta": "Bêta publique"
+      "beta": "Bêta publique",
+      "impressum": "Mentions légales",
+      "privacy": "Politique de confidentialité"
+    },
+    "afterPayment": {
+      "title": "Ce qui se passe après votre paiement",
+      "subtitle": "Du paiement au premier résultat en quatre étapes.",
+      "s1t": "Vous payez",
+      "s1d": "Stripe débite votre carte en toute sécurité pour la formule choisie.",
+      "s2t": "Vous faites l'entretien",
+      "s2d": "Quelques questions en langage naturel décrivent votre entreprise, vos objectifs et vos outils.",
+      "s3t": "Votre équipe est recrutée",
+      "s3d": "RunKilo conçoit l'organigramme et recrute un employé pour chaque rôle.",
+      "s4t": "Premiers résultats",
+      "s4d": "Vos employés lancent leurs exécutions planifiées et vous envoient des résultats à examiner."
     }
   },
   "dashboard": {

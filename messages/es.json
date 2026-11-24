@@ -47,10 +47,17 @@
     },
     "hero": {
       "badge": "Beta pública",
-      "title": "Contrata un equipo completo de empleados de IA desde el primer día",
-      "subtitle": "RunKilo te entrevista sobre tu negocio y luego diseña y contrata una empresa de IA completa, con consejo, directivos y especialistas, listos para trabajar en minutos.",
+      "title": "Un equipo completo y el sistema para dirigir tu negocio",
+      "subtitle": "RunKilo te entrevista sobre tu negocio, diseña el organigrama, contrata a los empleados y conecta sus herramientas. Tú apruebas cada acción importante.",
       "ctaSecondary": "Ver cómo funciona",
-      "note": "Gratis para empezar. Sin tarjeta de crédito."
+      "note": "Sin contratos permanentes. Paga cada mes por el equipo que necesitas.",
+      "painTitle": "Tus problemas, asignados a un empleado",
+      "pain1": "El correo nunca se termina",
+      "match1": "El jefe de gabinete clasifica y redacta respuestas",
+      "pain2": "No hay tiempo para convertir los datos en un informe",
+      "match2": "El analista de datos escribe el informe",
+      "pain3": "Los clientes potenciales se enfrían antes del seguimiento",
+      "match3": "El comercial prepara el seguimiento"
     },
     "preview": {
       "ariaLabel": "Vista previa del panel de RunKilo con un resumen del equipo de IA",
@@ -123,26 +130,17 @@
     },
     "pricing": {
       "title": "Precios simples que crecen contigo",
-      "subtitle": "Empieza gratis, amplía cuando crezca tu equipo.",
+      "subtitle": "Tres planes de pago. Elige el tamaño de equipo que necesitas.",
       "popular": "Más popular",
-      "starterName": "Starter",
-      "starterPrice": "49 €",
       "starterF1": "1 organización de IA",
-      "starterF2": "Hasta 5 agentes",
-      "starterF3": "3 créditos de agente + 200 créditos de uso al mes",
-      "proName": "Pro",
-      "proPrice": "99 €",
+      "starterF2": "3 herramientas conectadas",
       "perMonth": "/mes",
       "proF1": "Organizaciones ilimitadas",
-      "proF2": "Agentes ilimitados",
-      "proF3": "25 créditos de agente + 2.500 créditos de uso al mes",
-      "proF4": "Todas las integraciones de herramientas",
-      "scaleName": "Scale",
-      "scalePrice": "249 €",
+      "proF2": "Todas las integraciones de herramientas",
+      "proF4": "12 aptitudes por empleado",
       "scaleF1": "Todo lo de Pro",
-      "scaleF2": "75 créditos de agente + 10.000 créditos de uso al mes",
-      "scaleF3": "Soporte prioritario",
-      "scaleF4": "Acceso anticipado a novedades",
+      "scaleF3": "25 aptitudes por empleado",
+      "scaleF4": "Soporte prioritario",
       "agencyName": "Concierge",
       "agencyPrice": "A medida",
       "agencyF1": "Configuración completa en tu organización",
@@ -162,7 +160,8 @@
       "pkg3Name": "Concierge Enterprise",
       "pkg3Price": "desde 2.900 €",
       "pkg3Note": "/mes",
-      "pkg3Desc": "Integración profunda con tus sistemas existentes, plantillas de organización personalizadas, jornadas de configuración con tu equipo y SLA."
+      "pkg3Desc": "Integración profunda con tus sistemas existentes, plantillas de organización personalizadas, jornadas de configuración con tu equipo y SLA.",
+      "creditsLine": "{agent} créditos de empleado + {usage} créditos de uso al mes"
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -194,7 +193,21 @@
       "resourceFaq": "FAQ",
       "contact": "Contacto",
       "rights": "© 2026 RunKilo. Todos los derechos reservados.",
-      "beta": "Beta pública"
+      "beta": "Beta pública",
+      "impressum": "Aviso legal",
+      "privacy": "Política de privacidad"
+    },
+    "afterPayment": {
+      "title": "Qué ocurre después de pagar",
+      "subtitle": "Del pago al primer resultado en cuatro pasos.",
+      "s1t": "Pagas",
+      "s1d": "Stripe cobra tu tarjeta de forma segura según el plan elegido.",
+      "s2t": "Haces la entrevista",
+      "s2d": "Unas preguntas en lenguaje natural describen tu negocio, tus objetivos y tus herramientas.",
+      "s3t": "Se contrata a tu equipo",
+      "s3d": "RunKilo diseña el organigrama y contrata un empleado para cada rol.",
+      "s4t": "Llega el primer trabajo",
+      "s4d": "Tus empleados inician sus ejecuciones programadas y te envían resultados para revisar."
     }
   },
   "dashboard": {
