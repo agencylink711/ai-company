@@ -1,12 +1,14 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
-import { db } from "@/db";
-import { users } from "@/db/schema";
 import { requireUserRow } from "@/lib/user-service";
-import { getStripe, isCheckoutablePlan, PLANS } from "@/lib/billing";
+import {
+  getOrCreateStripeCustomer,
+  getStripe,
+  isCheckoutablePlan,
+  PLANS,
+} from "@/lib/billing";
 import { localePath, SITE_URL } from "@/lib/site-url";
 
 export async function startCheckout(plan: string): Promise<void> {
@@ -16,20 +18,7 @@ export async function startCheckout(plan: string): Promise<void> {
   if (userRow.isSuperuser) return; // superusers bypass checkout entirely
 
   const stripe = getStripe();
-
-  let customerId = userRow.stripeCustomerId;
-  if (!customerId) {
-    const customer = await stripe.customers.create({
-      email: userRow.email,
-      name: userRow.name ?? undefined,
-      metadata: { userId: userRow.id },
-    });
-    customerId = customer.id;
-    await db
-      .update(users)
-      .set({ stripeCustomerId: customerId })
-      .where(eq(users.id, userRow.id));
-  }
+  const customerId = await getOrCreateStripeCustomer(userRow);
 
   const cookieLocale = (await cookies()).get("NEXT_LOCALE")?.value ?? "en";
   const settingsPath = localePath(cookieLocale, "/settings");

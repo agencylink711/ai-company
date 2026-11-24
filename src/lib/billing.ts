@@ -1,6 +1,9 @@
 import "server-only";
 
 import Stripe from "stripe";
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { users } from "@/db/schema";
 import { PLAN_DEFINITIONS } from "@/lib/pricing";
 
 export type PaidPlan = "start" | "pro" | "scale";
@@ -68,6 +71,33 @@ export function getStripe(): Stripe {
     stripeSingleton = new Stripe(process.env.STRIPE_SECRET_KEY);
   }
   return stripeSingleton;
+}
+
+type CheckoutUser = {
+  id: string;
+  email: string;
+  name: string | null;
+  stripeCustomerId: string | null;
+};
+
+/**
+ * Resolve the Stripe customer for a user, creating and persisting one on first
+ * checkout. Shared by the settings checkout action and the landing checkout
+ * route so customer creation is written once.
+ */
+export async function getOrCreateStripeCustomer(user: CheckoutUser): Promise<string> {
+  if (user.stripeCustomerId) return user.stripeCustomerId;
+
+  const customer = await getStripe().customers.create({
+    email: user.email,
+    name: user.name ?? undefined,
+    metadata: { userId: user.id },
+  });
+  await db
+    .update(users)
+    .set({ stripeCustomerId: customer.id })
+    .where(eq(users.id, user.id));
+  return customer.id;
 }
 
 export function isBillingConfigured(): boolean {

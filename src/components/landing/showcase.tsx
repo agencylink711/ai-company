@@ -65,7 +65,7 @@ export function Pricing() {
               <li><CheckIcon />{t("starterF2")}</li>
               <li><CheckIcon />{t("starterF3")}</li>
             </ul>
-            <BuildCta className="lp-btn lp-btn-quiet" />
+            <BuildCta className="lp-btn lp-btn-quiet" plan="start" />
           </div>
 
           <div className="lp-price-card popular">
@@ -82,7 +82,7 @@ export function Pricing() {
               <li><CheckIcon />{t("proF3")}</li>
               <li><CheckIcon />{t("proF4")}</li>
             </ul>
-            <BuildCta className="lp-btn lp-btn-primary" />
+            <BuildCta className="lp-btn lp-btn-primary" plan="pro" />
           </div>
 
           <div className="lp-price-card">
@@ -98,7 +98,7 @@ export function Pricing() {
               <li><CheckIcon />{t("scaleF3")}</li>
               <li><CheckIcon />{t("scaleF4")}</li>
             </ul>
-            <BuildCta className="lp-btn lp-btn-quiet" />
+            <BuildCta className="lp-btn lp-btn-quiet" plan="scale" />
           </div>
 
           <div className="lp-price-card">
