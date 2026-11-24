@@ -32,6 +32,12 @@
     "back": "Retour aux tarifs",
     "perMonth": " /mois"
   },
+  "assistance": {
+    "productName": "Assistance RunKilo",
+    "book": "Réserver une assistance",
+    "successTitle": "Assistance réservée",
+    "successBody": "Le fondateur vous contactera avec l'e-mail et le numéro de téléphone de votre compte."
+  },
   "landing": {
     "ctaBuild": "Créer mon entreprise IA",
     "nav": {

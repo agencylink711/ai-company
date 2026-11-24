@@ -32,6 +32,12 @@
     "back": "Zurück zu den Preisen",
     "perMonth": " /Monat"
   },
+  "assistance": {
+    "productName": "RunKilo Unterstützung",
+    "book": "Unterstützung buchen",
+    "successTitle": "Unterstützung gebucht",
+    "successBody": "Der Gründer kontaktiert Sie über die E-Mail-Adresse und Telefonnummer in Ihrem Konto."
+  },
   "landing": {
     "ctaBuild": "Meine KI-Firma gründen",
     "nav": {

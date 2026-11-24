@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   CircleDot,
   GitPullRequest,
+  LifeBuoy,
   ListChecks,
   PlayCircle,
   Users,
@@ -15,6 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ApprovalActions } from "@/components/dashboard/approval-actions";
 import { getDashboardData } from "@/lib/dashboard-service";
+import { startAssistanceCheckout } from "../assistance/actions";
+
+type Props = {
+  searchParams: Promise<{ assistance?: string }>;
+};
 
 const STATUS_STYLES: Record<string, string> = {
   completed: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200",
@@ -35,10 +41,12 @@ function relTime(iso: string | null): string {
   return rtf.format(Math.round(mins / 1440), "day");
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: Props) {
+  const { assistance } = await searchParams;
   const data = await getDashboardData();
   const t = await getTranslations("dashboard");
   const tc = await getTranslations("companies");
+  const ta = await getTranslations("assistance");
   const org = data.org;
 
   const kpis = [
@@ -101,6 +109,13 @@ export default async function DashboardPage() {
           )}
         </div>
       </header>
+
+      {assistance === "success" && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+          <p className="font-semibold">{ta("successTitle")}</p>
+          <p className="mt-1">{ta("successBody")}</p>
+        </div>
+      )}
 
       {!org ? (
         <div className="rounded-2xl border border-dashed bg-card p-12 text-center">
@@ -203,7 +218,7 @@ export default async function DashboardPage() {
             </section>
           </div>
 
-          <section className="grid gap-3 sm:grid-cols-3">
+          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
               { label: "Employees", href: `/org/${org.slug}/agents`, icon: Users },
               { label: "Company goals", href: `/org/${org.slug}/company`, icon: Building2 },
@@ -216,9 +231,19 @@ export default async function DashboardPage() {
               >
                 <action.icon className="size-4 text-primary" />
                 {action.label}
-                <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             ))}
+            <form action={startAssistanceCheckout}>
+              <button
+                type="submit"
+                className="group flex w-full items-center gap-3 rounded-xl border bg-card p-4 text-left text-sm font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-primary transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <LifeBuoy className="size-4 text-primary" aria-hidden="true" />
+                {ta("book")}
+                <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </button>
+            </form>
           </section>
         </>
       )}

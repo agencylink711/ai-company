@@ -32,6 +32,12 @@
     "back": "Back to pricing",
     "perMonth": " /month"
   },
+  "assistance": {
+    "productName": "RunKilo assistance",
+    "book": "Book assistance",
+    "successTitle": "Assistance booked",
+    "successBody": "The founder will contact you using the email and phone on your account."
+  },
   "landing": {
     "ctaBuild": "Build my AI company",
     "nav": {
