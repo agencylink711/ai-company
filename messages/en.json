@@ -25,6 +25,13 @@
       "label": "Language"
     }
   },
+  "checkout": {
+    "title": "Confirm your plan",
+    "body": "Stripe charges your card securely. After payment, we build your AI company.",
+    "submit": "Continue to payment",
+    "back": "Back to pricing",
+    "perMonth": " /month"
+  },
   "landing": {
     "ctaBuild": "Build my AI company",
     "nav": {
@@ -119,12 +126,12 @@
       "subtitle": "Start free, upgrade when your team grows.",
       "popular": "Most popular",
       "starterName": "Starter",
-      "starterPrice": "€0",
+      "starterPrice": "€49",
       "starterF1": "1 AI organisation",
       "starterF2": "Up to 5 employees",
       "starterF3": "3 employee + 200 usage credits per month",
       "proName": "Pro",
-      "proPrice": "€79",
+      "proPrice": "€99",
       "perMonth": "/month",
       "proF1": "Unlimited organisations",
       "proF2": "Unlimited employees",

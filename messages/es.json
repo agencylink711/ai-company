@@ -25,6 +25,13 @@
       "label": "Idioma"
     }
   },
+  "checkout": {
+    "title": "Confirma tu plan",
+    "body": "Stripe cobra tu tarjeta de forma segura. Después del pago, creamos tu empresa de IA.",
+    "submit": "Continuar al pago",
+    "back": "Volver a los precios",
+    "perMonth": " /mes"
+  },
   "landing": {
     "ctaBuild": "Crear mi empresa de IA",
     "nav": {
@@ -119,12 +126,12 @@
       "subtitle": "Empieza gratis, amplía cuando crezca tu equipo.",
       "popular": "Más popular",
       "starterName": "Starter",
-      "starterPrice": "0 €",
+      "starterPrice": "49 €",
       "starterF1": "1 organización de IA",
       "starterF2": "Hasta 5 agentes",
       "starterF3": "3 créditos de agente + 200 créditos de uso al mes",
       "proName": "Pro",
-      "proPrice": "79 €",
+      "proPrice": "99 €",
       "perMonth": "/mes",
       "proF1": "Organizaciones ilimitadas",
       "proF2": "Agentes ilimitados",

@@ -25,6 +25,13 @@
       "label": "Sprache"
     }
   },
+  "checkout": {
+    "title": "Bestätigen Sie Ihren Tarif",
+    "body": "Stripe belastet Ihre Karte sicher. Nach der Zahlung bauen wir Ihre KI-Firma auf.",
+    "submit": "Weiter zur Zahlung",
+    "back": "Zurück zu den Preisen",
+    "perMonth": " /Monat"
+  },
   "landing": {
     "ctaBuild": "Meine KI-Firma gründen",
     "nav": {
@@ -119,12 +126,12 @@
       "subtitle": "Kostenlos starten, upgraden, wenn Ihr Team wächst.",
       "popular": "Beliebteste Wahl",
       "starterName": "Starter",
-      "starterPrice": "0 €",
+      "starterPrice": "49 €",
       "starterF1": "1 KI-Organisation",
       "starterF2": "Bis zu 5 Mitarbeiter",
       "starterF3": "3 Mitarbeiter- + 200 Usage-Credits pro Monat",
       "proName": "Pro",
-      "proPrice": "79 €",
+      "proPrice": "99 €",
       "perMonth": "/Monat",
       "proF1": "Unbegrenzte Organisationen",
       "proF2": "Unbegrenzte Mitarbeiter",

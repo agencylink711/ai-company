@@ -25,6 +25,13 @@
       "label": "Langue"
     }
   },
+  "checkout": {
+    "title": "Confirmez votre offre",
+    "body": "Stripe débite votre carte en toute sécurité. Après le paiement, nous créons votre entreprise IA.",
+    "submit": "Continuer vers le paiement",
+    "back": "Retour aux tarifs",
+    "perMonth": " /mois"
+  },
   "landing": {
     "ctaBuild": "Créer mon entreprise IA",
     "nav": {
@@ -119,12 +126,12 @@
       "subtitle": "Commencez gratuitement, évoluez quand votre équipe grandit.",
       "popular": "Le plus populaire",
       "starterName": "Starter",
-      "starterPrice": "0 €",
+      "starterPrice": "49 €",
       "starterF1": "1 organisation IA",
       "starterF2": "Jusqu'à 5 employés",
       "starterF3": "3 crédits d'employé + 200 crédits d'usage par mois",
       "proName": "Pro",
-      "proPrice": "79 €",
+      "proPrice": "99 €",
       "perMonth": "/mois",
       "proF1": "Organisations illimitées",
       "proF2": "Employés illimités",
