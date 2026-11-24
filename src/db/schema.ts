@@ -269,6 +269,26 @@ export const creditLedger = pgTable(
   (t) => [index("credit_ledger_user_created_at_idx").on(t.userId, t.createdAt)],
 );
 
+/**
+ * Paid assistance purchases. One booking per Stripe event so a replayed
+ * webhook cannot create a duplicate (task 7 notification flow).
+ */
+export const assistanceBookings = pgTable(
+  "assistance_bookings",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    stripeEventId: varchar({ length: 255 }).notNull(),
+    createdAt: timestamp().notNull().defaultNow(),
+    status: varchar({ length: 30 }).notNull().default("pending"),
+  },
+  (t) => [
+    uniqueIndex("assistance_bookings_stripe_event_id_uq").on(t.stripeEventId),
+  ],
+);
+
 export const departments = pgTable(
   "departments",
   {
@@ -346,3 +366,4 @@ export type Task = typeof tasks.$inferSelect;
 export type Approval = typeof approvals.$inferSelect;
 export type CreditLedgerEntry = typeof creditLedger.$inferSelect;
 export type StripeEvent = typeof stripeEvents.$inferSelect;
+export type AssistanceBooking = typeof assistanceBookings.$inferSelect;

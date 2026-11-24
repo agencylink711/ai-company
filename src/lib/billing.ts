@@ -4,7 +4,7 @@ import Stripe from "stripe";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { PLAN_DEFINITIONS } from "@/lib/pricing";
+import { ONE_TIME_PRODUCTS, PLAN_DEFINITIONS } from "@/lib/pricing";
 
 export type PaidPlan = "start" | "pro" | "scale";
 
@@ -53,6 +53,25 @@ export const PRICE_TO_PLAN: Record<string, string> = Object.fromEntries(
   Object.values(PLANS)
     .filter((p) => p.priceId)
     .map((p) => [p.priceId as string, p.key]),
+);
+
+/**
+ * Optional Stripe Price IDs for one-time products. Sessions created with
+ * `price_data` carry the product key in metadata, so these are a fallback only;
+ * grants always come from the server-side ONE_TIME_PRODUCTS catalog.
+ */
+const ONE_TIME_PRICE_ID_ENV: Record<string, string | undefined> = {
+  employee_pack: process.env.STRIPE_PRICE_ID_EMPLOYEE_PACK,
+  usage_pack: process.env.STRIPE_PRICE_ID_USAGE_PACK,
+  assistance: process.env.STRIPE_PRICE_ID_ASSISTANCE,
+};
+
+/** Stripe price ID → one-time product key, for webhook resolution. */
+export const PRICE_TO_PRODUCT: Record<string, string> = Object.fromEntries(
+  Object.values(ONE_TIME_PRODUCTS).flatMap((product) => {
+    const priceId = ONE_TIME_PRICE_ID_ENV[product.key];
+    return priceId ? ([[priceId, product.key]] as [string, string][]) : [];
+  }),
 );
 
 export const CHECKOUTABLE_PLANS: PaidPlan[] = ["start", "pro", "scale"];

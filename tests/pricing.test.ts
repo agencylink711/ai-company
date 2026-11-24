@@ -8,6 +8,7 @@ import {
   isPaidPlanKey,
   orgLimitFor,
 } from "../src/lib/pricing";
+import { resolveProductKey } from "../src/lib/checkout-policy";
 
 test("paid plan prices and monthly grants", () => {
   assert.equal(PLAN_DEFINITIONS.start.monthlyPriceEur, 49);
@@ -56,6 +57,17 @@ test("one-time products grant fixed credits", () => {
 
 test("unknown product keys throw before any credit movement", () => {
   assert.throws(() => creditDeltaForProduct("bogus"), /Unknown product/);
+});
+
+test("webhook product key resolution rejects non-strings and unknown values", () => {
+  assert.equal(resolveProductKey({ productKey: "employee_pack" }), "employee_pack");
+  assert.equal(resolveProductKey({ productKey: "usage_pack" }), "usage_pack");
+  assert.equal(resolveProductKey({ productKey: "assistance" }), "assistance");
+  assert.equal(resolveProductKey({ productKey: 42 }), null);
+  assert.equal(resolveProductKey({ productKey: null }), null);
+  assert.equal(resolveProductKey({ productKey: "bogus" }), null);
+  assert.equal(resolveProductKey({ productKey: "__proto__" }), null);
+  assert.equal(resolveProductKey({}), null);
 });
 
 test("organisation limits respect plan and superuser status", () => {

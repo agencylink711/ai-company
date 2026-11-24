@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import type Stripe from "stripe";
 import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { creditLedger, stripeEvents, users } from "@/db/schema";
-import { getStripe, PLANS, PRICE_TO_PLAN } from "@/lib/billing";
+import { assistanceBookings, creditLedger, stripeEvents, users } from "@/db/schema";
+import { getStripe, PLANS, PRICE_TO_PLAN, PRICE_TO_PRODUCT } from "@/lib/billing";
+import { resolveProductKey } from "@/lib/checkout-policy";
+import { creditDeltaForProduct, ONE_TIME_PRODUCTS } from "@/lib/pricing";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +42,42 @@ async function applyPlanGrant(
       agentCredits: plan.monthlyAgentCredits,
       usageCredits: plan.monthlyUsageCredits,
       source,
+      eventId,
+    },
+  });
+}
+
+/** Atomic credit grant for a one-time payment, paired with one ledger row. */
+async function applyOneTimeTopup(
+  userId: string,
+  productKey: string,
+  eventId: string,
+) {
+  const product = ONE_TIME_PRODUCTS[productKey];
+  if (!product || product.kind !== "credits") {
+    throw new Error(`Not a credit product: ${productKey}`);
+  }
+  const delta = creditDeltaForProduct(productKey);
+
+  const [updated] = await db
+    .update(users)
+    .set({
+      agentCredits: sql`${users.agentCredits} + ${delta.agentCredits}`,
+      usageCredits: sql`${users.usageCredits} + ${delta.usageCredits}`,
+    })
+    .where(eq(users.id, userId))
+    .returning({ id: users.id });
+  if (!updated) throw new Error(`Top-up grant: user ${userId} not found`);
+
+  await db.insert(creditLedger).values({
+    userId,
+    delta: delta.agentCredits,
+    reason: "one_time_topup",
+    metadata: {
+      productKey,
+      agentCredits: delta.agentCredits,
+      usageCredits: delta.usageCredits,
+      source: "checkout",
       eventId,
     },
   });
@@ -92,14 +131,45 @@ export async function POST(req: Request) {
     return NextResponse.json({ received: true, duplicate: true });
   }
 
+  let completedCheckout = false;
   try {
     switch (event.type) {
       case "checkout.session.completed": {
+        completedCheckout = true;
         const session = event.data.object;
-        const userId = session.metadata?.userId;
-        const planKey = session.metadata?.planKey;
-        if (userId && planKey && PLANS[planKey]) {
-          await applyPlanGrant(userId, planKey, "checkout", event.id);
+        const metadata = session.metadata ?? {};
+        const userId = typeof metadata.userId === "string" ? metadata.userId : null;
+
+        if (session.mode === "payment") {
+          // Event ID was claimed before the switch, so both modes are deduped.
+          // The booking unique index is a second guard against a replay.
+          if (userId) {
+            const priceId = session.line_items?.data?.[0]?.price?.id;
+            let productKey = resolveProductKey(metadata);
+            if (!productKey && priceId && Object.hasOwn(PRICE_TO_PRODUCT, priceId)) {
+              productKey = PRICE_TO_PRODUCT[priceId];
+            }
+            if (productKey) {
+              const product = ONE_TIME_PRODUCTS[productKey];
+              if (product.kind === "credits") {
+                await applyOneTimeTopup(userId, productKey, event.id);
+              } else {
+                await db
+                  .insert(assistanceBookings)
+                  .values({
+                    userId,
+                    stripeEventId: event.id,
+                    status: "pending",
+                  })
+                  .onConflictDoNothing();
+              }
+            }
+          }
+        } else {
+          const planKey = metadata.planKey;
+          if (userId && typeof planKey === "string" && PLANS[planKey]) {
+            await applyPlanGrant(userId, planKey, "checkout", event.id);
+          }
         }
         break;
       }
@@ -184,6 +254,10 @@ export async function POST(req: Request) {
       { status: 500 },
     );
   }
+
+  // Outside the claim-release path: a cache error must not release the event
+  // claim and trigger a second grant on Stripe's retry.
+  if (completedCheckout) revalidatePath("/settings");
 
   return NextResponse.json({ received: true });
 }
