@@ -5,6 +5,7 @@ import { Features, HowItWorks, StatsBand } from "@/components/landing/sections";
 import { AfterPayment, Pricing, TemplateShowcase } from "@/components/landing/showcase";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta, SiteFooter } from "@/components/landing/cta-footer";
+import { MobileCta } from "@/components/landing/mobile-cta";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { LandingJsonLd } from "@/components/landing/landing-jsonld";
@@ -44,6 +45,7 @@ function HomeContent({ locale }: { locale: string }) {
         <Faq />
         <FinalCta />
       </main>
+      <MobileCta />
       <SiteFooter />
       <LandingJsonLd locale={locale} />
     </div>

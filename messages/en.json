@@ -59,10 +59,10 @@
     },
     "hero": {
       "badge": "Now in public beta",
-      "title": "A full team and the system to run your business",
-      "subtitle": "RunKilo interviews you about your business, designs the org chart, hires the employees, and connects the tools they need. You keep approval of every important action.",
+      "title": "Get a full AI team without hiring a single employee",
+      "subtitle": "Answer a short interview. RunKilo designs the org chart, hires the employees, connects your tools, and shows every action for your approval.",
       "ctaSecondary": "See how it works",
-      "note": "No long-term contract. Pay monthly for the team you need.",
+      "note": "No long-term contract · You approve every action · Secure Stripe checkout",
       "painTitle": "Your problems, assigned to an employee",
       "pain1": "The inbox never clears",
       "match1": "Chief of Staff triages and drafts replies",
@@ -138,7 +138,8 @@
       "title": "Start from a proven company",
       "subtitle": "Don't start from a blank page. Pick a ready-made organisation and tailor it to your business.",
       "use": "Use template",
-      "departmentsCount": "{count, plural, one {# department} other {# departments}}"
+      "departmentsCount": "{count, plural, one {# department} other {# departments}}",
+      "showAll": "See all company templates"
     },
     "pricing": {
       "title": "Simple pricing that scales with you",
@@ -153,7 +154,8 @@
       "scaleF1": "Everything in Pro",
       "scaleF3": "25 skills per employee",
       "scaleF4": "Priority support",
-      "creditsLine": "{agent} employee credits + {usage} usage credits per month"
+      "creditsLine": "{agent} employee credits + {usage} usage credits per month",
+      "guidance": "Not sure which plan fits? Start runs one company. Pro removes the limits."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -166,7 +168,13 @@
       "q4": "Can employees use my business tools?",
       "a4": "Yes. Employees connect to Gmail, Slack, Notion, and other tools through secure OAuth. You choose which tools to connect and can revoke access at any time.",
       "q5": "Can I run more than one company?",
-      "a5": "Yes. Run several organisations side by side, each with its own team of employees, and switch between them with one click."
+      "a5": "Yes. Run several organisations side by side, each with its own team of employees, and switch between them with one click.",
+      "q6": "Are these real employees or chatbots?",
+      "a6": "They are AI employees with defined roles, goals, schedules and connected tools. They do work in the background and ask for your approval before external actions.",
+      "q7": "How much time do I need to set this up?",
+      "a7": "About five minutes for the interview. After that your team works on a schedule and only asks when it needs a decision.",
+      "q8": "Can I cancel if it is not right for me?",
+      "a8": "Yes. Plans are monthly with no long-term contract. Cancel before your next billing date. RunKilo is in public beta and in its founding and testing phase."
     },
     "finalCta": {
       "title": "Your AI company is one interview away",
@@ -201,7 +209,8 @@
       "s3d": "RunKilo designs the org chart and hires an employee for every role.",
       "s4t": "First work lands",
       "s4d": "Your employees start their scheduled runs and send you work to review."
-    }
+    },
+    "sticky": "From €49/month. Cancel anytime."
   },
   "dashboard": {
     "title": "Dashboard",

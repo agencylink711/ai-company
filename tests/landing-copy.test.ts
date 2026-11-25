@@ -28,3 +28,31 @@ test("landing CTA contains no em-dash", () => {
     assert.ok(!ctaBuild(locale).includes("—"), `${locale}: em-dash in ctaBuild`);
   }
 });
+
+test("landing copy contains no em-dash in any locale", () => {
+  for (const locale of LOCALES) {
+    const messages = JSON.parse(
+      readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"),
+    );
+    assert.ok(!JSON.stringify(messages.landing).includes("—"), `${locale}: em-dash in landing copy`);
+  }
+});
+
+test("CRO landing copy is present in every locale", () => {
+  for (const locale of LOCALES) {
+    const messages = JSON.parse(
+      readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"),
+    );
+    const landing = messages.landing;
+    assert.ok(landing.hero.title.length > 20, `${locale}: hero title`);
+    assert.ok(landing.hero.subtitle.length > 40, `${locale}: hero subtitle`);
+    assert.ok(landing.hero.note.includes("·"), `${locale}: trust strip`);
+    assert.ok(landing.pricing.guidance.length > 20, `${locale}: pricing guidance`);
+    assert.ok(landing.templates.showAll.length > 0, `${locale}: templates link`);
+    assert.ok(landing.sticky.length > 0, `${locale}: sticky CTA note`);
+    for (const n of [6, 7, 8]) {
+      assert.ok(landing.faq[`q${n}`].length > 10, `${locale}: faq q${n}`);
+      assert.ok(landing.faq[`a${n}`].length > 30, `${locale}: faq a${n}`);
+    }
+  }
+});

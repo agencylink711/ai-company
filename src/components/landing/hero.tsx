@@ -31,7 +31,7 @@ export function Hero() {
           </div>
           <div className="lp-hero-ctas lp-reveal d3">
             <BuildCta />
-            <a className="lp-btn lp-btn-secondary" href="#how-it-works">
+            <a className="lp-hero-link" href="#how-it-works">
               {t("ctaSecondary")}
             </a>
           </div>

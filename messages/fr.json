@@ -59,10 +59,10 @@
     },
     "hero": {
       "badge": "Bêta publique",
-      "title": "Une équipe complète et le système pour gérer votre entreprise",
-      "subtitle": "RunKilo vous interroge sur votre entreprise, conçoit l'organigramme, recrute les employés et connecte leurs outils. Vous gardez la main sur chaque action importante.",
+      "title": "Une équipe IA complète sans recruter un seul salarié",
+      "subtitle": "Répondez à un court entretien. RunKilo conçoit l'organigramme, recrute les employés, connecte vos outils et vous montre chaque action à approuver.",
       "ctaSecondary": "Voir comment ça marche",
-      "note": "Sans engagement. Payez chaque mois pour l'équipe dont vous avez besoin.",
+      "note": "Aucun engagement long terme · Vous approuvez chaque action · Paiement Stripe sécurisé",
       "painTitle": "Vos problèmes, confiés à un employé",
       "pain1": "La boîte mail ne se vide jamais",
       "match1": "Le chef de cabinet trie et rédige les réponses",
@@ -138,7 +138,8 @@
       "title": "Partez d'une entreprise éprouvée",
       "subtitle": "Ne partez pas d'une page blanche. Choisissez une organisation prête à l'emploi et adaptez-la.",
       "use": "Utiliser le modèle",
-      "departmentsCount": "{count, plural, one {# service} other {# services}}"
+      "departmentsCount": "{count, plural, one {# service} other {# services}}",
+      "showAll": "Voir tous les modèles d'entreprise"
     },
     "pricing": {
       "title": "Une tarification simple qui grandit avec vous",
@@ -153,7 +154,8 @@
       "scaleF1": "Tout ce que Pro offre",
       "scaleF3": "25 compétences par employé",
       "scaleF4": "Support prioritaire",
-      "creditsLine": "{agent} crédits employé + {usage} crédits d'usage par mois"
+      "creditsLine": "{agent} crédits employé + {usage} crédits d'usage par mois",
+      "guidance": "Vous hésitez entre les offres ? Start couvre une entreprise. Pro supprime les limites."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -166,7 +168,13 @@
       "q4": "Les employés peuvent-ils utiliser mes outils ?",
       "a4": "Oui. Les employés se connectent à Gmail, Slack, Notion et d'autres outils via OAuth sécurisé. Vous choisissez les outils à connecter et pouvez révoquer l'accès à tout moment.",
       "q5": "Puis-je gérer plusieurs entreprises ?",
-      "a5": "Oui. Gérez plusieurs organisations côte à côte, chacune avec sa propre équipe d'employés, et basculez entre elles en un clic."
+      "a5": "Oui. Gérez plusieurs organisations côte à côte, chacune avec sa propre équipe d'employés, et basculez entre elles en un clic.",
+      "q6": "Sont-ce de vrais employés ou des chatbots ?",
+      "a6": "Ce sont des employés IA avec des rôles, objectifs, plannings et outils connectés définis. Ils travaillent en arrière-plan et demandent votre accord avant toute action externe.",
+      "q7": "Combien de temps faut-il pour démarrer ?",
+      "a7": "Environ cinq minutes pour l'entretien. Ensuite votre équipe travaille selon un planning et ne demande qu'une décision si nécessaire.",
+      "q8": "Puis-je résilier si cela ne me convient pas ?",
+      "a8": "Oui. Les offres sont mensuelles sans engagement. Résiliez avant la prochaine date de facturation. RunKilo est en bêta publique et en phase de création et de test."
     },
     "finalCta": {
       "title": "Votre entreprise IA est à un entretien",
@@ -201,7 +209,8 @@
       "s3d": "RunKilo conçoit l'organigramme et recrute un employé pour chaque rôle.",
       "s4t": "Premiers résultats",
       "s4d": "Vos employés lancent leurs exécutions planifiées et vous envoient des résultats à examiner."
-    }
+    },
+    "sticky": "À partir de 49 €/mois. Résiliable à tout moment."
   },
   "dashboard": {
     "title": "Tableau de bord",

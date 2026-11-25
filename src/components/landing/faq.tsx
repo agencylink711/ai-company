@@ -6,7 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const FAQ_COUNT = 5;
+const FAQ_COUNT = 8;
 
 export function Faq() {
   const t = useTranslations("landing.faq");

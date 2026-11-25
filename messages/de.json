@@ -59,10 +59,10 @@
     },
     "hero": {
       "badge": "Jetzt in der öffentlichen Beta",
-      "title": "Ein komplettes Team und das System, um Ihr Unternehmen zu führen",
-      "subtitle": "RunKilo interviewt Sie zu Ihrem Unternehmen, entwirft das Organigramm, stellt die Mitarbeiter ein und verbindet ihre Tools. Wichtige Aktionen geben Sie selbst frei.",
+      "title": "Ein komplettes KI-Team, ohne eine einzige Person einzustellen",
+      "subtitle": "Beantworte ein kurzes Interview. RunKilo entwirft den Organigramm, stellt die Mitarbeitenden ein, verbindet deine Werkzeuge und zeigt dir jede Aktion zur Freigabe.",
       "ctaSecondary": "So funktioniert es",
-      "note": "Keine langfristige Bindung. Monatliche Zahlung für das Team, das Sie brauchen.",
+      "note": "Kein langfristiger Vertrag · Du gibt jede Aktion frei · Sichere Stripe-Zahlung",
       "painTitle": "Ihre Probleme, einem Mitarbeiter zugewiesen",
       "pain1": "Das Postfach wird nie leer",
       "match1": "Der Stabschef sortiert und entwirft Antworten",
@@ -138,7 +138,8 @@
       "title": "Starten Sie mit einer erprobten Firma",
       "subtitle": "Nicht bei einem leeren Blatt anfangen. Wählen Sie eine fertige Organisation und passen Sie sie an.",
       "use": "Vorlage verwenden",
-      "departmentsCount": "{count, plural, one {# Abteilung} other {# Abteilungen}}"
+      "departmentsCount": "{count, plural, one {# Abteilung} other {# Abteilungen}}",
+      "showAll": "Alle Firmenvorlagen ansehen"
     },
     "pricing": {
       "title": "Einfache Preise, die mit Ihnen wachsen",
@@ -153,7 +154,8 @@
       "scaleF1": "Alles aus Pro",
       "scaleF3": "25 Fähigkeiten pro Mitarbeiter",
       "scaleF4": "Priority-Support",
-      "creditsLine": "{agent} Mitarbeiter-Credits + {usage} Usage-Credits pro Monat"
+      "creditsLine": "{agent} Mitarbeiter-Credits + {usage} Usage-Credits pro Monat",
+      "guidance": "Du weißt nicht, welcher Plan passt? Start deckt eine Firma ab. Pro entfernt die Grenzen."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -166,7 +168,13 @@
       "q4": "Können Mitarbeiter meine Geschäftstools nutzen?",
       "a4": "Ja. Mitarbeiter verbinden sich über sicheres OAuth mit Gmail, Slack, Notion und weiteren Tools. Sie entscheiden, welche Tools verbunden werden, und können den Zugriff jederzeit widerrufen.",
       "q5": "Kann ich mehrere Firmen führen?",
-      "a5": "Ja. Führen Sie mehrere Organisationen parallel, jede mit ihrem eigenen Mitarbeiter-Team, und wechseln Sie mit einem Klick dazwischen."
+      "a5": "Ja. Führen Sie mehrere Organisationen parallel, jede mit ihrem eigenen Mitarbeiter-Team, und wechseln Sie mit einem Klick dazwischen.",
+      "q6": "Sind das echte Mitarbeitende oder Chatbots?",
+      "a6": "Es sind KI-Mitarbeitende mit festen Rollen, Zielen, Zeitplänen und verbundenen Werkzeugen. Sie arbeiten im Hintergrund und holen vor externen Aktionen deine Freigabe ein.",
+      "q7": "Wie viel Zeit brauche ich für den Start?",
+      "a7": "Etwa fünf Minuten für das Interview. Danach arbeitet dein Team nach Zeitplan und fragt nur nach, wenn eine Entscheidung nötig ist.",
+      "q8": "Kann ich kündigen, wenn es nicht passt?",
+      "a8": "Ja. Die Pläne sind monatlich ohne langfristigen Vertrag. Kündige vor dem nächsten Abrechnungsdatum. RunKilo befindet sich in öffentlicher Beta sowie Gründung und Testbetrieb."
     },
     "finalCta": {
       "title": "Ihre KI-Firma ist nur ein Interview entfernt",
@@ -201,7 +209,8 @@
       "s3d": "RunKilo entwirft das Organigramm und stellt für jede Rolle einen Mitarbeiter ein.",
       "s4t": "Die erste Arbeit ist da",
       "s4d": "Ihre Mitarbeiter starten ihre geplanten Runs und schicken Ihnen Ergebnisse zur Prüfung."
-    }
+    },
+    "sticky": "Ab 49 €/Monat. Jederzeit kündbar."
   },
   "dashboard": {
     "title": "Dashboard",

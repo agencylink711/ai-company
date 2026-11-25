@@ -1076,3 +1076,72 @@
     transform: none;
   }
 }
+
+/* CRO: one visually dominant hero CTA, with a quiet secondary link. */
+.landing .lp-hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lp-ink-soft, #555b66);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landing .lp-hero-link:hover {
+  color: var(--lp-accent, #17604a);
+}
+
+/* CRO: keep the primary action reachable on small screens. */
+.landing .lp-sticky-cta {
+  display: none;
+}
+@media (max-width: 700px) {
+  .landing {
+    padding-bottom: 84px;
+  }
+  .landing .lp-sticky-cta {
+    display: block;
+    position: fixed;
+    z-index: 50;
+    inset-inline: 0;
+    bottom: 0;
+    border-top: 1px solid var(--lp-hairline, #e8e4dd);
+    background: var(--lp-paper, #faf9f6);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgb(20 22 26 / 8%);
+  }
+  .landing .lp-sticky-cta > div {
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .landing .lp-sticky-cta .lp-btn {
+    width: auto;
+    min-width: 150px;
+  }
+  .landing .lp-sticky-note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--lp-ink-soft, #555b66);
+    text-align: right;
+    max-width: 150px;
+  }
+}
+
+.landing .lp-price-guidance {
+  margin: 12px auto 0;
+  font-size: 14px;
+  color: var(--lp-accent, #17604a);
+  text-align: center;
+}
+
+.landing .lp-tpl-more {
+  margin-top: 24px;
+  text-align: center;
+}

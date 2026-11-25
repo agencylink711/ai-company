@@ -23,7 +23,7 @@ export function TemplateShowcase() {
           <p className="lp-sub">{t("subtitle")}</p>
         </div>
         <div className="lp-tpl-grid">
-          {SEED_TEMPLATES.map((template) => {
+          {SEED_TEMPLATES.slice(0, 6).map((template) => {
             const departments = template.definition.departments;
             return (
               <div key={template.slug} className="lp-tpl">
@@ -38,6 +38,11 @@ export function TemplateShowcase() {
               </div>
             );
           })}
+        </div>
+        <div className="lp-tpl-more">
+          <Link href="/templates" className="lp-hero-link">
+            {t("showAll")} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -68,6 +73,7 @@ export function Pricing() {
         <div className="lp-section-head">
           <h2 id="price-h2">{t("title")}</h2>
           <p className="lp-sub">{t("subtitle")}</p>
+          <p className="lp-price-guidance">{t("guidance")}</p>
         </div>
         <div className="lp-price-grid">
           <div className="lp-price-card">
