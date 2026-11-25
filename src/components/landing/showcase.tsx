@@ -115,42 +115,6 @@ export function Pricing() {
             <BuildCta className="lp-btn lp-btn-quiet" plan="scale" />
           </div>
 
-          <div className="lp-price-card">
-            <h3>{t("agencyName")}</h3>
-            <p className="lp-price-line">
-              <b>{t("agencyPrice")}</b>
-            </p>
-            <ul className="lp-price-feats">
-              <li><CheckIcon />{t("agencyF1")}</li>
-              <li><CheckIcon />{t("agencyF2")}</li>
-              <li><CheckIcon />{t("agencyF3")}</li>
-            </ul>
-            <a className="lp-btn lp-btn-quiet" href="mailto:hello@runkilo.com">
-              {t("ctaSales")}
-            </a>
-          </div>
-        </div>
-
-        <div className="lp-conc-block">
-          <div className="lp-section-head">
-            <h2 id="conc-h2">{t("concTitle")}</h2>
-            <p className="lp-sub">{t("concSubtitle")}</p>
-          </div>
-          <div className="lp-conc-grid" role="list">
-            {[1, 2, 3].map((i) => (
-              <div className="lp-conc-card" role="listitem" key={i}>
-                <h3>{t(`pkg${i}Name`)}</h3>
-                <p className="lp-conc-price">
-                  <b>{t(`pkg${i}Price`)}</b>
-                  <small> {t(`pkg${i}Note`)}</small>
-                </p>
-                <p className="lp-conc-desc">{t(`pkg${i}Desc`)}</p>
-                <a className="lp-btn lp-btn-quiet" href="mailto:hello@runkilo.com">
-                  {t("ctaSales")}
-                </a>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

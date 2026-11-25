@@ -43,16 +43,15 @@ test("one-time products grant fixed credits", () => {
     agentCredits: 0,
     usageCredits: 1000,
   });
-  assert.deepEqual(creditDeltaForProduct("assistance"), {
-    agentCredits: 0,
-    usageCredits: 0,
-  });
-
   assert.equal(ONE_TIME_PRODUCTS.employee_pack.priceEur, 19);
   assert.equal(ONE_TIME_PRODUCTS.usage_pack.priceEur, 9);
-  assert.equal(ONE_TIME_PRODUCTS.assistance.priceEur, 49);
   assert.equal(ONE_TIME_PRODUCTS.employee_pack.kind, "credits");
-  assert.equal(ONE_TIME_PRODUCTS.assistance.kind, "assistance");
+  assert.equal(ONE_TIME_PRODUCTS.usage_pack.kind, "credits");
+});
+
+test("no concierge or sales-assistance product exists", () => {
+  assert.equal("business" in PLAN_DEFINITIONS, false);
+  assert.equal("assistance" in ONE_TIME_PRODUCTS, false);
 });
 
 test("unknown product keys throw before any credit movement", () => {
@@ -62,7 +61,7 @@ test("unknown product keys throw before any credit movement", () => {
 test("webhook product key resolution rejects non-strings and unknown values", () => {
   assert.equal(resolveProductKey({ productKey: "employee_pack" }), "employee_pack");
   assert.equal(resolveProductKey({ productKey: "usage_pack" }), "usage_pack");
-  assert.equal(resolveProductKey({ productKey: "assistance" }), "assistance");
+  assert.equal(resolveProductKey({ productKey: "assistance" }), null);
   assert.equal(resolveProductKey({ productKey: 42 }), null);
   assert.equal(resolveProductKey({ productKey: null }), null);
   assert.equal(resolveProductKey({ productKey: "bogus" }), null);

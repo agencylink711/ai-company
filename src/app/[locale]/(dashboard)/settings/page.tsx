@@ -119,12 +119,6 @@ export default async function SettingsPage({ searchParams }: Props) {
             </div>
           )}
 
-          {user.isSuperuser && (
-            <p className="text-muted-foreground border-t pt-4 text-sm">
-              Concierge (custom) plans are handled by sales — contact
-              hello@runkilo.com.
-            </p>
-          )}
         </CardContent>
       </Card>
     </main>

@@ -100,7 +100,6 @@ ${t("landing.templates.title")}. ${t("landing.templates.subtitle")}
 ${planLine("start")}
 ${planLine("pro")}
 ${planLine("scale")}
-- Concierge: custom pricing (packages: Kickstart one-time from €1,900; Concierge Managed from €990/month; Concierge Enterprise from €2,900/month)
 
 ## Skills catalog
 

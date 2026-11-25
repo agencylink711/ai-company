@@ -153,26 +153,6 @@
       "scaleF1": "Alles aus Pro",
       "scaleF3": "25 Fähigkeiten pro Mitarbeiter",
       "scaleF4": "Priority-Support",
-      "agencyName": "Concierge",
-      "agencyPrice": "Individuell",
-      "agencyF1": "Fertige Einrichtung in Ihrer Organisation",
-      "agencyF2": "Anpassung an Ihre bestehenden Systeme",
-      "agencyF3": "Fester Ansprechpartner & eigene Vorlagen",
-      "ctaSales": "Vertrieb kontaktieren",
-      "concTitle": "Concierge für Unternehmen, die sich alles abnehmen lassen",
-      "concSubtitle": "Unser Team baut, stimmt ab und betreibt Ihre KI-Firma. Sie wählen ein Paket, wir arbeiten.",
-      "pkg1Name": "Kickstart",
-      "pkg1Price": "ab 1.900 €",
-      "pkg1Note": "einmalig",
-      "pkg1Desc": "Wir bauen Ihre KI-Firma fertig auf: Organisation, Mitarbeiter, Tool-Verbindungen und erste Workflows, startklar in Tagen.",
-      "pkg2Name": "Concierge Managed",
-      "pkg2Price": "ab 990 €",
-      "pkg2Note": "/Monat",
-      "pkg2Desc": "Ein fester Ansprechpartner hält Ihr Team auf Stand: monatliche Anpassungen, neue Workflows und Priority-Support.",
-      "pkg3Name": "Concierge Enterprise",
-      "pkg3Price": "ab 2.900 €",
-      "pkg3Note": "/Monat",
-      "pkg3Desc": "Tiefe Integration in Ihre bestehenden Systeme, eigene Organisationsvorlagen, Setup-Tage mit Ihrem Team und SLA.",
       "creditsLine": "{agent} Mitarbeiter-Credits + {usage} Usage-Credits pro Monat"
     },
     "faq": {
@@ -207,7 +187,8 @@
       "rights": "© 2026 RunKilo. Alle Rechte vorbehalten.",
       "beta": "Öffentliche Beta",
       "impressum": "Impressum",
-      "privacy": "Datenschutz"
+      "privacy": "Datenschutz",
+      "withdrawal": "Widerruf"
     },
     "afterPayment": {
       "title": "Was nach Ihrer Zahlung passiert",
@@ -220,8 +201,7 @@
       "s3d": "RunKilo entwirft das Organigramm und stellt für jede Rolle einen Mitarbeiter ein.",
       "s4t": "Die erste Arbeit ist da",
       "s4d": "Ihre Mitarbeiter starten ihre geplanten Runs und schicken Ihnen Ergebnisse zur Prüfung."
-    },
-    "withdrawal": "Widerruf"
+    }
   },
   "dashboard": {
     "title": "Dashboard",

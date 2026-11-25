@@ -8,7 +8,7 @@ import { isPaidPlanKey, ONE_TIME_PRODUCTS, type PaidPlanKey } from "./pricing";
 
 const TOPUP_BANNER_THRESHOLD = 10;
 
-/** Accept only the three paid plan keys. `free`, `business` and junk return null. */
+/** Accept only the three paid plan keys. `free` and junk return null. */
 export function parseCheckoutPlan(value: string | undefined): PaidPlanKey | null {
   if (!value || !isPaidPlanKey(value)) return null;
   return value;
@@ -26,8 +26,8 @@ export function resolveProductKey(metadata: Record<string, unknown>): string | n
 }
 
 /**
- * Accept only one-time products that grant credits. `assistance` and unknown
- * keys are rejected before any Stripe session or database write happens.
+ * Accept only one-time products that grant credits. Unknown keys are rejected
+ * before any Stripe session or database write happens.
  */
 export function parseTopupProduct(value: string | undefined): string | null {
   if (!value || !Object.hasOwn(ONE_TIME_PRODUCTS, value)) return null;

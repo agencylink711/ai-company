@@ -63,7 +63,6 @@ export const PRICE_TO_PLAN: Record<string, string> = Object.fromEntries(
 const ONE_TIME_PRICE_ID_ENV: Record<string, string | undefined> = {
   employee_pack: process.env.STRIPE_PRICE_ID_EMPLOYEE_PACK,
   usage_pack: process.env.STRIPE_PRICE_ID_USAGE_PACK,
-  assistance: process.env.STRIPE_PRICE_ID_ASSISTANCE,
 };
 
 /** Stripe price ID → one-time product key, for webhook resolution. */

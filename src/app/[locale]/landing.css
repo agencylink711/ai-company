@@ -773,7 +773,7 @@
 }
 .landing .lp-price-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   align-items: stretch;
 }
@@ -852,65 +852,6 @@
     grid-template-columns: 1fr;
     max-width: 440px;
     margin: 0 auto;
-  }
-}
-
-/* Concierge packages */
-.landing .lp-conc-block {
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid var(--lp-hairline);
-}
-.landing .lp-conc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  align-items: stretch;
-}
-.landing .lp-conc-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border: 1px solid var(--lp-hairline);
-  background: var(--lp-paper, #faf9f6);
-  border-radius: 14px;
-  padding: 24px;
-}
-.landing .lp-conc-card h3 {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--lp-ink);
-  margin: 0;
-}
-.landing .lp-conc-price {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin: 0;
-}
-.landing .lp-conc-price b {
-  font-size: 22px;
-  font-weight: 650;
-  color: var(--lp-ink);
-}
-.landing .lp-conc-price small {
-  font-size: 14px;
-  color: var(--lp-ink-soft);
-}
-.landing .lp-conc-desc {
-  margin: 0 0 8px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--lp-ink-soft);
-  flex: 1;
-}
-.landing .lp-conc-card .lp-btn {
-  width: 100%;
-}
-@media (max-width: 900px) {
-  .landing .lp-conc-grid {
-    grid-template-columns: 1fr;
   }
 }
 

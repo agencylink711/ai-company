@@ -25,7 +25,7 @@ export type OneTimeProduct = {
   priceEur: number;
   agentCredits: number;
   usageCredits: number;
-  kind: "credits" | "assistance";
+  kind: "credits";
 };
 
 const UNLIMITED = Number.POSITIVE_INFINITY;
@@ -37,8 +37,8 @@ const UNLIMITED = Number.POSITIVE_INFINITY;
 export const STRIPE_PRODUCT_TAX_CODE = "txcd_10103001";
 
 /**
- * `free` and `business` stay in the catalog for existing users. Only the three
- * paid keys are offered in the public checkout funnel.
+ * `free` stays in the catalog for existing users. Only the three paid keys are
+ * offered in the public checkout funnel. There is no concierge or sales plan.
  */
 export const PLAN_DEFINITIONS: Record<string, PlanDefinition> = {
   free: {
@@ -81,16 +81,6 @@ export const PLAN_DEFINITIONS: Record<string, PlanDefinition> = {
     toolLimit: UNLIMITED,
     skillLimit: 25,
   },
-  business: {
-    key: "business",
-    name: "Concierge",
-    monthlyPriceEur: 0,
-    monthlyAgentCredits: 0,
-    monthlyUsageCredits: 0,
-    maxOrgs: UNLIMITED,
-    toolLimit: 10,
-    skillLimit: 25,
-  },
 };
 
 export const ONE_TIME_PRODUCTS: Record<string, OneTimeProduct> = {
@@ -107,13 +97,6 @@ export const ONE_TIME_PRODUCTS: Record<string, OneTimeProduct> = {
     agentCredits: 0,
     usageCredits: 1000,
     kind: "credits",
-  },
-  assistance: {
-    key: "assistance",
-    priceEur: 49,
-    agentCredits: 0,
-    usageCredits: 0,
-    kind: "assistance",
   },
 };
 

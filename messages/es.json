@@ -153,26 +153,6 @@
       "scaleF1": "Todo lo de Pro",
       "scaleF3": "25 aptitudes por empleado",
       "scaleF4": "Soporte prioritario",
-      "agencyName": "Concierge",
-      "agencyPrice": "A medida",
-      "agencyF1": "Configuración completa en tu organización",
-      "agencyF2": "Adaptación a tus sistemas existentes",
-      "agencyF3": "Gestor dedicado y plantillas personalizadas",
-      "ctaSales": "Contactar ventas",
-      "concTitle": "Concierge para empresas que lo quieren todo hecho",
-      "concSubtitle": "Nuestro equipo configura, ajusta y opera tu empresa de IA. Eliges un paquete, nosotros trabajamos.",
-      "pkg1Name": "Kickstart",
-      "pkg1Price": "desde 1.900 €",
-      "pkg1Note": "pago único",
-      "pkg1Desc": "Construimos tu empresa de IA por ti: organización, agentes, conexiones de herramientas y primeros flujos, lista en días.",
-      "pkg2Name": "Concierge Managed",
-      "pkg2Price": "desde 990 €",
-      "pkg2Note": "/mes",
-      "pkg2Desc": "Un gestor dedicado mantiene tu equipo afinado: ajustes mensuales, nuevos flujos y soporte prioritario.",
-      "pkg3Name": "Concierge Enterprise",
-      "pkg3Price": "desde 2.900 €",
-      "pkg3Note": "/mes",
-      "pkg3Desc": "Integración profunda con tus sistemas existentes, plantillas de organización personalizadas, jornadas de configuración con tu equipo y SLA.",
       "creditsLine": "{agent} créditos de empleado + {usage} créditos de uso al mes"
     },
     "faq": {
@@ -207,7 +187,8 @@
       "rights": "© 2026 RunKilo. Todos los derechos reservados.",
       "beta": "Beta pública",
       "impressum": "Aviso legal",
-      "privacy": "Política de privacidad"
+      "privacy": "Política de privacidad",
+      "withdrawal": "Desistimiento"
     },
     "afterPayment": {
       "title": "Qué ocurre después de pagar",
@@ -220,8 +201,7 @@
       "s3d": "RunKilo diseña el organigrama y contrata un empleado para cada rol.",
       "s4t": "Llega el primer trabajo",
       "s4d": "Tus empleados inician sus ejecuciones programadas y te envían resultados para revisar."
-    },
-    "withdrawal": "Desistimiento"
+    }
   },
   "dashboard": {
     "title": "Panel",

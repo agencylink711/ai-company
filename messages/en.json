@@ -153,26 +153,6 @@
       "scaleF1": "Everything in Pro",
       "scaleF3": "25 skills per employee",
       "scaleF4": "Priority support",
-      "agencyName": "Concierge",
-      "agencyPrice": "Custom",
-      "agencyF1": "Done-for-you setup in your organisation",
-      "agencyF2": "Adapted to your existing systems",
-      "agencyF3": "Dedicated account manager & custom templates",
-      "ctaSales": "Contact sales",
-      "concTitle": "Concierge for companies that want it done for them",
-      "concSubtitle": "Our team builds, tunes and runs your AI company. Pick a package, we do the work.",
-      "pkg1Name": "Kickstart",
-      "pkg1Price": "from €1,900",
-      "pkg1Note": "one-time",
-      "pkg1Desc": "We build your AI company for you: organisation, employees, tool connections and first workflows, ready in days.",
-      "pkg2Name": "Concierge Managed",
-      "pkg2Price": "from €990",
-      "pkg2Note": "/month",
-      "pkg2Desc": "A dedicated account manager keeps your team tuned: monthly adjustments, new workflows and priority support.",
-      "pkg3Name": "Concierge Enterprise",
-      "pkg3Price": "from €2,900",
-      "pkg3Note": "/month",
-      "pkg3Desc": "Deep integration with your existing systems, custom org templates, setup days with your staff and an SLA.",
       "creditsLine": "{agent} employee credits + {usage} usage credits per month"
     },
     "faq": {
@@ -207,7 +187,8 @@
       "rights": "© 2026 RunKilo. All rights reserved.",
       "beta": "Public beta",
       "impressum": "Impressum",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "withdrawal": "Withdrawal"
     },
     "afterPayment": {
       "title": "What happens after you pay",
@@ -220,8 +201,7 @@
       "s3d": "RunKilo designs the org chart and hires an employee for every role.",
       "s4t": "First work lands",
       "s4d": "Your employees start their scheduled runs and send you work to review."
-    },
-    "withdrawal": "Withdrawal"
+    }
   },
   "dashboard": {
     "title": "Dashboard",

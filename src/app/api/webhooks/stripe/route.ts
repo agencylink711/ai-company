@@ -3,9 +3,8 @@ import { revalidatePath } from "next/cache";
 import type Stripe from "stripe";
 import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { assistanceBookings, creditLedger, stripeEvents, users } from "@/db/schema";
+import { creditLedger, stripeEvents, users } from "@/db/schema";
 import { getStripe, PLANS, PRICE_TO_PLAN } from "@/lib/billing";
-import { notifyAssistanceBooking } from "@/lib/email";
 import { resolveProductKey } from "@/lib/checkout-policy";
 import { creditDeltaForProduct, ONE_TIME_PRODUCTS } from "@/lib/pricing";
 
@@ -146,46 +145,12 @@ export async function POST(req: Request) {
         const userId = typeof metadata.userId === "string" ? metadata.userId : null;
 
         if (session.mode === "payment") {
-          // Event ID was claimed before the switch, so both modes are deduped.
-          // The booking unique index is a second guard against a replay.
-          if (userId) {
-            // Sessions created here always carry productKey in metadata.
-            // `line_items` is absent from the unexpanded completed payload, so
-            // the metadata key is the only reliable product source.
-            const productKey = resolveProductKey(metadata);
-            if (productKey) {
-              const product = ONE_TIME_PRODUCTS[productKey];
-              if (product.kind === "credits") {
-                await applyOneTimeTopup(userId, productKey, event.id);
-              } else {
-                // One booking per event. The unique index and the event claim
-                // both guard against a replayed webhook creating a second row.
-                const [booking] = await db
-                  .insert(assistanceBookings)
-                  .values({
-                    userId,
-                    stripeEventId: event.id,
-                    status: "pending",
-                  })
-                  .onConflictDoNothing()
-                  .returning({ id: assistanceBookings.id });
-                if (booking) {
-                  const [client] = await db
-                    .select({ email: users.email, name: users.name, phone: users.phone })
-                    .from(users)
-                    .where(eq(users.id, userId))
-                    .limit(1);
-                  if (client) {
-                    await notifyAssistanceBooking({
-                      clientEmail: client.email,
-                      clientName: client.name,
-                      clientPhone: client.phone,
-                      eventId: event.id,
-                    });
-                  }
-                }
-              }
-            }
+          // Event ID was claimed before the switch, so replays are deduped.
+          // `line_items` is absent from the unexpanded completed payload, so
+          // the metadata key is the only reliable product source.
+          const productKey = resolveProductKey(metadata);
+          if (userId && productKey) {
+            await applyOneTimeTopup(userId, productKey, event.id);
           }
         } else {
           const planKey = metadata.planKey;

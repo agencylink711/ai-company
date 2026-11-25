@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   CircleDot,
   GitPullRequest,
-  LifeBuoy,
   ListChecks,
   PlayCircle,
   Users,
@@ -20,12 +19,10 @@ import { shouldShowTopupBanner } from "@/lib/checkout-policy";
 import { getDashboardData } from "@/lib/dashboard-service";
 import { ONE_TIME_PRODUCTS } from "@/lib/pricing";
 import { getOrCreateDashboardUser } from "@/lib/user-service";
-import { startAssistanceCheckout } from "../assistance/actions";
 import { startTopupCheckout } from "./actions";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ assistance?: string }>;
 };
 
 const STATUS_STYLES: Record<string, string> = {
@@ -47,14 +44,12 @@ function relTime(iso: string | null): string {
   return rtf.format(Math.round(mins / 1440), "day");
 }
 
-export default async function DashboardPage({ params, searchParams }: Props) {
+export default async function DashboardPage({ params }: Props) {
   const { locale } = await params;
-  const { assistance } = await searchParams;
   const data = await getDashboardData();
   const user = await getOrCreateDashboardUser();
   const t = await getTranslations("dashboard");
   const tc = await getTranslations("companies");
-  const ta = await getTranslations("assistance");
   const org = data.org;
 
   const showTopup =
@@ -128,13 +123,6 @@ export default async function DashboardPage({ params, searchParams }: Props) {
           )}
         </div>
       </header>
-
-      {assistance === "success" && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-          <p className="font-semibold">{ta("successTitle")}</p>
-          <p className="mt-1">{ta("successBody")}</p>
-        </div>
-      )}
 
       {showTopup && (
         <section className="flex flex-wrap items-center gap-4 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/40">
@@ -278,18 +266,6 @@ export default async function DashboardPage({ params, searchParams }: Props) {
         </>
       )}
 
-      <section className="rounded-xl border bg-card p-4 shadow-sm">
-        <form action={startAssistanceCheckout}>
-          <button
-            type="submit"
-            className="group flex w-full items-center gap-3 rounded-lg text-left text-sm font-medium focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <LifeBuoy className="size-4 text-primary" aria-hidden="true" />
-            {ta("book")}
-            <ArrowRight className="ml-auto size-4 text-slate-400 dark:text-slate-500 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </button>
-        </form>
-      </section>
     </main>
   );
 }
