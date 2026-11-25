@@ -1,10 +1,20 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/landing/legal-page";
 import { routing } from "@/i18n/routing";
 import { DATENSCHUTZ } from "@/lib/legal-content";
+import { legalMetadata } from "@/lib/legal-metadata";
 import "../landing.css";
+
+export function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  return params.then(({ locale }) => legalMetadata(DATENSCHUTZ, locale, "/datenschutz"));
+}
 
 export default async function DatenschutzPage({
   params,
