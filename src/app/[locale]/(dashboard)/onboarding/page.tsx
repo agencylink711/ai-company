@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
-import { getOrgTemplate } from "@/lib/templates-service";
+import { getOrgTemplates } from "@/lib/templates-service";
 
 export default async function OnboardingPage({
   searchParams,
@@ -10,7 +10,10 @@ export default async function OnboardingPage({
   const params = await searchParams;
   const slug = Array.isArray(params.template) ? params.template[0] : params.template;
   const org = Array.isArray(params.org) ? params.org[0] : params.org;
-  const template = await getOrgTemplate(slug ?? "");
+  const templates = await getOrgTemplates();
+  // A paying buyer arrives here with no template in the checkout success URL.
+  // Fall back to the first template so payment always leads to a hired team.
+  const template = (slug && templates.find((item) => item.slug === slug)) || templates[0] || null;
   const t = await getTranslations("onboarding");
 
   if (!template) {

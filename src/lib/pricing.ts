@@ -31,6 +31,12 @@ export type OneTimeProduct = {
 const UNLIMITED = Number.POSITIVE_INFINITY;
 
 /**
+ * Managed Payments requires a product tax code on every product, including
+ * inline `price_data` products created at checkout time. Software services.
+ */
+export const STRIPE_PRODUCT_TAX_CODE = "txcd_10103001";
+
+/**
  * `free` and `business` stay in the catalog for existing users. Only the three
  * paid keys are offered in the public checkout funnel.
  */

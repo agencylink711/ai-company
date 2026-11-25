@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { actionT } from "@/lib/action-i18n";
 import { getOrCreateStripeCustomer, getStripe } from "@/lib/billing";
 import { parseTopupProduct } from "@/lib/checkout-policy";
-import { ONE_TIME_PRODUCTS } from "@/lib/pricing";
+import { ONE_TIME_PRODUCTS, STRIPE_PRODUCT_TAX_CODE } from "@/lib/pricing";
 import { localePath, SITE_URL } from "@/lib/site-url";
 import { requireUserRow } from "@/lib/user-service";
 
@@ -35,7 +35,7 @@ export async function startTopupCheckout(productKey: string): Promise<void> {
         price_data: {
           currency: "eur",
           unit_amount: Math.round(product.priceEur * 100),
-          product_data: { name: t(`products.${key}`) },
+          product_data: { name: t(`products.${key}`), tax_code: STRIPE_PRODUCT_TAX_CODE },
         },
         quantity: 1,
       },

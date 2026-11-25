@@ -220,7 +220,8 @@
       "s3d": "RunKilo conçoit l'organigramme et recrute un employé pour chaque rôle.",
       "s4t": "Premiers résultats",
       "s4d": "Vos employés lancent leurs exécutions planifiées et vous envoient des résultats à examiner."
-    }
+    },
+    "withdrawal": "Rétractation"
   },
   "dashboard": {
     "title": "Tableau de bord",

@@ -65,7 +65,7 @@ export function SiteFooter() {
           </div>
           <div className="lp-footer-col">
             <b>{t("contact")}</b>
-            <a href="mailto:hello@acr.dev">hello@acr.dev</a>
+            <a href="mailto:hello@runkilo.com">hello@runkilo.com</a>
           </div>
         </div>
         <div className="lp-footer-legal">
@@ -73,6 +73,7 @@ export function SiteFooter() {
           <span>{t("beta")}</span>
           <Link href="/impressum">{t("impressum")}</Link>
           <Link href="/datenschutz">{t("privacy")}</Link>
+          <Link href="/widerruf">{t("withdrawal")}</Link>
         </div>
       </div>
     </footer>

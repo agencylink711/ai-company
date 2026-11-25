@@ -220,7 +220,8 @@
       "s3d": "RunKilo diseña el organigrama y contrata un empleado para cada rol.",
       "s4t": "Llega el primer trabajo",
       "s4d": "Tus empleados inician sus ejecuciones programadas y te envían resultados para revisar."
-    }
+    },
+    "withdrawal": "Desistimiento"
   },
   "dashboard": {
     "title": "Panel",

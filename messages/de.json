@@ -220,7 +220,8 @@
       "s3d": "RunKilo entwirft das Organigramm und stellt für jede Rolle einen Mitarbeiter ein.",
       "s4t": "Die erste Arbeit ist da",
       "s4d": "Ihre Mitarbeiter starten ihre geplanten Runs und schicken Ihnen Ergebnisse zur Prüfung."
-    }
+    },
+    "withdrawal": "Widerruf"
   },
   "dashboard": {
     "title": "Dashboard",

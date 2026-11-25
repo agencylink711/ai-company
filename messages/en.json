@@ -220,7 +220,8 @@
       "s3d": "RunKilo designs the org chart and hires an employee for every role.",
       "s4t": "First work lands",
       "s4d": "Your employees start their scheduled runs and send you work to review."
-    }
+    },
+    "withdrawal": "Withdrawal"
   },
   "dashboard": {
     "title": "Dashboard",
