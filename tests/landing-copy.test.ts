@@ -50,6 +50,11 @@ test("CRO landing copy is present in every locale", () => {
     assert.ok(landing.pricing.guidance.length > 20, `${locale}: pricing guidance`);
     assert.ok(landing.templates.showAll.length > 0, `${locale}: templates link`);
     assert.ok(landing.sticky.length > 0, `${locale}: sticky CTA note`);
+    assert.ok(landing.hero.flowTitleA3.length > 10, `${locale}: flow title`);
+    assert.ok(landing.hero.flowSubA3.length > 20, `${locale}: flow sub`);
+    assert.ok(landing.hero.flowProblemLabel.length > 0, `${locale}: problem label`);
+    assert.ok(landing.hero.flowSolutionLabel.length > 0, `${locale}: employee label`);
+    assert.ok(landing.hero.match3.length > 20, `${locale}: sales rep line`);
     for (const n of [6, 7, 8]) {
       assert.ok(landing.faq[`q${n}`].length > 10, `${locale}: faq q${n}`);
       assert.ok(landing.faq[`a${n}`].length > 30, `${locale}: faq a${n}`);

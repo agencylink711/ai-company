@@ -1232,3 +1232,238 @@
 .landing .lp-skip:focus-visible {
   transform: translateY(0);
 }
+
+/* Three comparison treatments for the problem-to-work flow. */
+.landing .lp-flow-head { margin-bottom: 14px; }
+.landing .lp-flow-kicker {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--lp-accent-tint);
+  color: var(--lp-accent, #17604a);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.landing .lp-flow-heading {
+  margin: 10px 0 4px;
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--lp-ink);
+}
+.landing .lp-flow-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--lp-ink-soft);
+}
+
+.landing .lp-flow-b .lp-flow-row {
+  grid-template-columns: 28px minmax(0, 1fr) 34px minmax(0, 1fr);
+  gap: 10px;
+}
+.landing .lp-flow-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lp-accent, #17604a);
+  font-variant-numeric: tabular-nums;
+}
+.landing .lp-flow-arrow {
+  font-size: 16px;
+  color: var(--lp-accent, #17604a);
+  animation: lp-arrow-sweep 2.2s ease-in-out infinite;
+}
+.landing .lp-flow-b .lp-flow-role {
+  border-left: 2px solid var(--lp-accent, #17604a);
+  padding-left: 12px;
+}
+.landing .lp-flow-b .lp-flow-role small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-accent, #17604a);
+}
+@keyframes lp-arrow-sweep {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(5px); opacity: 1; }
+}
+
+.landing .lp-flow-c .lp-flow-row {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  position: relative;
+  padding-bottom: 18px;
+}
+.landing .lp-flow-badge {
+  padding: 4px 8px;
+  border: 1px solid var(--lp-hairline);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lp-accent, #17604a);
+  white-space: nowrap;
+}
+.landing .lp-flow-progress {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--lp-hairline);
+  overflow: hidden;
+}
+.landing .lp-flow-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lp-accent, #17604a);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: lp-flow-fill 2.6s ease-in-out infinite;
+}
+@keyframes lp-flow-fill {
+  0% { transform: scaleX(0); opacity: 0.2; }
+  55% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.landing .lp-flow-row:nth-child(2) .lp-flow-progress::after { animation-delay: 0.6s; }
+.landing .lp-flow-row:nth-child(3) .lp-flow-progress::after { animation-delay: 1.2s; }
+@media (max-width: 520px) {
+  .landing .lp-flow-b .lp-flow-row { grid-template-columns: 22px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 6px; }
+  .landing .lp-flow-c .lp-flow-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
+  .landing .lp-flow-badge { font-size: 9px; padding: 3px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .lp-flow-arrow { animation: none; opacity: 1; }
+  .landing .lp-flow-progress::after { animation: none; transform: scaleX(1); opacity: 1; }
+}
+
+/* Improved Option A: explicit Problem → Solution, pain-first animation. */
+.landing .lp-flow-improved .lp-flow-row {
+  --lp-track: 84px;
+  grid-template-columns: minmax(0, 1fr) var(--lp-track) minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+}
+.landing .lp-flow-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.landing .lp-flow-pain {
+  background: rgb(176 64 40 / 6%);
+  border: 1px solid rgb(176 64 40 / 14%);
+  animation: lp-pain-pulse 2.6s ease-in-out infinite;
+}
+.landing .lp-flow-fix {
+  background: var(--lp-accent-tint);
+  border: 1px solid rgb(23 96 74 / 18%);
+  animation: lp-fix-in 0.5s ease-out both;
+}
+.landing .lp-flow-improved-row:nth-child(2) .lp-flow-fix { animation-delay: 0.18s; }
+.landing .lp-flow-improved-row:nth-child(3) .lp-flow-fix { animation-delay: 0.36s; }
+.landing .lp-flow-tag {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.landing .lp-flow-pain .lp-flow-tag { color: #a44028; }
+.landing .lp-flow-fix .lp-flow-tag { color: var(--lp-accent, #17604a); }
+.landing .lp-flow-text {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--lp-ink);
+}
+.landing .lp-flow-fix .lp-flow-text { font-weight: 650; }
+@keyframes lp-pain-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+@keyframes lp-fix-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 520px) {
+  .landing .lp-flow-improved .lp-flow-row { --lp-track: 44px; gap: 6px; padding: 8px; }
+  .landing .lp-flow-side { padding: 8px; }
+  .landing .lp-flow-text { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .lp-flow-pain,
+  .landing .lp-flow-fix { animation: none; opacity: 1; transform: none; }
+}
+
+/* A2: problem slips back, employee box compresses and a light sweep passes. */
+.landing .lp-flow-a2 .lp-flow-row {
+  position: relative;
+  overflow: hidden;
+}
+.landing .lp-flow-a2 .lp-flow-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(23 96 74 / 9%), transparent);
+  transform: translateX(-100%);
+  animation: lp-a2-sheen 2.8s ease-in-out infinite;
+}
+.landing .lp-flow-a2 .lp-flow-pain { animation: lp-a2-pain 2.8s ease-in-out infinite; }
+.landing .lp-flow-a2 .lp-flow-fix { animation: lp-a2-fix 2.8s ease-in-out infinite; }
+.landing .lp-flow-a2 .lp-flow-row:nth-child(2)::after,
+.landing .lp-flow-a2 .lp-flow-row:nth-child(2) .lp-flow-pain,
+.landing .lp-flow-a2 .lp-flow-row:nth-child(2) .lp-flow-fix { animation-delay: 0.5s; }
+.landing .lp-flow-a2 .lp-flow-row:nth-child(3)::after,
+.landing .lp-flow-a2 .lp-flow-row:nth-child(3) .lp-flow-pain,
+.landing .lp-flow-a2 .lp-flow-row:nth-child(3) .lp-flow-fix { animation-delay: 1s; }
+@keyframes lp-a2-pain {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(-6px); opacity: 0.72; }
+  60% { transform: translateX(0); opacity: 1; }
+}
+@keyframes lp-a2-fix {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(0.96); }
+  60% { transform: scale(1); }
+}
+@keyframes lp-a2-sheen {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+
+/* A3: problem lifts and settles, employee box pops in with a slight tilt. */
+.landing .lp-flow-a3 .lp-flow-pain { animation: lp-a3-pain 4.4s ease-in-out infinite; }
+.landing .lp-flow-a3 .lp-flow-fix { animation: lp-a3-fix 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.landing .lp-flow-a3 .lp-flow-dot { animation-duration: 3.4s; }
+.landing .lp-flow-a3 .lp-flow-row:nth-child(2) .lp-flow-pain,
+.landing .lp-flow-a3 .lp-flow-row:nth-child(2) .lp-flow-fix { animation-delay: 0.8s; }
+.landing .lp-flow-a3 .lp-flow-row:nth-child(3) .lp-flow-pain,
+.landing .lp-flow-a3 .lp-flow-row:nth-child(3) .lp-flow-fix { animation-delay: 1.6s; }
+@keyframes lp-a3-pain {
+  0%, 100% { transform: translateY(0); }
+  38% { transform: translateY(-2px); }
+  58% { transform: translateY(1px); }
+}
+@keyframes lp-a3-fix {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  42% { transform: translateY(3px) rotate(-0.4deg); opacity: 0.8; }
+  60% { transform: translateY(-1px) rotate(0.2deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .lp-flow-a2 .lp-flow-row::after { animation: none; opacity: 0; }
+  .landing .lp-flow-a2 .lp-flow-pain,
+  .landing .lp-flow-a2 .lp-flow-fix,
+  .landing .lp-flow-a3 .lp-flow-pain,
+  .landing .lp-flow-a3 .lp-flow-fix { animation: none; opacity: 1; transform: none; }
+}

@@ -76,8 +76,11 @@
       "pain2": "No time to turn numbers into a report",
       "match2": "Data Analyst writes the briefing",
       "pain3": "Leads go cold before anyone follows up",
-      "match3": "Sales Rep drafts the follow-up",
-      "flowTitle": "Problems in. Work out."
+      "match3": "Sales Rep drafts the follow-up and follows up",
+      "flowTitleA3": "Feel the pain. Watch it get assigned.",
+      "flowSubA3": "The work you keep putting off goes to the employee who owns it.",
+      "flowProblemLabel": "Problem",
+      "flowSolutionLabel": "Your new Employee"
     },
     "preview": {
       "ariaLabel": "Preview of the RunKilo dashboard showing an AI team overview",

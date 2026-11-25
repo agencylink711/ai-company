@@ -76,8 +76,11 @@
       "pain2": "No hay tiempo para convertir los datos en un informe",
       "match2": "El analista de datos escribe el informe",
       "pain3": "Los clientes potenciales se enfrían antes del seguimiento",
-      "match3": "El comercial prepara el seguimiento",
-      "flowTitle": "Entra el problema. Sale el trabajo."
+      "match3": "El comercial prepara el seguimiento y vuelve a contactar",
+      "flowTitleA3": "Siente el problema. Míralo asignarse.",
+      "flowSubA3": "El trabajo que siempre dejas para después va al empleado que lo gestiona.",
+      "flowProblemLabel": "Problema",
+      "flowSolutionLabel": "Tu nuevo empleado"
     },
     "preview": {
       "ariaLabel": "Vista previa del panel de RunKilo con un resumen del equipo de IA",
