@@ -30,7 +30,11 @@
     "body": "Stripe charges your card securely. After payment, we build your AI company.",
     "submit": "Continue to payment",
     "back": "Back to pricing",
-    "perMonth": " /month"
+    "perMonth": " /month",
+    "emailLabel": "Email for your receipt and account",
+    "emailPlaceholder": "you@company.com",
+    "emailError": "Enter a valid email address. The owner email cannot be used for a paid plan.",
+    "guestNote": "No account needed now. Sign in with this email after payment to access your team."
   },
   "assistance": {
     "productName": "RunKilo assistance",
@@ -55,7 +59,10 @@
       "signIn": "Sign in",
       "openDashboard": "Open dashboard",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "skip": "Skip to content",
+      "mainLabel": "Main",
+      "mobileLabel": "Mobile"
     },
     "hero": {
       "badge": "Now in public beta",

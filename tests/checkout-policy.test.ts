@@ -6,6 +6,7 @@ import en from "../messages/en.json";
 import es from "../messages/es.json";
 import fr from "../messages/fr.json";
 import {
+  normalizeCheckoutEmail,
   parseCheckoutPlan,
   parseTopupProduct,
   shouldShowTopupBanner,
@@ -32,6 +33,16 @@ test("parseTopupProduct accepts only one-time credit products", () => {
   assert.equal(parseTopupProduct(undefined), null);
 });
 
+test("guest checkout email is normalised and validated", () => {
+  assert.equal(normalizeCheckoutEmail("  Buyer@Example.COM "), "buyer@example.com");
+  assert.equal(normalizeCheckoutEmail("buyer@example.com"), "buyer@example.com");
+  assert.equal(normalizeCheckoutEmail("not-an-email"), null);
+  assert.equal(normalizeCheckoutEmail("buyer@example"), null);
+  assert.equal(normalizeCheckoutEmail(""), null);
+  assert.equal(normalizeCheckoutEmail(undefined), null);
+  assert.equal(normalizeCheckoutEmail(42), null);
+});
+
 test("top-up banner shows only for low-credit non-superusers", () => {
   assert.equal(shouldShowTopupBanner(0, false), true);
   assert.equal(shouldShowTopupBanner(9, false), true);
@@ -39,6 +50,15 @@ test("top-up banner shows only for low-credit non-superusers", () => {
   assert.equal(shouldShowTopupBanner(200, false), false);
   assert.equal(shouldShowTopupBanner(0, true), false);
   assert.equal(shouldShowTopupBanner(9, true), false);
+});
+
+test("guest checkout copy exists in every locale", () => {
+  const messages = { en, fr, es, de };
+  for (const [locale, catalog] of Object.entries(messages)) {
+    for (const key of ["emailLabel", "emailPlaceholder", "emailError", "guestNote"]) {
+      assert.ok((catalog.checkout as Record<string, string>)[key], `${locale}: checkout.${key}`);
+    }
+  }
 });
 
 test("plan prices exist only in the charged catalog, never in locale copy", () => {

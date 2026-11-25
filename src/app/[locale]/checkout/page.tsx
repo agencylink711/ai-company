@@ -1,7 +1,10 @@
 import { useTranslations, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { auth } from "@clerk/nextjs/server";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { parseCheckoutPlan } from "@/lib/checkout-policy";
@@ -10,17 +13,17 @@ import { createCheckoutSession } from "./actions";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ plan?: string }>;
+  searchParams: Promise<{ plan?: string; error?: string }>;
 };
 
 /**
  * GET renders only a confirmation form. Stripe session and customer creation
  * happens in the POST server action, so prefetch and crawlers are inert.
- * Protected by proxy: Clerk signs anonymous visitors in, then returns here.
+ * Guests pay with an email and sign in after payment, before onboarding.
  */
 export default async function CheckoutPage({ params, searchParams }: Props) {
   const { locale } = await params;
-  const { plan: rawPlan } = await searchParams;
+  const { plan: rawPlan, error } = await searchParams;
 
   if (!hasLocale(routing.locales, locale)) notFound();
 
@@ -28,10 +31,21 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
   if (!plan) throw new Error(`Unknown checkout plan: ${rawPlan ?? ""}`);
 
   setRequestLocale(locale);
-  return <CheckoutConfirmation locale={locale} plan={plan} />;
+  const { userId } = await auth();
+  return <CheckoutConfirmation locale={locale} plan={plan} guest={!userId} error={error} />;
 }
 
-function CheckoutConfirmation({ locale, plan }: { locale: string; plan: PaidPlanKey }) {
+function CheckoutConfirmation({
+  locale,
+  plan,
+  guest,
+  error,
+}: {
+  locale: string;
+  plan: PaidPlanKey;
+  guest: boolean;
+  error?: string;
+}) {
   const t = useTranslations("checkout");
   const definition = PLAN_DEFINITIONS[plan];
   const price = new Intl.NumberFormat(locale, {
@@ -51,7 +65,29 @@ function CheckoutConfirmation({ locale, plan }: { locale: string; plan: PaidPlan
         </p>
         <p className="text-muted-foreground text-sm">{t("body")}</p>
       </div>
-      <form action={startSession}>
+      <form action={startSession} className="space-y-4">
+        {guest && (
+          <div className="space-y-1.5">
+            <Label htmlFor="checkout-email">{t("emailLabel")}</Label>
+            <Input
+              id="checkout-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              spellCheck={false}
+              required
+              placeholder={`${t("emailPlaceholder")}…`}
+              aria-invalid={error === "email"}
+              aria-describedby={error === "email" ? "checkout-email-error" : undefined}
+            />
+            {error === "email" && (
+              <p id="checkout-email-error" role="alert" className="text-sm text-destructive">
+                {t("emailError")}
+              </p>
+            )}
+            <p className="text-muted-foreground text-xs">{t("guestNote")}</p>
+          </div>
+        )}
         <Button type="submit" className="w-full">
           {t("submit")}
         </Button>

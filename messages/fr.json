@@ -30,7 +30,11 @@
     "body": "Stripe débite votre carte en toute sécurité. Après le paiement, nous créons votre entreprise IA.",
     "submit": "Continuer vers le paiement",
     "back": "Retour aux tarifs",
-    "perMonth": " /mois"
+    "perMonth": " /mois",
+    "emailLabel": "Email pour votre reçu et votre compte",
+    "emailPlaceholder": "vous@entreprise.fr",
+    "emailError": "Saisissez une adresse email valide. L'adresse du propriétaire ne peut pas être utilisée pour une offre payante.",
+    "guestNote": "Aucun compte nécessaire maintenant. Connectez-vous avec cet email après le paiement pour accéder à votre équipe."
   },
   "assistance": {
     "productName": "Assistance RunKilo",
@@ -55,7 +59,10 @@
       "signIn": "Se connecter",
       "openDashboard": "Ouvrir le tableau de bord",
       "openMenu": "Ouvrir le menu",
-      "closeMenu": "Fermer le menu"
+      "closeMenu": "Fermer le menu",
+      "skip": "Aller au contenu",
+      "mainLabel": "Principal",
+      "mobileLabel": "Mobile"
     },
     "hero": {
       "badge": "Bêta publique",

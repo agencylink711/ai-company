@@ -11,7 +11,7 @@ const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const localePrefixPattern = new RegExp(`^/(${locales.join("|")})(?:/|$)`);
 
 const isProtectedRoute = createRouteMatcher([
-  "/:locale(en|fr|es|de)/(dashboard|companies|agents|runs|integrations|templates|settings|profile|org|checkout)(/.*)?",
+  "/:locale(en|fr|es|de)/(dashboard|companies|agents|runs|integrations|templates|settings|profile|org)(/.*)?",
 ]);
 
 const cookieOptions = {

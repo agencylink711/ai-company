@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
@@ -26,7 +27,7 @@ function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-function isSuperuserEmail(email: string): boolean {
+export function isSuperuserEmail(email: string): boolean {
   return SUPERUSER_EMAILS.has(normalizeEmail(email));
 }
 
@@ -113,6 +114,41 @@ export async function requireUserRow(): Promise<User> {
     [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") || null;
 
   return resolveUserRow(clerkId, email, name);
+}
+
+/**
+ * Provision the users row for a guest who pays before signing in.
+ * The placeholder Clerk ID is claimed by resolveUserRow when the buyer later
+ * signs in with the same email, so credits, orgs and runs stay on one row.
+ */
+export async function getOrCreateGuestUser(email: string): Promise<User> {
+  const normalized = normalizeEmail(email);
+  const [existing] = await db
+    .select()
+    .from(users)
+    .where(sql`lower(${users.email}) = ${normalized}`)
+    .limit(1);
+  if (existing) return existing;
+
+  const [inserted] = await db
+    .insert(users)
+    .values({
+      clerkId: `guest_${randomUUID()}`,
+      email: normalized,
+      name: null,
+      isSuperuser: isSuperuserEmail(normalized),
+    })
+    .onConflictDoNothing()
+    .returning();
+  if (inserted) return inserted;
+
+  const [raced] = await db
+    .select()
+    .from(users)
+    .where(sql`lower(${users.email}) = ${normalized}`)
+    .limit(1);
+  if (!raced) throw new Error("Failed to provision guest user row");
+  return raced;
 }
 
 export async function getOrCreateDashboardUser(): Promise<DashboardUser> {

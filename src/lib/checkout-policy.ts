@@ -7,6 +7,15 @@
 import { isPaidPlanKey, ONE_TIME_PRODUCTS, type PaidPlanKey } from "./pricing";
 
 const TOPUP_BANNER_THRESHOLD = 10;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Normalise a guest checkout email. Returns null for anything unusable. */
+export function normalizeCheckoutEmail(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const email = value.trim().toLowerCase();
+  if (email.length > 254 || !EMAIL_PATTERN.test(email)) return null;
+  return email;
+}
 
 /** Accept only the three paid plan keys. `free` and junk return null. */
 export function parseCheckoutPlan(value: string | undefined): PaidPlanKey | null {

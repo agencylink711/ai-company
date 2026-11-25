@@ -30,7 +30,11 @@
     "body": "Stripe belastet Ihre Karte sicher. Nach der Zahlung bauen wir Ihre KI-Firma auf.",
     "submit": "Weiter zur Zahlung",
     "back": "Zurück zu den Preisen",
-    "perMonth": " /Monat"
+    "perMonth": " /Monat",
+    "emailLabel": "E-Mail für Rechnung und Konto",
+    "emailPlaceholder": "du@firma.de",
+    "emailError": "Bitte gib eine gültige E-Mail-Adresse ein. Die Inhaberadresse kann nicht für einen bezahlten Plan genutzt werden.",
+    "guestNote": "Jetzt kein Konto nötig. Melde dich nach der Zahlung mit dieser E-Mail an, um auf dein Team zuzugreifen."
   },
   "assistance": {
     "productName": "RunKilo Unterstützung",
@@ -55,7 +59,10 @@
       "signIn": "Anmelden",
       "openDashboard": "Dashboard öffnen",
       "openMenu": "Menü öffnen",
-      "closeMenu": "Menü schließen"
+      "closeMenu": "Menü schließen",
+      "skip": "Zum Inhalt springen",
+      "mainLabel": "Haupt",
+      "mobileLabel": "Mobil"
     },
     "hero": {
       "badge": "Jetzt in der öffentlichen Beta",

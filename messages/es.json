@@ -30,7 +30,11 @@
     "body": "Stripe cobra tu tarjeta de forma segura. Después del pago, creamos tu empresa de IA.",
     "submit": "Continuar al pago",
     "back": "Volver a los precios",
-    "perMonth": " /mes"
+    "perMonth": " /mes",
+    "emailLabel": "Correo para tu recibo y cuenta",
+    "emailPlaceholder": "tu@empresa.es",
+    "emailError": "Introduce un correo válido. El correo del propietario no puede usarse para un plan de pago.",
+    "guestNote": "Ahora no necesitas cuenta. Inicia sesión con este correo tras el pago para acceder a tu equipo."
   },
   "assistance": {
     "productName": "Asistencia RunKilo",
@@ -55,7 +59,10 @@
       "signIn": "Iniciar sesión",
       "openDashboard": "Abrir panel",
       "openMenu": "Abrir menú",
-      "closeMenu": "Cerrar menú"
+      "closeMenu": "Cerrar menú",
+      "skip": "Ir al contenido",
+      "mainLabel": "Principal",
+      "mobileLabel": "Móvil"
     },
     "hero": {
       "badge": "Beta pública",

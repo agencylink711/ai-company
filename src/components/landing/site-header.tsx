@@ -17,7 +17,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
   return (
     <header className="lp-header">
       <div className="lp-wrap lp-header-inner">
-        <a className="lp-logo" href="#" title="RunKilo, AI Company Runner">
+        <a className="lp-logo" href="#" title="RunKilo, AI Company Runner" translate="no">
           <span className="lp-logo-mark" aria-hidden="true">
             <img src="/brand/runkilo-icon-mark.png" alt="" width={18} height={18} />
           </span>
@@ -27,7 +27,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           </span>
         </a>
 
-        <nav className="lp-nav" aria-label="Main">
+        <nav className="lp-nav" aria-label={t("mainLabel")}>
           {items.map((item) => (
             <a key={item.href} href={item.href}>
               {item.label}
@@ -63,7 +63,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </div>
       </div>
 
-      <nav id="lp-mobile-nav" className={open ? "lp-mobile-nav open" : "lp-mobile-nav"} aria-label="Mobile">
+      <nav id="lp-mobile-nav" className={open ? "lp-mobile-nav open" : "lp-mobile-nav"} aria-label={t("mobileLabel")}>
         {items.map((item) => (
           <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
             {item.label}

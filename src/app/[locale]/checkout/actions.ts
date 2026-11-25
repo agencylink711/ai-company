@@ -2,22 +2,30 @@
 
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
+import { auth } from "@clerk/nextjs/server";
 import {
   getOrCreateStripeCustomer,
   getStripe,
   PLANS,
 } from "@/lib/billing";
-import { parseCheckoutPlan } from "@/lib/checkout-policy";
+import { normalizeCheckoutEmail, parseCheckoutPlan } from "@/lib/checkout-policy";
 import { localePath, SITE_URL } from "@/lib/site-url";
-import { requireUserRow } from "@/lib/user-service";
+import {
+  getOrCreateGuestUser,
+  isSuperuserEmail,
+  requireUserRow,
+} from "@/lib/user-service";
 
 /**
  * POST-only. Next.js server actions run on POST, so prefetching the checkout
  * GET route or a crawler visiting it cannot create a Stripe session or
- * customer. The plan key is bound on the server by the form; all prices and
- * grants still come from the server-side `PLANS` catalog.
+ * customer. Signed-in buyers use their Clerk identity; guests pay with an
+ * email address and claim the same user row when they sign in afterwards.
  */
-export async function createCheckoutSession(plan: string): Promise<void> {
+export async function createCheckoutSession(
+  plan: string,
+  formData: FormData,
+): Promise<void> {
   const planKey = parseCheckoutPlan(plan);
   if (!planKey) throw new Error(`Unknown checkout plan: ${plan}`);
 
@@ -25,9 +33,19 @@ export async function createCheckoutSession(plan: string): Promise<void> {
   if (!priceId) throw new Error(`Stripe price is not configured for plan: ${planKey}`);
 
   const cookieLocale = (await cookies()).get("NEXT_LOCALE")?.value ?? "en";
-  const userRow = await requireUserRow();
-  // Founders already have unlimited credits. Never create a chargeable session.
-  if (userRow.isSuperuser) redirect(localePath(cookieLocale, "/settings"));
+  const checkoutPath = `${localePath(cookieLocale, "/checkout")}?plan=${planKey}`;
+  const signedIn = Boolean((await auth()).userId);
+
+  let userRow;
+  if (signedIn) {
+    userRow = await requireUserRow();
+    // Founders already have unlimited credits. Never create a chargeable session.
+    if (userRow.isSuperuser) redirect(localePath(cookieLocale, "/settings"));
+  } else {
+    const email = normalizeCheckoutEmail(formData.get("email"));
+    if (!email || isSuperuserEmail(email)) redirect(`${checkoutPath}&error=email`);
+    userRow = await getOrCreateGuestUser(email);
+  }
 
   const customerId = await getOrCreateStripeCustomer(userRow);
   const returnPath = localePath(cookieLocale);

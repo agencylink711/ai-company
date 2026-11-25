@@ -1,7 +1,7 @@
 "use client";
 
-import { Show, SignInButton } from "@clerk/nextjs";
-import { useLocale, useTranslations } from "next-intl";
+import { Show } from "@clerk/nextjs";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PaidPlanKey } from "@/lib/pricing";
 
@@ -13,18 +13,16 @@ export function BuildCta({
   plan?: PaidPlanKey;
 }) {
   const t = useTranslations("landing");
-  const locale = useLocale();
   const label = t("ctaBuild");
-  const checkoutPath = `/${locale}/checkout?plan=${plan}`;
+  // next-intl Link adds the active locale prefix itself.
+  const checkoutPath = `/checkout?plan=${plan}`;
 
   return (
     <>
       <Show when="signed-out">
-        <SignInButton mode="modal" forceRedirectUrl={checkoutPath}>
-          <button type="button" className={className}>
-            {label}
-          </button>
-        </SignInButton>
+        <Link href={checkoutPath} className={className}>
+          {label}
+        </Link>
       </Show>
       <Show when="signed-in">
         <Link href={`/checkout?plan=${plan}`} className={className}>

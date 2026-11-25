@@ -33,8 +33,11 @@ function HomeContent({ locale }: { locale: string }) {
 
   return (
     <div className="landing min-h-svh">
+      <a className="lp-skip" href="#main-content">
+        {t("skip")}
+      </a>
       <SiteHeader items={NAV_ITEMS(t)} />
-      <main>
+      <main id="main-content">
         <Hero />
         <StatsBand />
         <HowItWorks />
