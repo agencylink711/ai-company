@@ -1234,7 +1234,11 @@
 }
 
 /* Three comparison treatments for the problem-to-work flow. */
-.landing .lp-flow-head { margin-bottom: 14px; }
+.landing .lp-flow-head {
+  margin: 0 auto 14px;
+  max-width: 640px;
+  text-align: center;
+}
 .landing .lp-flow-kicker {
   display: inline-block;
   padding: 4px 9px;
@@ -1361,8 +1365,8 @@
   border-radius: 10px;
 }
 .landing .lp-flow-pain {
-  background: rgb(176 64 40 / 6%);
-  border: 1px solid rgb(176 64 40 / 14%);
+  background: var(--lp-paper);
+  border: 1px dashed var(--lp-hairline);
   animation: lp-pain-pulse 2.6s ease-in-out infinite;
 }
 .landing .lp-flow-fix {
@@ -1378,7 +1382,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.landing .lp-flow-pain .lp-flow-tag { color: #a44028; }
+.landing .lp-flow-pain .lp-flow-tag { color: var(--lp-muted); }
 .landing .lp-flow-fix .lp-flow-tag { color: var(--lp-accent, #17604a); }
 .landing .lp-flow-text {
   font-size: 13px;
