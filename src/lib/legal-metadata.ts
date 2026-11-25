@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { LegalDocument } from "@/lib/legal-content";
+import { legalUi, type LegalDocument } from "@/lib/legal-content";
 import { SITE_LOCALES, SITE_URL, localePath } from "@/lib/site-url";
 
 /**
@@ -13,7 +13,7 @@ export function legalMetadata(
 ): Metadata {
   return {
     title: document.title,
-    description: `RunKilo ${document.title}. RunKilo befindet sich in Gründung und im Testbetrieb.`,
+    description: `RunKilo ${document.title}. ${legalUi(locale).status}.`,
     alternates: {
       canonical: SITE_URL + localePath(locale, path),
       languages: Object.fromEntries(

@@ -4,16 +4,20 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/landing/legal-page";
 import { routing } from "@/i18n/routing";
-import { IMPRESSUM } from "@/lib/legal-content";
+import { getLegalDocument } from "@/lib/legal-content";
 import { legalMetadata } from "@/lib/legal-metadata";
 import "../landing.css";
+
+const PATH = "/impressum";
 
 export function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  return params.then(({ locale }) => legalMetadata(IMPRESSUM, locale, "/impressum"));
+  return params.then(({ locale }) =>
+    legalMetadata(getLegalDocument(locale, "impressum"), locale, PATH),
+  );
 }
 
 export default async function ImpressumPage({
@@ -24,5 +28,5 @@ export default async function ImpressumPage({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  return <LegalPage document={IMPRESSUM} />;
+  return <LegalPage document={getLegalDocument(locale, "impressum")} locale={locale} path={PATH} />;
 }
