@@ -281,40 +281,99 @@
   font-size: 14px;
   color: var(--lp-muted);
 }
-.landing .lp-pain {
+/* Hero flow: problem becomes assigned work. CSS-only, compositor-friendly. */
+.landing .lp-flow {
   margin: 0 auto 32px;
-  max-width: 620px;
+  max-width: 640px;
   text-align: left;
-  border: 1px solid var(--lp-hairline);
-  border-radius: 14px;
-  background: var(--lp-surface);
-  padding: 14px 20px;
 }
-.landing .lp-pain-title {
+.landing .lp-flow-title {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lp-muted);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
-.landing .lp-pain-list {
+.landing .lp-flow-list {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-.landing .lp-pain-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  display: grid;
   gap: 8px;
-  font-size: 14px;
-  color: var(--lp-ink-soft);
-  padding: 4px 0;
 }
-.landing .lp-pain-arrow {
-  color: var(--lp-accent);
+.landing .lp-flow-row {
+  --lp-track: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lp-track) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border: 1px solid var(--lp-hairline);
+  border-radius: 12px;
+  background: var(--lp-surface);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: lp-flow-in 0.45s ease-out forwards;
+}
+.landing .lp-flow-row:nth-child(2) { animation-delay: 0.08s; }
+.landing .lp-flow-row:nth-child(3) { animation-delay: 0.16s; }
+.landing .lp-flow-problem {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--lp-ink-soft);
+}
+.landing .lp-flow-role {
+  font-size: 14px;
+  line-height: 1.35;
   font-weight: 600;
+  color: var(--lp-ink);
+}
+.landing .lp-flow-track {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lp-accent), transparent);
+  opacity: 0.55;
+}
+.landing .lp-flow-dot {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lp-accent);
+  box-shadow: 0 0 0 4px var(--lp-accent-tint);
+  animation: lp-flow-dot 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.landing .lp-flow-row:nth-child(2) .lp-flow-dot { animation-delay: 0.6s; }
+.landing .lp-flow-row:nth-child(3) .lp-flow-dot { animation-delay: 1.2s; }
+@keyframes lp-flow-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lp-flow-dot {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateX(var(--lp-track)); opacity: 0; }
+}
+@media (max-width: 520px) {
+  .landing .lp-flow-row {
+    --lp-track: 44px;
+    grid-template-columns: minmax(0, 1fr) var(--lp-track) minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .landing .lp-flow-problem,
+  .landing .lp-flow-role { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .lp-flow-row { animation: none; opacity: 1; transform: none; }
+  .landing .lp-flow-dot {
+    animation: none;
+    opacity: 1;
+    left: calc(var(--lp-track) - 7px);
+  }
 }
 
 /* Product preview */

@@ -76,7 +76,8 @@
       "pain2": "Keine Zeit, Zahlen in einen Bericht zu verwandeln",
       "match2": "Der Datenanalyst schreibt das Briefing",
       "pain3": "Interessenten werden kalt, bevor jemand nachfasst",
-      "match3": "Der Vertriebler entwirft die Nachfassung"
+      "match3": "Der Vertriebler entwirft die Nachfassung",
+      "flowTitle": "Problem rein. Arbeit raus."
     },
     "preview": {
       "ariaLabel": "Vorschau des RunKilo-Dashboards mit Übersicht des KI-Teams",

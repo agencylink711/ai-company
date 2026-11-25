@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { BuildCta } from "./build-cta";
 import { HeroPreview } from "./hero-preview";
+import { PainFlow } from "./pain-flow";
 
 export function Hero() {
   const t = useTranslations("landing.hero");
@@ -17,17 +18,8 @@ export function Hero() {
             {t("title")}
           </h1>
           <p className="lp-sub lp-reveal d2">{t("subtitle")}</p>
-          <div className="lp-pain lp-reveal d2">
-            <p className="lp-pain-title">{t("painTitle")}</p>
-            <ul className="lp-pain-list">
-              {([1, 2, 3] as const).map((i) => (
-                <li key={i}>
-                  <span>{t(`pain${i}`)}</span>
-                  <span className="lp-pain-arrow" aria-hidden="true">→</span>
-                  <span>{t(`match${i}`)}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="lp-reveal d2">
+            <PainFlow />
           </div>
           <div className="lp-hero-ctas lp-reveal d3">
             <BuildCta />

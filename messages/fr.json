@@ -76,7 +76,8 @@
       "pain2": "Pas le temps de transformer les chiffres en rapport",
       "match2": "L'analyste de données rédige le briefing",
       "pain3": "Les prospects se refroidissent avant le suivi",
-      "match3": "Le commercial prépare le suivi"
+      "match3": "Le commercial prépare le suivi",
+      "flowTitle": "Problèmes entrants. Travail sortant."
     },
     "preview": {
       "ariaLabel": "Aperçu du tableau de bord RunKilo montrant une vue d'équipe IA",
