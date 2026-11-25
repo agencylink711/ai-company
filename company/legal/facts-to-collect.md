@@ -1,15 +1,15 @@
 # RunKilo legal facts to collect
 
-Status: **not collected yet**. Owner needs time for registration and legal review.
-The public pages in `src/lib/legal-content.ts` are drafts. They must stay `noindex` and offline until every token below is replaced and a qualified person has reviewed the text. This document is a checklist, not legal advice.
+Status: **not collected yet, intentionally**. Founder decision: register only when the first 3 to 5 payments are pending.
+The pages in `src/lib/legal-content.ts` are public during founding and testing. They state that status and keep the marked placeholders visible for everyone. No legal facts are invented. This document is a checklist, not legal advice. Once real payments arrive, completing these fields becomes urgent.
 
 ## How to fill
 
-1. Replace each token in `src/lib/legal-content.ts` with the real value.
-2. Run `npm test`. `tests/legal-content.test.ts` fails while any token remains.
-3. Remove the draft banner condition in `src/components/landing/legal-page.tsx` only after review.
-4. `legalMetadata` drops `noindex` automatically once no tokens remain.
-5. Have the texts reviewed before publication. Links in the landing footer already point to `/impressum`, `/datenschutz` and `/widerruf`.
+1. Collect the facts below after registration is decided.
+2. Replace each token in `src/lib/legal-content.ts` with the real value.
+3. Run `npm test`. `tests/legal-content.test.ts` guards the structure and token map.
+4. Remove `FOUNDING_NOTICE` and the placeholder banner from `src/components/landing/legal-page.tsx` only after owner and legal review.
+5. Links in the landing footer already point to `/impressum`, `/datenschutz` and `/widerruf`. These pages are indexable during founding and testing by owner decision.
 
 ## Facts
 

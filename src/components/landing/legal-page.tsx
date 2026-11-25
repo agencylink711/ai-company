@@ -1,4 +1,5 @@
 import {
+  FOUNDING_NOTICE,
   isDraft,
   LEGAL_TOKENS,
   tokensIn,
@@ -40,8 +41,8 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         </h1>
         {draft && (
           <div className="mt-6 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            <strong>Entwurf, nicht veröffentlichen.</strong> {missing} Angabe(n) sind noch offen.
-            Die markierten Stellen müssen vom Inhaber geprüft und ersetzt werden.
+            <strong>Gründung und Testbetrieb.</strong> {FOUNDING_NOTICE} Es sind noch {missing}{" "}
+            Platzhalter offen.
           </div>
         )}
         <p className="mt-4 text-sm leading-relaxed text-neutral-600">{document.intro}</p>
@@ -58,7 +59,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
           ))}
         </div>
         <p className="mt-12 border-t border-neutral-200 pt-6 text-xs text-neutral-500">
-          Entwurf. Rechtliche Prüfung durch den Inhaber erforderlich, bevor diese Seite live geht.
+          RunKilo in Gründung und im Testbetrieb. Rechtliche Prüfung und vollständige Anbieterangaben folgen nach der Registrierung.
         </p>
       </div>
     </main>

@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   DATENSCHUTZ,
+  FOUNDING_NOTICE,
   IMPRESSUM,
   LEGAL_DOCUMENTS,
   LEGAL_TOKENS,
@@ -67,6 +68,17 @@ test("draft detection follows unresolved tokens", () => {
   };
   assert.equal(isDraft(pending), true);
   assert.deepEqual(tokensIn(pending), [LEGAL_TOKENS.legalName]);
+});
+
+test("founding and testing disclosure is present", () => {
+  assert.ok(FOUNDING_NOTICE.includes("Gründung"));
+  assert.ok(FOUNDING_NOTICE.includes("Testbetrieb"));
+  for (const document of LEGAL_DOCUMENTS) {
+    assert.ok(
+      document.intro.includes("Gründung") && document.intro.includes("Testbetrieb"),
+      document.title,
+    );
+  }
 });
 
 test("statutory sections are present", () => {

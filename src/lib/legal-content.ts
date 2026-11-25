@@ -45,10 +45,17 @@ export type LegalToken = (typeof LEGAL_TOKENS)[keyof typeof LEGAL_TOKENS];
 const T = LEGAL_TOKENS;
 const EMAIL = "hello@runkilo.com";
 
+/**
+ * Public disclosure required by the founder while the company is unregistered.
+ * It is a status statement, not a claim that legal duties do not apply.
+ */
+export const FOUNDING_NOTICE =
+  "RunKilo befindet sich in Gründung und im Testbetrieb. Firmenangaben und Registerdaten werden nach der Registrierung ergänzt. Die mit geschweiften Klammern markierten Felder sind Platzhalter und noch keine Angaben zur Anbieterin.";
+
 export const IMPRESSUM: LegalDocument = {
   title: "Impressum",
   intro:
-    "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG). Entwurf: Solange eine in geschweiften Klammern markierte Stelle sichtbar ist, ist das Impressum unvollständig und darf nicht veröffentlicht werden.",
+    "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG). RunKilo befindet sich in Gründung und im Testbetrieb. In geschweiften Klammern markierte Felder sind Platzhalter und werden nach der Registrierung ersetzt.",
   sections: [
     {
       heading: "Anbieter",
@@ -104,7 +111,7 @@ export const IMPRESSUM: LegalDocument = {
 export const DATENSCHUTZ: LegalDocument = {
   title: "Datenschutzerklärung",
   intro:
-    "Entwurf nach Art. 13 und 14 DSGVO. Die in geschweiften Klammern markierten Stellen brauchen die Prüfung durch den Inhaber. Nicht veröffentlichen, bevor alle Angaben vollständig sind.",
+    "Hinweise nach Art. 13 und 14 DSGVO. RunKilo befindet sich in Gründung und im Testbetrieb. Die in geschweiften Klammern markierten Stellen sind Platzhalter und werden nach der Registrierung geprüft und ergänzt.",
   sections: [
     {
       heading: "Verantwortlicher",
@@ -176,7 +183,7 @@ export const DATENSCHUTZ: LegalDocument = {
 export const WIDERRUF: LegalDocument = {
   title: "Widerrufsbelehrung",
   intro:
-    "Entwurf. Die Angaben sind nur wirksam, wenn Inhaber und Rechtsberatung die markierten Stellen bestätigt haben. Nicht veröffentlichen, solange Platzhalter sichtbar sind.",
+    "RunKilo befindet sich in Gründung und im Testbetrieb. Die in geschweiften Klammern markierten Stellen sind Platzhalter; sie werden nach der Registrierung von Inhaber und Rechtsberatung bestätigt.",
   sections: [
     {
       heading: "Widerrufsrecht",

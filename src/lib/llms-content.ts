@@ -31,16 +31,21 @@ RunKilo interviews a business owner about their company, then generates and staf
 ## Pages
 
 - [Landing page](${SITE_URL}${localePath("en")})
-- [Skills catalog](${SITE_URL}${localePath("en", "skills")}) — ${skills} ready-made skills across ${categories} categories
+- [Skills catalog](${SITE_URL}${localePath("en", "skills")}) - ${skills} ready-made skills across ${categories} categories
+- [Company templates](${SITE_URL}${localePath("en", "templates")})
+- [Impressum](${SITE_URL}${localePath("en", "impressum")})
+- [Datenschutz](${SITE_URL}${localePath("en", "datenschutz")})
+- [Widerruf](${SITE_URL}${localePath("en", "widerruf")})
 - [Full site content for LLMs](${SITE_URL}/llms-full.txt)
 - [Sitemap](${SITE_URL}/sitemap.xml)
+
+RunKilo is in founding and testing state. Company registration details are placeholder values until the first customers pay.
 
 ## Pricing
 
 ${planLine("start")}
 ${planLine("pro")}
 ${planLine("scale")}
-- Concierge: custom pricing (packages: Kickstart one-time from €1,900; Concierge Managed from €990/month; Concierge Enterprise from €2,900/month)
 
 ## FAQ
 

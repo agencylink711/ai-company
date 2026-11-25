@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { isDraft, type LegalDocument } from "@/lib/legal-content";
+import type { LegalDocument } from "@/lib/legal-content";
 import { SITE_LOCALES, SITE_URL, localePath } from "@/lib/site-url";
 
-/** Draft legal pages must never be indexed by search engines. */
+/**
+ * Legal pages are public during founding and testing by owner decision.
+ * They carry a visible status notice instead of being hidden from search.
+ */
 export function legalMetadata(
   document: LegalDocument,
   locale: string,
   path: string,
 ): Metadata {
-  const draft = isDraft(document);
   return {
     title: document.title,
-    description: `RunKilo ${document.title}`,
-    robots: draft ? { index: false, follow: false } : undefined,
+    description: `RunKilo ${document.title}. RunKilo befindet sich in Gründung und im Testbetrieb.`,
     alternates: {
       canonical: SITE_URL + localePath(locale, path),
       languages: Object.fromEntries(
