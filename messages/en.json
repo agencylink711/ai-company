@@ -221,14 +221,7 @@
       "s4t": "First work lands",
       "s4d": "Your employees start their scheduled runs and send you work to review."
     },
-    "sticky": "From €49/month. Cancel anytime.",
-    "opsPreview": {
-      "slogan": "Watch your team work before your eyes",
-      "title": "A full team, hired in one pass",
-      "subtitle": "Roles fill, goals attach, schedules start. The org chart builds itself.",
-      "cta": "Get Pro",
-      "ctaNote": "Most popular"
-    }
+    "sticky": "From €49/month. Cancel anytime."
   },
   "dashboard": {
     "title": "Dashboard",

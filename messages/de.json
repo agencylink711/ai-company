@@ -221,14 +221,7 @@
       "s4t": "Die erste Arbeit ist da",
       "s4d": "Ihre Mitarbeiter starten ihre geplanten Runs und schicken Ihnen Ergebnisse zur Prüfung."
     },
-    "sticky": "Ab 49 €/Monat. Jederzeit kündbar.",
-    "opsPreview": {
-      "slogan": "Sehen Sie Ihr Team bei der Arbeit",
-      "title": "Ein komplettes Team, auf einmal eingestellt",
-      "subtitle": "Rollen werden besetzt, Ziele hinterlegt, Zeitpläne gestartet. Das Organigramm entsteht von selbst.",
-      "cta": "Pro starten",
-      "ctaNote": "Am beliebtesten"
-    }
+    "sticky": "Ab 49 €/Monat. Jederzeit kündbar."
   },
   "dashboard": {
     "title": "Dashboard",

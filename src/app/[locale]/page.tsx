@@ -5,7 +5,6 @@ import { Features, HowItWorks, StatsBand } from "@/components/landing/sections";
 import { AfterPayment, Pricing, TemplateShowcase } from "@/components/landing/showcase";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta, SiteFooter } from "@/components/landing/cta-footer";
-import { OpsPreview } from "@/components/landing/ops-preview";
 import { MobileCta } from "@/components/landing/mobile-cta";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -42,7 +41,6 @@ function HomeContent({ locale }: { locale: string }) {
         <Hero />
         <StatsBand />
         <HowItWorks />
-        <OpsPreview variant="build" />
         <Features />
         <TemplateShowcase />
         <Pricing />

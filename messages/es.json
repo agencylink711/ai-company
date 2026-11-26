@@ -221,14 +221,7 @@
       "s4t": "Llega el primer trabajo",
       "s4d": "Tus empleados inician sus ejecuciones programadas y te envían resultados para revisar."
     },
-    "sticky": "Desde 49 €/mes. Cancela cuando quieras.",
-    "opsPreview": {
-      "slogan": "Mira a tu equipo trabajar",
-      "title": "Un equipo completo, contratado de una vez",
-      "subtitle": "Los roles se cubren, los objetivos se asignan y los horarios arrancan. El organigrama se crea solo.",
-      "cta": "Obtener Pro",
-      "ctaNote": "El más elegido"
-    }
+    "sticky": "Desde 49 €/mes. Cancela cuando quieras."
   },
   "dashboard": {
     "title": "Panel",
