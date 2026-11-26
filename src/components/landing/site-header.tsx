@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
-import { Show, SignInButton } from "@clerk/nextjs";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/dashboard/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -19,7 +18,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       <div className="lp-wrap lp-header-inner">
         <a className="lp-logo" href="#" title="RunKilo, AI Company Runner" translate="no">
           <span className="lp-logo-mark" aria-hidden="true">
-            <img src="/brand/runkilo-icon-mark.png" alt="" width={18} height={18} />
+            <img src="/brand/runkilo-icon-mark-128.png" alt="" width={18} height={18} />
           </span>
           <span className="lp-logo-word">
             <b>RunKilo</b>
@@ -38,18 +37,9 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         <div className="lp-header-actions">
           <ThemeToggle />
           <LanguageSwitcher />
-          <Show when="signed-out">
-            <SignInButton mode="modal" forceRedirectUrl="/dashboard">
-              <button type="button" className="lp-btn lp-btn-secondary lp-btn-sm">
-                {t("signIn")}
-              </button>
-            </SignInButton>
-          </Show>
-          <Show when="signed-in">
-            <Link href="/dashboard" className="lp-btn lp-btn-secondary lp-btn-sm">
-              {t("openDashboard")}
-            </Link>
-          </Show>
+          <Link href="/sign-in" className="lp-btn lp-btn-secondary lp-btn-sm">
+            {t("signIn")}
+          </Link>
           <button
             type="button"
             className="lp-menu-btn"
@@ -69,20 +59,11 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
             {item.label}
           </a>
         ))}
-        <Show when="signed-out">
-          <SignInButton mode="modal" forceRedirectUrl="/dashboard">
-            <button type="button" className="block w-full border-0 bg-transparent p-0 text-left" onClick={() => setOpen(false)}>
-              <span className="block border-b border-[var(--lp-hairline)] py-[13px] text-[16px] font-medium">
-                {t("signIn")}
-              </span>
-            </button>
-          </SignInButton>
-        </Show>
-        <Show when="signed-in">
-          <Link href="/dashboard" onClick={() => setOpen(false)}>
-            {t("openDashboard")}
-          </Link>
-        </Show>
+        <Link href="/sign-in" onClick={() => setOpen(false)}>
+          <span className="block border-b border-[var(--lp-hairline)] py-[13px] text-[16px] font-medium">
+            {t("signIn")}
+          </span>
+        </Link>
       </nav>
     </header>
   );

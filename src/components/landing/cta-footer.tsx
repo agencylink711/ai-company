@@ -22,7 +22,7 @@ function Logo() {
   return (
     <a className="lp-logo" href="#" title="RunKilo, AI Company Runner" translate="no">
       <span className="lp-logo-mark" aria-hidden="true">
-        <img src="/brand/runkilo-icon-mark.png" alt="" width={18} height={18} />
+        <img src="/brand/runkilo-icon-mark-128.png" alt="" width={18} height={18} />
       </span>
       <span className="lp-logo-word">
         <b>RunKilo</b>

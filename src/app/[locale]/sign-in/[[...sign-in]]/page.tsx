@@ -1,4 +1,4 @@
-import { SignIn } from "@clerk/nextjs";
+import { ClerkProvider, SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,8 +7,10 @@ export const metadata: Metadata = {
 
 export default function SignInPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <SignIn />
-    </div>
+    <ClerkProvider>
+      <div className="flex min-h-screen items-center justify-center">
+        <SignIn forceRedirectUrl="/dashboard" />
+      </div>
+    </ClerkProvider>
   );
 }

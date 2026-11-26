@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Fraunces } from "next/font/google";
 import { notFound } from "next/navigation";
-import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "next-themes";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -77,20 +76,18 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <ClerkProvider>
-      <html
-        lang={locale}
-        suppressHydrationWarning
-        className={cn("h-full", "antialiased", geistSans.variable, fraunces.variable, "font-mono")}
-      >
-        <body className="min-h-full flex flex-col">
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-            <NextIntlClientProvider>{children}</NextIntlClientProvider>
-          </ThemeProvider>
-          <PageTracker locale={locale} />
-          <GaScript />
-        </body>
-      </html>
-    </ClerkProvider>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={cn("h-full", "antialiased", geistSans.variable, fraunces.variable, "font-mono")}
+    >
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        </ThemeProvider>
+        <PageTracker locale={locale} />
+        <GaScript />
+      </body>
+    </html>
   );
 }
