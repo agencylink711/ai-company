@@ -1471,3 +1471,127 @@
   .landing .lp-flow-a3 .lp-flow-pain,
   .landing .lp-flow-a3 .lp-flow-fix { animation: none; opacity: 1; transform: none; }
 }
+
+/* Backend-at-work preview: numbered routes, travelling arrows, nudged boxes. */
+.landing .lp-ops {
+  padding: 88px 0 96px;
+  border-top: 1px solid var(--lp-hairline);
+}
+.landing .lp-ops-shot {
+  position: relative;
+  max-width: 980px;
+  margin: 40px auto 0;
+}
+.landing .lp-ops-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--lp-hairline);
+  border-radius: 16px;
+  background: var(--lp-surface);
+  box-shadow: var(--lp-shadow-pop);
+}
+.landing .lp-ops-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing .lp-ops-option {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--lp-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.landing .lp-ops-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.landing .lp-ops-line {
+  fill: none;
+  stroke: var(--lp-accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 7 8;
+  stroke-linecap: round;
+  opacity: 0.8;
+  animation: lp-ops-dash 0.9s linear infinite;
+}
+.landing .lp-ops-travel { opacity: 0.95; }
+@keyframes lp-ops-dash {
+  to { stroke-dashoffset: -15; }
+}
+.landing .lp-ops-node circle {
+  fill: var(--lp-surface);
+  stroke: var(--lp-accent);
+  stroke-width: 1.25;
+}
+.landing .lp-ops-node text {
+  fill: var(--lp-accent);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.landing .lp-ops-box {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid var(--lp-accent);
+  border-radius: 10px;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: lp-ops-box-y 4.2s ease-in-out infinite;
+}
+.landing .lp-ops-box.box-1 { left: 23.7%; top: 21.8%; width: 23.3%; height: 15.5%; animation-delay: 0.1s; }
+.landing .lp-ops-box.box-2 { left: 48.5%; top: 21.8%; width: 23.3%; height: 15.5%; animation-delay: 0.5s; }
+.landing .lp-ops-box.box-3 { left: 73.2%; top: 21.8%; width: 23.3%; height: 15.5%; animation-delay: 0.9s; }
+@keyframes lp-ops-box-y {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.16; }
+  50% { transform: translate3d(0, -2px, 0); opacity: 0.42; }
+}
+.landing .lp-ops-approval .lp-ops-box,
+.landing .lp-ops-build .lp-ops-box { animation-name: lp-ops-box-x; }
+@keyframes lp-ops-box-x {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.16; }
+  50% { transform: translate3d(3px, 0, 0); opacity: 0.42; }
+}
+.landing .lp-ops-build .lp-ops-box.box-2 { animation-direction: reverse; }
+.landing .lp-ops-build .lp-ops-line { animation-duration: 0.8s; }
+.landing .lp-ops-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+.landing .lp-ops-cta-note {
+  color: var(--lp-muted);
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .lp-ops-line { animation: none; stroke-dashoffset: 0; }
+  .landing .lp-ops-travel { display: none; }
+  .landing .lp-ops-box { animation: none; opacity: 0.22; transform: none; }
+}
+
+/* Temporary preview route navigation. */
+.landing .lp-preview-nav {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--lp-hairline);
+}
+.landing .lp-preview-nav b { margin-right: 8px; }
+.landing .lp-preview-nav a {
+  color: var(--lp-accent);
+  font-weight: 600;
+}

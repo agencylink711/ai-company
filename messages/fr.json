@@ -221,7 +221,14 @@
       "s4t": "Premiers résultats",
       "s4d": "Vos employés lancent leurs exécutions planifiées et vous envoient des résultats à examiner."
     },
-    "sticky": "À partir de 49 €/mois. Résiliable à tout moment."
+    "sticky": "À partir de 49 €/mois. Résiliable à tout moment.",
+    "opsPreview": {
+      "slogan": "Regardez votre équipe travailler",
+      "title": "Une équipe complète, recrutée en une fois",
+      "subtitle": "Les rôles se remplissent, les objectifs se fixent, les plannings démarrent. L'organigramme se construit seul.",
+      "cta": "Passer à Pro",
+      "ctaNote": "Le plus choisi"
+    }
   },
   "dashboard": {
     "title": "Tableau de bord",
