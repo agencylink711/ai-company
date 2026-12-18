@@ -463,7 +463,7 @@ export function GoalPanel({
               </section>
 
               <section className={section}>
-                <h3 className={heading}>Employee · identity</h3>
+                <h3 className={heading}>Assistant · identity</h3>
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label>Name</Label>
@@ -527,7 +527,7 @@ export function GoalPanel({
               </section>
 
               <section className={section}>
-                <h3 className={heading}>Employee · instructions</h3>
+                <h3 className={heading}>Assistant · instructions</h3>
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label>Objective</Label>
@@ -545,7 +545,7 @@ export function GoalPanel({
               </section>
 
               <section className={section}>
-                <h3 className={heading}>Employee · tools & skills</h3>
+                <h3 className={heading}>Assistant · tools & skills</h3>
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">

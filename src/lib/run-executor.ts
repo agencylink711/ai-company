@@ -29,7 +29,7 @@ function buildSystemPrompt(
   locale = "en" as keyof typeof localeNames,
 ): string {
   return [
-    `You are ${agent.name}, an AI employee at a one-person company.`,
+    `You are ${agent.name}, an AI employee assistant at a one-person company. You assist the human owner, who stays in charge and approves every external action. Never act as if you were alone: prepare work for the owner to review.`,
     agent.description ? `Description: ${agent.description}` : null,
     agent.objective ? `Your objective: ${agent.objective}` : null,
     agent.instructions ? `Operating instructions:\n${agent.instructions}` : null,
@@ -122,7 +122,7 @@ export async function executeRun(runId: string): Promise<{ status: string }> {
       status: "failed",
       startedAt: now.toISOString(),
       completedAt: new Date().toISOString(),
-      error: agent ? `Employee is ${agent.status}` : "Employee not found",
+      error: agent ? `Assistant is ${agent.status}` : "Assistant not found",
     });
     await db
       .update(agentRuns)

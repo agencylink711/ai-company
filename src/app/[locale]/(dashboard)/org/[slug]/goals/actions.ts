@@ -100,7 +100,7 @@ export async function addShortTermGoal(
       .from(agentConfigs)
       .where(and(eq(agentConfigs.id, scope.employeeId), eq(agentConfigs.orgId, org.id)))
       .limit(1);
-    if (!employee) throw new Error("Employee not found");
+    if (!employee) throw new Error("Assistant not found");
     employeeId = employee.id;
   }
 
@@ -134,14 +134,14 @@ export async function activateShortTermGoal(
     .from(shortTermGoals)
     .where(and(eq(shortTermGoals.id, goalId), eq(shortTermGoals.orgId, org.id)))
     .limit(1);
-  if (!goal || !goal.employeeId) throw new Error("Only employee goals can be activated");
+  if (!goal || !goal.employeeId) throw new Error("Only assistant goals can be activated");
 
   const [employee] = await db
     .select()
     .from(agentConfigs)
     .where(and(eq(agentConfigs.id, goal.employeeId), eq(agentConfigs.orgId, org.id)))
     .limit(1);
-  if (!employee || employee.status !== "active") throw new Error("Employee is not active");
+  if (!employee || employee.status !== "active") throw new Error("Assistant is not active");
 
   // Deactivate first so the partial unique index never sees two active rows.
   await db

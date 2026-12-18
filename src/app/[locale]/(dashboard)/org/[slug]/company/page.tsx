@@ -20,7 +20,7 @@ export default async function OrgCompanyPage({
     <main className="flex-1 p-8">
       <h1 className="text-2xl font-semibold">{org.name} · Company</h1>
       <p className="text-muted-foreground mt-1">
-        The company-level mission and short-term goals. Department and employee goals live on the Employees page.
+        The company-level mission and short-term goals. Department and assistant goals live on the Assistants page.
       </p>
       <div className="mt-6 max-w-3xl">
         <CompanyView

@@ -36,7 +36,7 @@ export default async function ProfilePage() {
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
             <div>
-              <dt className="text-muted-foreground">Employee credits</dt>
+              <dt className="text-muted-foreground">Assistant credits</dt>
               <dd className="font-medium">{user.isSuperuser ? "∞" : user.agentCredits}</dd>
             </div>
             <div>

@@ -151,7 +151,7 @@ const DE: Record<LegalKey, LegalDocument> = {
     sections: [
       { heading: "Widerrufsrecht", paragraphs: ["Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.", "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses."] },
       { heading: "Ausübung des Widerrufs", paragraphs: [`Um Ihr Widerrufsrecht auszuüben, informieren Sie uns bitte an: ${T.withdrawalAddress}`, `Sie können dafür das Muster-Widerrufsformular verwenden: ${T.withdrawalForm}`] },
-      { heading: "Digitale Dienstleistungen", paragraphs: ["RunKilo stellt digitale Arbeitsplätze und geplante Agentenläufe unmittelbar nach Zahlung bereit.", T.performanceConsent] },
+      { heading: "Digitale Dienstleistungen", paragraphs: ["RunKilo stellt digitale Arbeitsplätze und geplante Assistentenläufe unmittelbar nach Zahlung bereit.", T.performanceConsent] },
       { heading: "Folgen des Widerrufs", paragraphs: [T.refundTerms] },
       { heading: "Muster-Widerrufsformular", paragraphs: ["Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es zurück.", `An: ${T.withdrawalAddress}`, "Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung.", "Bestellt am / erhalten am, Name des Verbrauchers, Anschrift des Verbrauchers, Unterschrift (bei schriftlicher Übermittlung), Datum."] },
     ],
@@ -195,7 +195,7 @@ const EN: Record<LegalKey, LegalDocument> = {
     sections: [
       { heading: "Right of withdrawal", paragraphs: ["You have the right to withdraw from this contract within fourteen days without giving any reason.", "The withdrawal period is fourteen days from the day the contract is concluded."] },
       { heading: "How to withdraw", paragraphs: [`To exercise your right of withdrawal, please inform us at: ${T.withdrawalAddress}`, `You may use the model withdrawal form: ${T.withdrawalForm}`] },
-      { heading: "Digital services", paragraphs: ["RunKilo provides digital workspaces and scheduled agent runs immediately after payment.", T.performanceConsent] },
+      { heading: "Digital services", paragraphs: ["RunKilo provides digital workspaces and scheduled assistant runs immediately after payment.", T.performanceConsent] },
       { heading: "Consequences of withdrawal", paragraphs: [T.refundTerms] },
       { heading: "Model withdrawal form", paragraphs: ["If you wish to withdraw from the contract, please complete and return this form.", `To: ${T.withdrawalAddress}`, "I/We hereby withdraw from the contract concluded by me/us for the provision of the following service.", "Ordered on / received on, consumer name, consumer address, signature (for written submission), date."] },
     ],
@@ -239,7 +239,7 @@ const FR: Record<LegalKey, LegalDocument> = {
     sections: [
       { heading: "Droit de rétractation", paragraphs: ["Vous avez le droit de vous rétracter du présent contrat dans un délai de quatorze jours sans donner de motif.", "Le délai de rétractation est de quatorze jours à compter du jour de la conclusion du contrat."] },
       { heading: "Exercice de la rétractation", paragraphs: [`Pour exercer votre droit de rétractation, veuillez nous informer à l'adresse : ${T.withdrawalAddress}`, `Vous pouvez utiliser le modèle de formulaire de rétractation : ${T.withdrawalForm}`] },
-      { heading: "Services numériques", paragraphs: ["RunKilo fournit des espaces de travail numériques et des exécutions d'agents planifiées immédiatement après le paiement.", T.performanceConsent] },
+      { heading: "Services numériques", paragraphs: ["RunKilo fournit des espaces de travail numériques et des exécutions d'assistants planifiées immédiatement après le paiement.", T.performanceConsent] },
       { heading: "Conséquences de la rétractation", paragraphs: [T.refundTerms] },
       { heading: "Modèle de formulaire de rétractation", paragraphs: ["Si vous souhaitez vous rétracter du contrat, veuillez remplir et renvoyer ce formulaire.", `À : ${T.withdrawalAddress}`, "Je/nous rétracte(s) par la présente du contrat conclu concernant la prestation du service suivant.", "Commandé le / reçu le, nom du consommateur, adresse du consommateur, signature (en cas d'envoi écrit), date."] },
     ],
@@ -283,7 +283,7 @@ const ES: Record<LegalKey, LegalDocument> = {
     sections: [
       { heading: "Derecho de desistimiento", paragraphs: ["Tiene derecho a desistir del presente contrato en un plazo de catorce días sin necesidad de justificación.", "El plazo de desistimiento es de catorce días desde el día de la celebración del contrato."] },
       { heading: "Ejercicio del desistimiento", paragraphs: [`Para ejercer su derecho de desistimiento, infórmenos en: ${T.withdrawalAddress}`, `Puede utilizar el modelo de formulario de desistimiento: ${T.withdrawalForm}`] },
-      { heading: "Servicios digitales", paragraphs: ["RunKilo proporciona espacios de trabajo digitales y ejecuciones de agentes programadas inmediatamente después del pago.", T.performanceConsent] },
+      { heading: "Servicios digitales", paragraphs: ["RunKilo proporciona espacios de trabajo digitales y ejecuciones de asistentes programadas inmediatamente después del pago.", T.performanceConsent] },
       { heading: "Consecuencias del desistimiento", paragraphs: [T.refundTerms] },
       { heading: "Modelo de formulario de desistimiento", paragraphs: ["Si desea desistir del contrato, rellene y devuelva este formulario.", `A: ${T.withdrawalAddress}`, "Por la presente desisto del contrato celebrado relativo a la prestación del siguiente servicio.", "Pedido el / recibido el, nombre del consumidor, dirección del consumidor, firma (en caso de envío por escrito), fecha."] },
     ],

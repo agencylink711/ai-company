@@ -75,7 +75,7 @@ export function OrgSettingsForm({
             <dd>{templateName ?? "Custom"}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Active employees</dt>
+            <dt className="text-muted-foreground">Active assistants</dt>
             <dd>{agentCount > 0 ? "yes" : "no"}</dd>
           </div>
           <div>

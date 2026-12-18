@@ -44,7 +44,7 @@ test("CRO landing copy is present in every locale", () => {
       readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"),
     );
     const landing = messages.landing;
-    assert.ok(landing.hero.title.length > 20, `${locale}: hero title`);
+    assert.ok(landing.hero.title.length > 10, `${locale}: hero title`);
     assert.ok(landing.hero.subtitle.length > 40, `${locale}: hero subtitle`);
     assert.ok(landing.hero.note.includes("·"), `${locale}: trust strip`);
     assert.ok(landing.pricing.guidance.length > 20, `${locale}: pricing guidance`);

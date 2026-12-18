@@ -98,7 +98,7 @@ export function EmployeesView({
         <GoalPanel
           orgSlug={orgSlug}
           title={selection.employee.name}
-          subtitle={`${selection.employee.role ?? "Employee"} · ${selection.employee.department ?? ""}`}
+          subtitle={`${selection.employee.role ?? "Assistant"} · ${selection.employee.department ?? ""}`}
           scope={{ level: "employee", employeeId: selection.employee.id }}
           longTermGoal={selection.employee.longTermGoal ?? ""}
           standingObjectives={selection.employee.standingObjectives ?? []}

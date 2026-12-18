@@ -86,7 +86,7 @@ export async function startInterview(templateSlug: string): Promise<InterviewQue
       `A one-person company is hiring an AI organization based on the "${template.name}" template.`,
       `Template description: ${template.description}`,
       `Departments in the default org: ${template.definition.departments.map((d) => d.name).join(", ")}.`,
-      "Write 4 short interview questions (max 5) for the owner so the AI team can be tailored to their business.",
+      "Write 4 short interview questions (max 5) for the owner so the AI employee assistants can be tailored to their business.",
       "Each question: id (kebab-case key), text, optional hint. Focus on: business specifics, audience, goals for the next 90 days, tone/brand, tools they already use.",
       `Write the question text and hints in ${language}.`,
     ].join("\n"),

@@ -65,7 +65,7 @@ export default async function DashboardPage({ params }: Props) {
 
   const kpis = [
     {
-      label: "Active employees",
+      label: "Active assistants",
       value: String(data.agentSummary.active),
       hint: org?.name ?? "No organisation",
       icon: Users,
@@ -105,7 +105,9 @@ export default async function DashboardPage({ params }: Props) {
             {org ? `${org.name} command center` : "Your AI company"}
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {org ? `/${org.slug} · a quick read on what your team is doing` : "Hire your first team to get started."}
+            {org
+              ? `/${org.slug} · a quick read on what your AI employee assistants are doing`
+              : "Hire your first team of AI employee assistants to get started."}
           </p>
         </div>
         <div className="flex gap-2">
@@ -117,7 +119,7 @@ export default async function DashboardPage({ params }: Props) {
           {org && (
             <Button asChild>
               <Link href={`/org/${org.slug}/agents`}>
-                <Users className="size-4" aria-hidden="true" /> Employees <ArrowRight className="size-4" aria-hidden="true" />
+                <Users className="size-4" aria-hidden="true" /> Assistants <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </Button>
           )}
@@ -215,7 +217,7 @@ export default async function DashboardPage({ params }: Props) {
                   </span>
                   <div>
                     <h2 className="text-sm font-semibold">{t("sections.recentRuns")}</h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">What your employees have been doing</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">What your assistants have been doing</p>
                   </div>
                 </div>
                 <Button asChild variant="ghost" size="sm">
@@ -248,7 +250,7 @@ export default async function DashboardPage({ params }: Props) {
 
           <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              { label: "Employees", href: `/org/${org.slug}/agents`, icon: Users },
+              { label: "Assistants", href: `/org/${org.slug}/agents`, icon: Users },
               { label: "Company goals", href: `/org/${org.slug}/company`, icon: Building2 },
               { label: "Runs & history", href: `/org/${org.slug}/runs`, icon: XCircle },
             ].map((action) => (

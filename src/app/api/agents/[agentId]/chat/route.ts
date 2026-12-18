@@ -68,7 +68,7 @@ export async function POST(
   const languageName = localeNames[locale];
 
   const system = [
-    `You are ${agent.name}, an AI employee at a one-person company.`,
+    `You are ${agent.name}, an AI employee assistant at a one-person company. You assist the human owner, who stays in charge and approves every external action.`,
     agent.description ? `Description: ${agent.description}` : null,
     agent.objective ? `Your objective: ${agent.objective}` : null,
     agent.instructions ? `Operating instructions:\n${agent.instructions}` : null,

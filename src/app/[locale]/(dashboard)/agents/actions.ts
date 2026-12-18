@@ -83,7 +83,7 @@ export async function refineAgentFields(input: {
     model: google(GEMINI_MODEL),
     schema: refineAgentFieldsSchema,
     prompt: [
-      `Improve the configuration of an AI employee named "${input.name}" (role: ${input.role ?? "unspecified"}).`,
+      `Improve the configuration of an AI employee assistant named "${input.name}" (role: ${input.role ?? "unspecified"}).`,
       `The owner's direction: ${input.userPrompt}`,
       `Current description: ${input.current.description || "(empty)"}`,
       `Current objective: ${input.current.objective || "(empty)"}`,
@@ -104,7 +104,7 @@ export async function suggestAgentClarifications(
     model: google(GEMINI_MODEL),
     schema: agentClarificationsSchema,
     prompt: [
-      `A one-person company owner wants to create a single AI employee. Their request:`,
+      `A one-person company owner wants to create a single AI employee assistant. Their request:`,
       prompt,
       "Write 2-4 short clarifying questions that would most improve the agent's objective and instructions.",
       "Each question: id (kebab-case key), text, optional hint. Ask only what the request leaves unclear — do not repeat information already given.",
@@ -125,7 +125,7 @@ export async function generateAgentConfig(
     model: google(GEMINI_MODEL),
     schema: agentConfigDraftSchema,
     prompt: [
-      "Design a single AI employee (agent config) for a one-person company from the request and answers below.",
+      "Design a single AI employee assistant (agent config) for a one-person company from the request and answers below.",
       `Request: ${prompt}`,
       `Clarification answers:\n${answerText}`,
       "Fields: name (short, human-like), description, objective (one sentence), instructions (detailed operating instructions, second person),",

@@ -57,7 +57,7 @@ export default async function SettingsPage({ searchParams }: Props) {
               <p className="text-muted-foreground mt-1 text-sm">
                 {user.isSuperuser
                   ? "All limits are bypassed for superuser accounts."
-                  : `${user.agentCredits} employee credits · ${user.usageCredits} usage credits remaining`}
+                  : `${user.agentCredits} assistant credits · ${user.usageCredits} usage credits remaining`}
               </p>
             </div>
             {user.stripeCustomerId && !user.isSuperuser && (

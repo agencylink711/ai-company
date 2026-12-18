@@ -26,7 +26,7 @@ export function buildLlmsTxt(t: T): string {
 
 Product site: ${SITE_URL}${localePath("en")} (also in French, Spanish, German: ${otherLocales})
 
-RunKilo interviews a business owner about their company, then generates and staffs a complete team of AI employees: an org chart with a board, managers, and specialists who chat, use business tools (Gmail, Slack, Telegram, Notion and more), and run scheduled background jobs with owner approvals.
+RunKilo interviews a business owner about their company, then generates and staffs a complete team of AI employee assistants: an org chart with a board, managers, and specialists who chat, use business tools (Gmail, Slack, Telegram, Notion and more), and run scheduled background jobs. They are assistants, not autonomous tools: a human owner stays in charge and approves every external action.
 
 ## Pages
 
@@ -74,6 +74,8 @@ ${t("landing.hero.title")}. ${t("landing.hero.subtitle")}
 
 ${t("meta.description")}
 
+AI employee assistants work with you, not instead of you. A human stays in charge and approves every external action.
+
 Product site: ${SITE_URL}${localePath("en")} (also available in /fr, /es, /de)
 
 ## How it works
@@ -103,7 +105,7 @@ ${planLine("scale")}
 
 ## Skills catalog
 
-${skills} ready-made skills in ${SKILL_CATEGORIES.length} categories (${categories}). Skills are injected into an agent's system prompt and give it specialized expertise. Browse: ${SITE_URL}${localePath("en", "skills")}
+${skills} ready-made skills in ${SKILL_CATEGORIES.length} categories (${categories}). Skills are injected into an assistant's system prompt and give it specialized expertise. Browse: ${SITE_URL}${localePath("en", "skills")}
 
 ## FAQ
 

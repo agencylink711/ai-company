@@ -20,8 +20,8 @@ export async function notifyOwnerApproval(opts: {
       .limit(1);
     if (!row) return;
     const inbox = `${appBaseUrl()}/dashboard`;
-    const text = `An AI employee in ${row.orgName} is waiting for your approval.\n\n${opts.summary}\n\nDecide in your dashboard: ${inbox}`;
-    const html = `<p>An AI employee in <strong>${row.orgName}</strong> is waiting for your approval.</p><blockquote>${opts.summary}</blockquote><p><a href="${inbox}">Decide in your dashboard</a></p>`;
+    const text = `An AI employee assistant in ${row.orgName} is waiting for your approval.\n\n${opts.summary}\n\nDecide in your dashboard: ${inbox}`;
+    const html = `<p>An AI employee assistant in <strong>${row.orgName}</strong> is waiting for your approval.</p><blockquote>${opts.summary}</blockquote><p><a href="${inbox}">Decide in your dashboard</a></p>`;
     await sendEmail({
       to: row.email,
       subject: `Approval needed: ${opts.summary}`,

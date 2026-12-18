@@ -69,12 +69,12 @@ export default async function OrgAnalyticsPage({
       <div>
         <h1 className="text-2xl font-semibold">Analytics — {org.name}</h1>
         <p className="text-muted-foreground mt-2 text-sm">
-          Agent work inside this organisation.
+          Assistant work inside this organisation.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Active employees" value={agentCount?.n ?? 0} />
+        <StatCard label="Active assistants" value={agentCount?.n ?? 0} />
         <StatCard label="Total runs" value={total} />
         <StatCard label="Runs (7 days)" value={runs7d[0]?.n ?? 0} />
         <StatCard
@@ -105,7 +105,7 @@ export default async function OrgAnalyticsPage({
 
       {topAgents.length > 0 && (
         <div className="rounded-lg border p-5">
-          <p className="mb-3 text-sm font-medium">Most active employees</p>
+          <p className="mb-3 text-sm font-medium">Most active assistants</p>
           <ul className="space-y-1 text-sm">
             {topAgents.map((a) => (
               <li key={a.name} className="flex justify-between">
